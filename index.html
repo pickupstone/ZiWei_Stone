@@ -1634,17 +1634,17 @@ function renderInt(){
 // ===== 分頁重組 =====
 (function(){
   const AIT=!!window.AI_TEST;
-  const NAV=[['int','整合',null],['zw','紫微',AIT?['chart','ask','ai','ln','geju','natal','daily','cal']:['chart','ask','ln','geju','natal','daily','cal']],['bazi','八字',null],['west','星座',null],['yjm','易經',null],['hp','合盤',null],['trade','每日盤勢',null],['zhan','占卜',['yj','tarot','lr','qm','ty']],['fb','回饋',null]];
-  const SUBN={chart:'命盤',ask:'問命盤',ln:'流年詳批',geju:'格局',natal:'本命解說',daily:'流日',cal:'流日日曆',yj:'易經・六爻',tarot:'塔羅',lr:'大六壬',qm:'奇門遁甲',ty:'太乙神數',ai:'AI 詳解（測試）'};
+  const NAV=[['int','整合',null],['zw','紫微',AIT?['chart','ask','ai','ln','geju','natal','daily','cal']:['chart','ask','ln','geju','natal','daily','cal']],['bazi','八字',null],['west','星座',null],['yjm','易經',['yjm','heluo']],['hp','合盤',null],['trade','每日盤勢',null],['zhan','占卜',['yj','tarot','qian','lr','qm','ty']],['kai','開運',['zeri','taisui','fs','name']],['fb','回饋',null]];
+  const SUBN={chart:'命盤',ask:'問命盤',ln:'流年詳批',geju:'格局',natal:'本命解說',daily:'流日',cal:'流日日曆',yj:'易經・六爻',tarot:'塔羅',lr:'大六壬',qm:'奇門遁甲',ty:'太乙神數',ai:'AI 詳解（測試）',yjm:'本命卦',heluo:'河洛理數',qian:'六十甲子籤',zeri:'擇日',taisui:'安太歲',fs:'風水',name:'姓名學'};
   const tabs=document.querySelector('.tabs');
   tabs.innerHTML=NAV.map(([k,n,sub])=>`<button data-main="${k}"${sub?'':` data-tab="${k}"`}>${n}</button>`).join('');
   const subBar=document.createElement('div');subBar.className='tabs';subBar.style.top='46px';subBar.style.paddingTop='0';
   subBar.innerHTML=NAV.filter(x=>x[2]).flatMap(([k,n,sub])=>sub.map(s=>`<button data-tab="${s}" data-parent="${k}">${SUBN[s]}</button>`)).join('');
   tabs.after(subBar);
   const main=document.querySelector('main');
-  [['ask',''],['ln',''],['int','<div class="card" id="int"></div>'],['bazi','<div class="card" id="bazi"></div>'],['west','<div class="card" id="west"></div>'],['yjm','<div class="card" id="yjm"></div>'],['fb','<div class="card" id="fb"></div>'],['hp',''],['lr',''],['qm',''],['ty',''],['tarot','<div class="card"><h2>塔羅占卜</h2><div id="tarotUI"></div></div>'],...(AIT?[['ai','<div class="card" id="aiBox"></div>']]:[])].forEach(([id,html])=>{const sec=document.createElement('section');sec.id='tab-'+id;sec.className='hide';sec.innerHTML=html;main.insertBefore(sec,document.querySelector('footer'))});
-  const ALL=['int','chart','ask','ln','geju','natal','daily','cal','bazi','west','yjm','hp','trade','yj','tarot','lr','qm','ty','fb',...(AIT?['ai']:[])];
-  let cur={zw:'chart',zhan:'yj'};
+  [['ask',''],['ln',''],['int','<div class="card" id="int"></div>'],['bazi','<div class="card" id="bazi"></div>'],['west','<div class="card" id="west"></div>'],['yjm','<div class="card" id="yjm"></div>'],['fb','<div class="card" id="fb"></div>'],['hp',''],['lr',''],['qm',''],['ty',''],['heluo',''],['qian',''],['zeri',''],['taisui',''],['fs',''],['name',''],['tarot','<div class="card"><h2>塔羅占卜</h2><div id="tarotUI"></div></div>'],...(AIT?[['ai','<div class="card" id="aiBox"></div>']]:[])].forEach(([id,html])=>{const sec=document.createElement('section');sec.id='tab-'+id;sec.className='hide';sec.innerHTML=html;main.insertBefore(sec,document.querySelector('footer'))});
+  const ALL=['int','chart','ask','ln','geju','natal','daily','cal','bazi','west','yjm','hp','trade','yj','tarot','lr','qm','ty','fb','heluo','qian','zeri','taisui','fs','name',...(AIT?['ai']:[])];
+  let cur={zw:'chart',zhan:'yj',yjm:'yjm',kai:'zeri'};
   function show(sec){
     const parent=NAV.find(x=>x[0]===sec||(x[2]&&x[2].includes(sec)));const pk=parent[0];if(parent[2])cur[pk]=sec;
     tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.main===pk));
@@ -2382,7 +2382,7 @@ function init(){
     prev();safe(()=>{const r=window.__lastCast;if(!r)return;const q=$('yjQ').value.trim();const topic=topicOf(q,$('yjTp')?$('yjTp').value:'auto');const div=document.createElement('div');div.innerHTML=yijingLink(r,q,topic,today());$('yjOut').appendChild(div)},'yjOut')};
   const qi=$('yjQ');if(qi&&!$('yjTp')){const row=document.createElement('div');row.className='row small';row.style.marginTop='6px';row.innerHTML=`<label>類別</label><select id="yjTp"><option value="auto">依問題自動判斷</option>${TOPIC_NAMES.map(n=>`<option>${n}</option>`).join('')}</select>`;qi.parentNode.after(row)}
 }
-return {init,cardSVG,liuren,qimen,taiyi,tyCore,chartLink,timeInfo};
+return {init,cardSVG,liuren,qimen,taiyi,tyCore,chartLink,timeInfo,mount,verdictHTML,topicOf};
 })();
 </script>
 <script></script>
@@ -3143,6 +3143,383 @@ return {init,scan,topicCard,decadeCard,render};
 })();
 CARD.init();
 </script>
+<script>const NAMEDATA={c:{"1": "一乙", "2": "丁乃了二人儿入几刀刁力匕卜又", "3": "丈三上下丫丸久么乞也于亡兀凡刃勺千叉口土士夕大女子孑孓寸小尢尸山川工己已巳巾干廾弋弓", "4": "不丐丑中丰丹之予云互井亢什仁仃仄仆仇今介仍允元內公兮冗凶分切刈勻勾勿化匹卅升午卞厄及友反四壬天太夫夭孔少尤尹尺屯巴幻廿弔引心戈戶手才支文斗斤方日曰月木欠止歹毋比毛氏水火爪父爻片牙牛犬王", "5": "且丕世丘丙主乍乎乏五仔仕他仗付仙仞仟代令以兄冉冊冬凸凹出刊功加包匆北匝卉半占卡卮卯去古句另叨叩只叫召叭叮可台叱史右叵司叻叼囚外央失奴奶孕它尼左巧巨市布平幼弁弗弘必戊扎斥旦未末本札朮正母氐民永玄玉瓜瓦甘生用甩田由甲申疋白皮皿目矛矢石示禾穴立", "6": "丞丟乒乓乩亙交亥亦仰仲仳件任份仿企伉伊伋伍伏伐休伕伙充兆兇先光全六共再冰刎刑划刖列劣匈匠匡印危吁吃各吆合吉吊吋同名后吏吐向吒囝回因在圩圬圭圯地圳夙多夷夸奸她好妁如妃妄字存宅宇守安寺尖屹州帆年式弛戌戍戎成扑扒打扔收旨早旬旭曲曳有朱朴朵朽次此死氖氾汀汁求灰牝牟犯百竹米糸缶羊羽老考而耒耳聿肉臣自至臼舌舛舟艮色虫血行衣西", "7": "七串些亨伯估伴伶伸伺似伽佃但佇佈位低住佐佑佔何佗余佚佛作佝佞你佣克兌免兵冶冷初判別刨利刪助努劫劬匣即卵君吝吞吟吠否吧吩含听吭吮吱吳吵吶吸吹吻吼吾呀呂呃呆呈告呎囤囪囫困圻圾址均坊坍坎坏坐坑壯夾妊妒妓妖妙妝妞妣妤妥妨孚孛孜孝宋完宏尬尾尿局屁岌岐岑岔巫希庇床序延廷弄弟形彤彷役忌忍忖志忘忙我戒托扛扣攸改攻旱更杆杉李杏材村杓杖杗杜杞束杠步每汍汎汐汕汗汙汛汝汞江池污灶灸灼災牠牡牢甫甬男甸皂盯矣禿秀私究系羋良見角言谷豆豕貝赤走足身車辛辰邑酉釆里", "8": "並乖乳事亞亟享京佩佬佯佰佳併佺佻佾使侃來侈例侍侏侑侖供依兒兔兕兩八其具典冽函刮到制刷券刺刻剁劻劾卑卒卓協卦卷卸卹叔取受呢周呱味呵呶呷呸呻呼命咀咄咆咋和咎咐咒咕咖咚固坡坤坦坩坪坷坼垂垃夜奄奇奈奉奔妮妯妳妹妻妾姅姆姊始姍姐姑姒姓委孟季孤宗官宙定宛宜尚居屆屈岡岩岫岱岳岷岸帑帕帖帘帚帛并幸底庖店庚府弦弧弩彼彿往征忝忠忪快忱念忸忽忿戕或戾房所扭扮扯扳扶批扼找承技抄抆抉把抑抒抓投抖抗折放政斧於旺昀昂昆昇昊昌明昏易昔昕朋服杪杭杯杰東杲杳杵杷杼松板枇枉枋析枓枕林枚果枝欣武歧歿毒氓氛汨汪汰汲汴汶決汽汾沁沂沃沅沆沈沉沌沍沐沒沔沖沘沙沛炊炎炒炕炙爬爭爸版牧物狀狂狄玖甽疙疚疝的盂盲直知矽社祀祁秈秉穹空竺糾羌肋肌臥臾舍艾虎虱軋采金長門阜隹雨青非", "9": "九亭亮侮侯侵侶侷便係促俄俊俎俏俐俑俗俘俚保俞俟俠信兗冑冒冠剃則削剋剌前剎勁勃勇勉匍南卻厚叛咦咧咨咩咪咫咬咯咱咳咸咻咽咿哀品哂哄哇哈哉哎囿型垓垠垢垣垮城奎奏奐契奕妍姘姚姜姣姥姦姨姪姻姿威娃孩客宣室宥宦封屋屍屎屏峒峙巷帝帟帥幽庠度建弈弭彥待徇很徉徊律後怎怏怒怔怕怖怛思怠怡急性怨怩怪怫怯怵扁抨披抬抱抵抹押抽抿拂拄拆拇拈拉拋拌拍拎拐拒拓拔拖拗拘拙拚招拜故斫施既星映昤春昧昨昭是昱曷枯枰枴架枸柄柏某柑柒染柔柙柚柝柞柢查柩柬柯柱柳柴柵柿歪殃殆段毗氟沫沬沮沱河沸油治沼沽沾沿況泄泅泉泊泌泓法泖泗泛泜泠泡波泣泥注泯泰泱泳泵炤炫炬炭炮炯炳炸為爰牯牲牴狎狐狗狙玟玥玨玩玫甚甭畋界畎畏疢疣疤疥疫癸皆皇皈盃盅盆盈相盹盼盾省眇眉看矜砂砌砍研祆祇祈祉禹禺秋科秒穿突竽竿籽紀紂約紅紆紇紉缸罔罕美羿耍耐耑耶肓肖肘肚肛肝致舢芋芍芒虐虹虺虻衍表衫要觔訂訃計貞負赳赴趴軌軍酊酋重閂面革韋韭音頁風飛食首香", "10": "乘亳修俯俱俳俸俺俾倀倆倉個倌倍倏們倒倔倖倘候倚借倡倣倥倦倨倩倪倫倭值兼冢冤冥准凋凌凍剔剖剛剜剝匪十卿厝原叟員哥哦哨哩哪哭哮哲哺哼哽唁唆唇唉唏唐唔唧圃圄埂埃埋埔夏套奘奚姬娉娌娑娓娘娛娜娟娠娣娥娩孫宮宰害宴宵家宸容射屐屑展屘峨峪峭峰峴島峻峽崁巡差師席座庫庭弱徐徑徒恃恆恍恐恕恙恢恣恤恥恨恩恪恫恬恭息恰扇括拭拮拯拱拳拴拷拼拽拾拿持挂指挈按挑挖效敉料旁旅晁時晃晅晉晌晏晒書朔朕栓栗栘校栩株核根格栽桀桁桂桃桅框案桌桐桑桓桔殉殊殷氣氤氦氧氨洋洌洎洗洛洞津洧洩洪洫洮洱洲洵洶洸洹活洽派流烈烊烏烘烙烤爹特狠狡狩玆玲玳玷玻珀珊珍畔留畚畜畝疲疳疵疸疹疼疽疾痂病症皋皰益盍盎真眠眨眩矩砝砟砠砥砧砭砰砲破砷砸祐祕祖祗祚祝神祟祠秘租秣秤秦秧秩窄窈站笆笑粉紊紋納紐純紕紗紙級紛紜素紡索缺羔翁翅耄者耆耕耗耘耙耽耿股肢肥肩肪肫肯肱育肴肺臬臭舀舐舨航舫般芙芝芟芣芥芬芭芯芰花芳芷芸芹芻芽芾虔蚊蚌蚓蚜蚣蚤蚩蚪衰衷衹衽袁袂訊訌討訏訐訑訓訕訖託記豈豹豺財貢起躬軏軒軔辱迂迄迅迆邕酌配酒釗釘釙釜針閃隻馬骨高鬥鬲鬼", "11": "乾偃假偉偌偎偏偕做停健偭偯側偵偶偷偺偽兜冕凰剪副勒動勗勘務匏匐匙匾匿區參唬售唯唱唳唷唸唾啁啃啄商啊問啕啖啗啜啞啟啡啣啤啦啪圈圉國域埠埤執培基堂堅堆堉堊夠娶娼婀婁婆婉婊婚婢婦婪孰宿寂寄寅密寇將專尉屜屝崆崇崎崑崔崖崗崙崛崢崤崧崩巢帳帶帷常庵庶康庸張強彗彩彪彫彬得徘徙徜從徠御恿悄悅悉悌悍悔悖悚悟悠患您戚戛扈挨挪挫振挺挽挾捂捆捉捌捍捎捏捐捕敏救敔敕敖敗敘教斛斜斬旋旌旎族晚晝晞晤晦晨曹曼朗望桶桿梁梂梃梅梆梓梔梗條梟梡梢梧梨梭梯械梱梳梵欲殺毫毬氫浙浚浥浦浩浪浬浮浴海浸浹涅涇消涉涊涌涎涓涔涕烯烹烽焉焊爽牽犁狷狸狹狼狽率珞珠珪班珮琉瓠瓶瓷甜產畢略畦異痊痍痔痕皎盒盔盛眶眷眸眺眼眾硃硎祥票祭移窒窕竟章笙笛笞笠符笨第笮粒粕粗紫紮累細紱紲紳紹紼絀終絃組絆缽罟羚羞翌翎習耜聆聊胃胄背胎胖胚胛胝胞胡胤胥舂舵舶舷船苑苒苓苔苗苛苜苞苟苣若苦苧苯英茁茂范茄茅茆茉處蚯蚱蚵蚶蛀蛄蛆蛇蛉蛋術袈袋袍袒袖袞被規覓訛訝訟訢訣訥訪設許豉豚貧貨販貪貫責赦趺趾軛軟迎近返邢那邦邪酗野釣釦釧釩釭釵閉阡雀雩雪頂頃飢魚鳥鹵鹿麥麻", "12": "傀傅傍傑傖傘備傚傢凱剩割剴創勛勝勞博厥啻啼啾喀喂喃善喇喉喊喋喔喘喙喚喜喝喟喧喪喫喬單喱喲喳喻圍堝堠堡堤堪堯堰報場堵壹壺奠奢婷婿媒媚媛媧孱富寐寒寓尊尋就屠崴嵇嵌嵐巽帽幀幃幅幾庾廁廂廊弼彭徨復循悲悴悵悶悸悻悼悽情惆惇惋惑惕惘惚惜惟惠惡惦戟扉捧捨捩捫捱捲捶捷捺捻掀掃掄授掉掌掏排掖掘掙掛掠採探掣接控推掩措掬敝敞敢散敦斐斑斯普景晰晴晶晷智晾暑曾替最朝期棄棉棋棍棒棕棗棘棚棟棠棣棧森棲棵棹棺棻椅植椎椒欺欽款殖殘殼毯氬氮氯涪涮涯液涵涸涼涿淄淅淆淇淋淌淑淒淘淙淚淞淡淤淦淨淪淫淬淮深淳淵混淹淺添清渚焙焚焜無焦焰然煮牌犀犄猓猖猙猛猜現球琅理琊琍甥甦番畫疏痘痙痛痞痠痢痣登發皓皖皴盜睏短硝硫硬硯稀稅稈程稍窖窗窘竣童筆等筋筍筏筐筑筒答策粟粥結絕絞絡絢給絨絮絰統絲絳翔翕耋聒胭胯胰胱胳胴胸胼能脂脅脆脈脊舒舜茗茨茫茱茲茴茵茶茸茹荀荃草荊荏荐荒荔虛虜蛐蛔蛙蛛蛞蛟蛤蛭街袱裁裂覃視訴訶診註証訾詁詆詐詔評詖詛詞詠象貂貯貲貳貴貶買貸費貼貽貿賀賁赧趁超越跆跋跌跎跑跚跛距軸軻軼辜迢迤迥迦迨迪迫迭述邱邵邶邸酣酥釉量鈇鈉鈍鈐鈑鈔鈕鈞鈣開閎閏閑閒間閔阪阬阮阱防雁雄雅集雇雯雲韌項順須飧馭馮黃黍黑", "13": "亂催傭傯傲傳債傷傻傾僅僇剷剽剿募勢勣勤勦匯嗅嗆嗇嗉嗎嗑嗓嗚嗜嗟嗡嗣嗤嗥嗦嗨嗯園圓塊塋塌塑塒塔塗塘塚塞塢填塭奧媲媳媼媽媾嫁嫂嫉嫌孳嵩嵯幌幹廈廉弒彙徬微惰惱想惴惶惹惺惻愀愁愆愈愉愍愎意愒愕愚愛愜感愣慨戡戢揀揆揉揍描提插揖揚換握揣揩揪揭揮援揹搜敬斟新暄暇暈暉暍暖暗暘會椰楊楓楔楚楛楝楞楠楣楨楫業楮極楷楹概榆榔歇歲殿毀毓毽渙減渝渠渡渣渤渥渦測渭港渲渴游渺渾湃湄湊湍湎湔湖湘湛湟湣湧湩湮湯湲溉滋煆煉煌煎煖煙煜煞煤煥煦照煨煩煬爺牒猥猩猴猶猷琛琢琥琦琨琪琯琳琴琵琶琺當畸痰痱痲痳痴痺痿瘀瘁盞盟睛睜睞睢督睥睦睨睪睫睬矮硼硿碉碌碎碑碓碗碘碰祺祿禁禽稔稚稜稞稟稠窟窠筠筧筮筵筷節粱粳粵絛絹綁綏綑經群羨義聖聘肄肅肆脖脣脤脩脫脯脰舅艇荷荸荻荼莆莉莊莎莒莓莖莘莞莠莢莧莫莽萬虞號蛹蛻蛾蜀蜂蜃蜆蜇蜈蜊蜓衙裊裒裔裕裘裙補裝裟裡覜解詢詣試詨詩詫詬詭詮詰話該詳詹詻詼誅誇誠豢貉貊賂賃賄賅資賈賊跟跡跤跦跨跪路跳跺躲軾較載輊辟農迴迷迸迺追退送逃逅逆郁郃郊郎酩酪酬鈴鈷鈸鈹鈽鈾鈿鉀鉅鉉鉋鉍鉑鉗鉚鉛鉤閘阻阿陀陂附雉雊雋雌雍零雷雹電靖靴靶頊頌預頑頒頓飩飪飭飯飲馱馳馴髡鳩麂鼎鼓鼠", "14": "僎像僑僕僖僚僥僧僩僭僮僱兢凳劂劃匱厭嗶嗷嗽嗾嘀嘆嘈嘉嘍嘎嘐嘔嘖嘗嘛噓圖團塵塹塽塾墀境墅墊墓壽夢夤夥奩奪嫖嫗嫘嫡嫣嫦嫩孵寞察寡寢寤寥實寧寨對屢嶄嶇幔幕幗幛廄廓廖彰愧愴愷愾愿慄慇慈態慌慍慎截搆損搏搓搔搖搗搞搪搬搭搴搶搽搾敲斡旖旗暝暢暨榕榛榜榣榦榨榫榭榮榴榷榻槁槃構槌槍槐槓歉歌氳源準溘溜溝溢溥溧溪溫溯溴溶溺溼滂滄滅滇滑滓滔滕漓煽熄熊熒熔熙爾犒犖猾猿獅琿瑁瑕瑙瑚瑛瑜瑞瑟甄疑瘉瘋瘍瘓瘟瘧盡監睡睹睽睿瞄碟碣碧碩碳磁禍禎福種稱窩窪竭端箄箇箋箏箔箕算箝箠管粹粽精綜綞綠綢綬維綰綱網綴綵綸綺綻綽綾綿緇緊緒罩罪置署翟翠翡聚聞肇脹脾腆腋腌腎腐腑腓腔腕臧臺與舔舞艋菁菅菊菌菔菜菟菠菩華菰菱菲菴菸菽萃萄萇萊萋萌萍萎著蒸蜘蜜蜢蜥蜩蜴蜷蜻蜿裨裯裳裴裸裹製褂誌認誑誓誕誘誚語誡誣誤誥誦誧誨說豪貌貍賑賒賓赫趕趙跼輒輓輔輕辣逍透逐途逕逖逗這通逛逝逞速造逢連郝郡郢酴酵酷酸鉸鉻銀銅銑銓銖銘銜銨銬閡閣閤閥閨閩陋陌降限雒需靼鞅韶頗領颯颱飴飼飽飾駁骯骰髦魁魂鳳鳴鳶麼鼻齊", "15": "僵價僻儀儂億儅儈儉凜劇劈劉劊劍勰厲嘟嘩嘮嘯嘰嘲嘴嘶嘹嘻嘿噎噗噙噴墜增墟墦墨墩墮墳奭嫵嫻嬈嬉嬋嬌審寫寬寮導層履嶔嶝幟幡幢幣廚廝廟廠廢廣弊彆彈影徵德徹慕慘慚慝慟慢慣慧慫慮慰慵慶慷慼慾憂戮摑摒摔摘摟摧摩摭摯摸摹摺摻撇整敵敷數暫暮暱暴槨槭槳槽樁樂樅樊樑樓標樞樟模樣歎歐殤毅毆滌滬滯滲滴滷滾滿漁漂漆漏演漕漠漢漣漩漪漫漬漯漱漲漳漸漾漿熟熨熬熱牖犛獄獎獐瑣瑤瑩瑪瑭瑯瑰畿瘠瘡瘢瘤瘦瘩皚皺盤瞇瞋瞌瞎瞑確碼碾磅磊磋磐磕稷稻稼稽稿穀窮窯箭箱箴箸篁範篆篇篌糊緘緙線緝緞締緣編緩緬緯緲練緹緻罰羯翩耦腥腦腫腮腰腱腳腴腸腹腺興萱萵萸萼落葆葉葛葡董葦葩葫葬葭葵葷蒂蝌蝓蝕蝗蝙蝠蝦蝨蝴蝶蝸衛衝複褊褐褒褓褕褚誰課誶誹誼調諂諄談諉請諍諒論豌豎賜賞賠賡賢賣賤賦質賬趟趣踏踐踝踞踟踡踢踩躺輛輜輝輞輟輥輦輩輪逮週進逵逶逸部郭郵醃醇醉醋銲銳銷銻銼鋁鋅鋇鋒鋤鋪鋰閭閱陘陛陝陞陡院陣除霄霆震霉靠鞋鞍鞏頜頡頫颳餃餅餉養餌駐駑駒駕駙駛駝駟骷髭髮髯鬧魄魅魯魷鴃鴆鴉麩麾黎齒", "16": "儐儒儔儕儘冀冪凝劑劓勳噢噤噥器噩噪噫噬噯噱噶噸噹墾壁壅壇奮嬝嬴學寰彊憊憎憐憑憔憚憤憧憩憫憬憮憲戰撈撐撒撓撕撙撚撞撢撤撥撩撫撬播撮撰撲撳暸暹曄曆曇曉樵樸樹樺樽橄橇橈橋橘橙機橡橢橫歙歷氅潑潔潘潛潟潠潤潦潭潮潯潰潸潺潼澄澆澈澎澗熹熾燃燄燈燉燎燐燒燕燙燜獗瑾璀璃璋瓢甌甍瘴瘸瘺盥盧瞞瞟瞠磚磧磨磬禦穆穋穌積穎窺築篙篛篠篡篤篦篩簑糕糖縈縉縊縐縑縛縝縞縣罵罷羲翮翰翱耨腿膀膂膈膊膏臻舉艘艙蒐蒙蒜蒞蒲蒼蒿蓀蓄蓆蓉蓊蓋蓑蓓螂螃融螞螟螢衡褡褥褪褫褲覦親諛諜諦諧諫諭諮諱諳諶諷諸諺諼諾謀謁謂豫豬豭貓賭賴赭踫踱踴踵踹蹂蹄輯輳輸輻辦辨逼逾遁遂遇遊運遍過遏遐遑道達違都郾鄂鄉醒鉼鋸鋼錄錐錕錘錙錚錠錡錢錦錫錮錯錳錶閻陪陬陰陲陳陴陵陶陷陸雕霍霎霏霑霓霖靛靜靦鞘頤頭頰頷頸頹頻餐餒餓餘駢駭駱骸骼髻鬨鮑鴒鴕鴛鴣鴦鴨黔默龍龜", "17": "償儡優勵嚀嚅嚇嚎嚏嚐壎壑壓壕嬤嬪嬰孺尷屨嶸嶺嶼嶽幫彌徽憶憾懂懇懈應懊懋懍戲戴撻撼撾撿擁擂擄擅擇擊擋操擎擒擔擘據斂曖橾檀檄檐檔檗檜檠檢檣歜殮毚氈澠澡澤澦澧澱澳澴澶澹激濁濂濃營燠燥燦燧燬燭燮燴牆獨璘璜璞璟璣療癆癌盪瞥瞧瞪瞬瞭瞰瞳矯磯磴磷磺礁禧禪穗窿篷篾簇簌簍糙糜糝糞糟糠糢縫縮縯縱縲縴縵縷縹總績縿繁繃繅繆罄罹翳翼聯聰聱聲聳膘膚膛膜膝膠臨艱蓬蓮蓿蔆蔑蔓蔔蔗蔚蔡蔣蔥蔬蔭虧螫螳螺螻蟀蟆蟈蟋蟑蟒褶褸褻褽襄覬謄謊謎謐謗謙講謝謠谿豁豳賸賺賻購賽趨蹈蹉蹊蹋輾輿轂轄轅遘遙遛遜遝遞遠遢遣鄒鄗醜醞醣錨鍊鍋鍍鍔鍚鍛鍥鍬鍰鍵鍾鎂闆闈闊闋闌陽隄隅隆隊隋隍階隸雖霜霞鞠韓顆颶餚餛餞餡館駿騁鮪鮫鮭鮮鴻鴿麋黏黛黜黝點鼾齋", "18": "儲叢嚕壘壙嬸彝彞懣懦戳擠擢擦擬擭擰擱斃斷曙曜朦檬檮檯檳檸檻櫂櫃歟歸殯澀濕濘濛濟濠濡濤濩濫濬濮濯濰濱燸燻燼燾爵獰獲璦璧璨璩環甕癒癖癘瞻瞼瞽瞿礎禮穠穡穢竄竅簞簡簣簧簪簫糧繈繒織繕繙繚繞繡罈翹翻聶職膨膩膳舊蔽蕃蕈蕉蕊蕙蕞蕨蕩蕪蕭蟠蟬蟯蟲覆覲觴謨謫謬謹豐贅蹕蹙蹟蹣蹤蹦軀轉遨適遭遮鄘鄙鄞醫醬釐鎊鎔鎖鎗鎘鎚鎢鎬鎮鎰鎳闐闔闕闖隔隕隘隙雙雛雜雞霤鞣鞦鞭韹題額顎顏顓颺餮餵馥騎髁鬃鬆魍魎魏鯀鯈鯉鯊鯽鵑鵝鵠鵡黠鼕鼬", "19": "儳嚥嚨嚮壞壟壢寵廬懲擲擴擷擺擻擾攀攆曝曠櫓櫚櫛櫝櫥濺濾瀆瀉瀋瀏瀑爆爍牘犢獵獷獸璽璿瓣疆疇癟癡矇礙禱穩穫簷簸簽簾簿籀繩繪繫繭繳繹羶羸羹膺膽膾膿臀臂臃臆臉蕾薄薇薊薑薔薛薜薦薨薪蟹蟻蟾蠅蠍襖襞襟襠譁譆證譎譏識譙譚譜贈贊蹬蹲蹴蹶蹺蹼轍轎轔辭遲遴遵遷選遺遼鄧鄭鄰鄱醮醱鏃鏈鏍鏑鏖鏗鏘鏜鏝鏟鏡鏢鏤鏨關際障離難霧霪靡韜韻願顛類颼餽餾餿騖騙鬍鯖鯛鯧鯨鵪鵬鵲鶉麒麓麗麴龐", "20": "勸嚴嚶嚷壤孀孃孽寶巉懵懶懷懸攏曦朧櫬瀕瀘瀚瀛瀝瀟瀨爐犧獺獻瓊癢癥礦礪礫礬竇競籃籌籍糯糰繼繽纂罌羅耀臍臏艦薩薯薰薹薺藉藍藏藐蠔蠕襤覺觸譟警譫譬譯議贍贏躁躂躅躇躉辮遽避邀邁邂邃還鄴醴釋鏽鐃鐘闡霰露響飄饅饉馨騫騰騵騷鰍鰓鹹麵黨鼯齜齟齡齣", "21": "儷儸嚼囀囁囂屬巍懺攔攘攙斕曩櫺櫻欄殲瀰瀲瀾爛瓏癩矓籐續纏羼臘藕藝藤藥藩藪蠟蠡蠢蠣襪襬覽譴護譽贓躊躋躍轟辯邇邈鄹醺鐫鐮鐲鐳鐵鐸鐺闢隧隨險霸霹顥顧饑饒騾驀驃驅髏魑魔鰥鰭鶯鶴鶸鷂麝黯鼙齦齧", "22": "儻儼囈囉囊夔孿巒巔彎懼懾懿攜攝權歡灌瓔瓖瓤疊癬癮禳竊籟籠聽聾臚藷藹藺藻蘆蘇蘊蘋蘑襯襲觼讀贖贗躑躓轡邊邋鑄鑑鑒隱霽霾韁韃顫饕饗驍驕鬚鰱鰻鰾鷓鷗鼴齪齬龔", "23": "囌巖戀攣攤曬欐灑灘玀籣籤籥纓纔纖蘗蘚蘭蠱變鑠鑣鑤靨顯饜驗驚驛髑髒髓體鱉鱔鱖鱗鷥鷺麟黴鼇", "24": "囑壩攪攫瓚癱癲矗罐臟艷蠶蠹衢讒讓讖贛釀鑪隴靂靄靈韆顰驟鬢魘鱟鷹鹼鹽齲齷", "25": "廳攬欖灞籬籮羈臢蘸蘿蠻觀躡釁鑰鑲顱髖鬣黌", "26": "灣矚讚邏邐酈鑷韉饞驢", "27": "灤纜讜躪釅鑼鑽鑾鑿驥鱷鱸黷", "28": "豔鸚", "29": "爨驪鬱鸛", "30": "鸞", "32": "籲"},e:{"1": "22", "2": "11123233331442", "3": "333322343222243333023311333332323032330020", "4": "40334132203033134333322103333332020433242324331142032231401121303332134122033124434134242133", "5": "34334330423313433311233341233034343043034303110333410133243113223112113333442440133310000034144330203232222444444323031", "6": "3144303022343344302324434033330310343333313302233020313140113330222222223120310334233323233234133333344133111132200003331444414444040422102122333333330333323", "7": "3330404133331134213323012243011201444433333331333313112444401033231332022121303130022222222223331324314214443332002134222223433211131421111113310020010000000000000044444444444444111114142223120003041332013433333332241", "8": "4033233341243431230131332102213143314033333333004333033333313020134304314303430010222222222223144131433443333033243030312233332222222141134431410430144231111111113314314344423333234233110343321111111111114400000000000000000000003234144444444444444444444444444411111434442301320331243323330030003132230032333423434", "9": "31120313433233312341423332340333333334244130421344320303322243020322222222203032242331323232200332042334223123231324213020101111111111111111114441414234433411444103141233434033311111111100000000000000000000000000022114444444444444444444444444444444444442111111111203130033333334222232432030043423141344032222333322000310030000000020423112033100330001004243231433434403133340232244333", "10": "343434424313004341331023340333112333244444333334333232023110334002332312342222231333413212133124303023333333342222222223333301333111111111111111111130333033043313033212341411111111133300000000000000000000003323202244444444444444444444441111111103333333333222224031313334304202343332222222222224333333300000003230040000000000000030234330024100343430022413234044000000000000000003242203313333243013323331334330302333233223433333333400100", "11": "32323243313423321321403311102443413303231211303322111323434143202222222222203321424044133332403321422222222222223312323023303414143331211111111111113302133123203403134432324330333313111111341200000000000000000000002303344444444444444444444441111133131314133333304313222232303003034123223430313300000000143000000000000004013213311234144334023314330000000000000000000000333003033113314130404223331433314041033432323431433233333342344133411144", "12": "044333433033333314331302131001230030033331123222222222222201313442234402333122223432432331440431111111111111111111113443142333113313131423301313301233430314431111111113133300000000000000000000000330330121144444444444444444444444444444444444441111111143303343333333332231314313140231012222000003333100000000003300000000000033102020013413334333000000000000000000313023030334311330333301334433231332044141240413321411434330201233114133341032133333333300333342222223230443333324030", "13": "13232333333133343333033334032332330302222222222222222243240333332200313042111111111111111111111111333033413220230330243333111111110000000000000000000003310234444444444444444444444444444444444411111111111111121230223333333333332214413422334331314412332222222222231330000000000000013200000033234233433314131000000000000000000220212343332112142233433113323333003300332030300411003330333001111333341044131310120314133333333333333333332222230332444433433224113342133033103", "14": "3334313333103133024233113310323343112222222223420114211231443032131311224403301311111111111130343321014133333223111000000000000000000030244444444444444444444444411111120102333333333332242021333103422222203400223100000000003330000000000000000000033331343233412234443231212400000000000000000000000001344312332433410303303123232203403041334003332431313131131033334103213033333333333320040422221412341312343421400442443", "15": "3342121034333333110133333130243422224222323333333011312234343343404412313111111111111111113043313433443343143111100000000000000012322444444444444444444444444444411112423333333332334131234430342222222200000032000000000000000000000000043423133233234330000000000000000000230443301223440442330342133123311233340343433131303331311302301411330224022333333333333333122222222244440320034034322313343130343144443324013", "16": "4333334433323132323230112222412303111111111111131331331313414343343111111000000000000000313444444444444444444441111111111113333342433101443222220000000000000000100000000044300211410403333000000000000000143442013130232113323023432314222334113412333133344442132224023011212233333333333333333333222222222221444444131321303143122401003041120223410", "17": "312113301322224423032222440111111111331023211333133314311000000000031334444444444444411111111131333331121431310132222233010000034343040000000000000000312213233441433130000000000000003111340334313233104443332304334033133132032021311213303213333333333333420312222222213443003203303344440041132103", "18": "331223221133331210431140000000020444444444444444411113103333322413303210003300000010000000013413413300000000000431343343434343343433233324223333333333333103322223333433401222321243033212444443202312", "19": "32132223113034334111000004444444111110333422434210000000000000031021011422100000000000323232431033333314331133343313313332113143433333333333333022114441221130132404444243331134", "20": "3223231142111111104444444131332322221300011000212343000000000031333334223231331434243302133333443443331234434123313", "21": "1133133211331100034441311000310000001131241302333204243333333334222440033144313444203232401", "22": "12211012221113300433323233001110000000003331323344133324431313333444322320", "23": "3211110441000000000043332322321331444431142", "24": "32333113032313333013244434342423232", "25": "11040033004013331010", "26": "4331113331", "27": "4011233333441", "28": "22", "29": "1120", "30": "1", "32": "0"}};
+</script>
+<script>// ===== 擇日（農民曆吉日）＋安太歲 =====
+const ZERI=(function(){
+const G='甲乙丙丁戊己庚辛壬癸',Z='子丑寅卯辰巳午未申酉戌亥',zi=z=>Z.indexOf(z);
+const GW={甲:'木',乙:'木',丙:'火',丁:'火',戊:'土',己:'土',庚:'金',辛:'金',壬:'水',癸:'水'};
+const ZW={子:'水',丑:'土',寅:'木',卯:'木',辰:'土',巳:'火',午:'火',未:'土',申:'金',酉:'金',戌:'土',亥:'水'};
+const SX='鼠牛虎兔龍蛇馬羊猴雞狗豬';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const CHONG=(a,b)=>Math.abs(zi(a)-zi(b))===6,HE=(a,b)=>(zi(a)+zi(b))%12===1;
+const SANHE=[['申','子','辰'],['亥','卯','未'],['寅','午','戌'],['巳','酉','丑']],sanhe=(a,b)=>a!==b&&SANHE.some(g=>g.includes(a)&&g.includes(b));
+const XING=[['寅','巳'],['巳','申'],['申','寅'],['丑','戌'],['戌','未'],['未','丑'],['子','卯'],['卯','子']],xing=(a,b)=>XING.some(([x,y])=>x===a&&y===b)||(a===b&&'辰午酉亥'.includes(a));
+const HAI=['子未','丑午','寅巳','卯辰','申亥','酉戌'],hai=(a,b)=>HAI.some(p=>p===a+b||p===b+a);
+const PO=['子酉','卯午','辰丑','未戌','寅亥','巳申'],po=(a,b)=>PO.some(p=>p===a+b||p===b+a);
+const JC='建除滿平定執破危成收開閉';
+const JC_DESC={建:'萬物初建，宜出行、上任；不宜動土、開倉',除:'除舊佈新，宜清掃、治病、動土；不宜嫁娶遠行',滿:'圓滿豐收，宜開市、祈福、納財；不宜動土、服藥',平:'平常之日，宜修補、平整；大事不宜',定:'安定穩固，宜嫁娶、簽約、入宅；不宜訴訟、出行',執:'執持守成，宜立約、捕捉、建築；不宜搬遷開市',破:'月破大耗，諸事不宜，只宜拆除、破屋',危:'危險之日，宜安床、祭祀；不宜登高、出遠門',成:'萬事成就，嫁娶、開市、入宅、簽約皆宜',收:'收穫收藏，宜納財、收帳、入學；不宜安葬、出行',開:'開通順利，宜開市、嫁娶、入宅、出行；不宜動土安葬',閉:'閉塞收藏，宜築堤、安葬；其他大事不宜'};
+const SHEN=['青龍','明堂','天刑','朱雀','金匱','天德','白虎','玉堂','天牢','玄武','司命','勾陳'],HUANG=['青龍','明堂','金匱','天德','玉堂','司命'];
+const SHEN_START={寅:'子',申:'子',卯:'寅',酉:'寅',辰:'辰',戌:'辰',巳:'午',亥:'午',子:'申',午:'申',丑:'戌',未:'戌'};
+const XIU='角亢氐房心尾箕斗牛女虛危室壁奎婁胃昴畢觜參井鬼柳星張翼軫',XIU_GOOD='角房尾箕斗室壁婁胃畢參井張軫';
+const XIU_ANI=['木蛟','金龍','土貉','日兔','月狐','火虎','水豹','木獬','金牛','土蝠','日鼠','月燕','火豬','水貐','木狼','金狗','土雉','日雞','月烏','火猴','水猿','木犴','金羊','土獐','日馬','月鹿','火蛇','水蚓'];
+const SHA={申:'南',子:'南',辰:'南',寅:'北',午:'北',戌:'北',巳:'東',酉:'東',丑:'東',亥:'西',卯:'西',未:'西'};
+const YANGGONG={1:[13],2:[11],3:[9],4:[7],5:[5],6:[3],7:[1,29],8:[27],9:[25],10:[23],11:[21],12:[19]};
+const ACTS={
+  嫁娶:{w:{成:2,開:1.5,定:1.5,除:0.5,滿:0.5,危:0.5,執:0,收:0,建:-1,平:-1,破:-3,閉:-2},note:'婚禮、訂婚、登記'},
+  搬家入宅:{w:{成:2,開:2,定:1.5,除:1,滿:1,執:0,危:0,收:0.5,建:-0.5,平:-1,破:-3,閉:-2},note:'搬家、入厝、安床'},
+  開市開業:{w:{成:2,開:2,滿:1.5,定:1,除:0.5,收:1,執:0.5,危:0,建:0,平:-1,破:-3,閉:-2},note:'開幕、開工、新店'},
+  簽約交易:{w:{成:2,開:1.5,定:1.5,執:1,收:1,滿:0.5,除:0,危:0,建:0,平:-0.5,破:-3,閉:-2},note:'簽約、買賣、交屋'},
+  動土裝修:{w:{除:1.5,成:1.5,定:1,開:1,執:0.5,危:0,滿:0,收:0,建:-1,平:-0.5,破:-3,閉:-2},note:'動土、裝潢、修造'},
+  出行旅遊:{w:{成:1.5,開:1.5,除:1,建:1,定:0.5,滿:0,執:0,收:0,平:0,危:-0.5,破:-3,閉:-2},note:'出國、遠行、出差'},
+  祈福祭祀:{w:{成:1.5,開:1.5,除:1,定:1,滿:1,建:0.5,平:0.5,危:0.5,執:0.5,收:0.5,破:-1,閉:-1},note:'拜拜、祈福、安太歲'}
+};
+const JD0=Date.UTC(2026,0,1); // 2026-01-01 值井宿
+function bzAt(y,m,d){return BAZI.compute({y,m,d,hh:12,mm:0,tz:8,dst:false,gender:'男'})}
+function lunar(y,m,d){try{const r=iztro.astro.bySolar(`${y}-${m}-${d}`,6,'男',true,'zh-TW');return {s:r.lunarDate.replace(/^.*年/,''),m:r.rawDates.lunarDate.lunarMonth,d:r.rawDates.lunarDate.lunarDay,leap:r.rawDates.lunarDate.isLeap}}catch(e){return {s:'',m:0,d:0}}}
+function dayInfo(dt){const y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate();const b=bzAt(y,m,d),[yp,mp,dp]=b.P;
+  const jc=JC[(zi(dp[1])-zi(mp[1])+12)%12];
+  const shen=SHEN[(zi(dp[1])-zi(SHEN_START[mp[1]])+12)%12];
+  const n=Math.round((Date.UTC(y,m-1,d)-JD0)/864e5),xi=((21+n)%28+28)%28;
+  const lu=lunar(y,m,d);
+  // 四絕：立春、立夏、立秋、立冬前一日
+  const nx=bzAt(...(()=>{const t=new Date(dt);t.setDate(t.getDate()+1);return [t.getFullYear(),t.getMonth()+1,t.getDate()]})());
+  const sijue=nx.P[1]!==mp&&'寅巳申亥'.includes(nx.P[1][1]);
+  const yg=lu.m&&!lu.leap&&(YANGGONG[lu.m]||[]).includes(lu.d);
+  const suipo=CHONG(dp[1],yp[1]);
+  return {y,m,d,wd:'日一二三四五六'[dt.getDay()],yp,mp,dp,jc,shen,huang:HUANG.includes(shen),xiu:XIU[xi],xiuAni:XIU_ANI[xi],xiuGood:XIU_GOOD.includes(XIU[xi]),chong:SX[(zi(dp[1])+6)%12],chongZ:Z[(zi(dp[1])+6)%12],sha:SHA[dp[1]],lunar:lu.s,sijue,yg,suipo}}
+function personal(info,who){const r={sc:0,notes:[],bad:false};if(!who)return r;const dp=info.dp;
+  if(CHONG(dp[1],who.yz)){r.sc-=5;r.bad=true;r.notes.push(`沖${who.name}生肖（${SX[zi(who.yz)]}）`)}
+  if(who.dz){if(CHONG(dp[1],who.dz)){r.sc-=1;r.notes.push(`沖${who.name}日支`)}const KE={木:'土',土:'水',水:'火',火:'金',金:'木'};if(who.dg&&CHONG(dp[1],who.dz)&&(KE[GW[dp[0]]]===GW[who.dg]||KE[GW[who.dg]]===GW[dp[0]])){r.sc-=1;r.notes.push(`與${who.name}日柱天剋地沖`)}}
+  if(HE(dp[1],who.yz)||sanhe(dp[1],who.yz)){r.sc+=0.5;r.notes.push(`與${who.name}生肖${HE(dp[1],who.yz)?'六合':'三合'}`)}
+  if(who.xi){const xj=w=>who.xi.includes(w)?1:who.ji.includes(w)?-1:0;const s=xj(GW[dp[0]])+xj(ZW[dp[1]]);r.sc+=0.4*s;if(s>0)r.notes.push(`日干支五行是${who.name}喜用`);if(s<0)r.notes.push(`日干支五行是${who.name}忌神`)}
+  return r}
+function score(info,act,whos){const A=ACTS[act];let sc=A.w[info.jc];const why=[];
+  sc+=info.huang?1:-0.7;sc+=info.xiuGood?0.4:-0.4;
+  if(info.suipo){sc-=3;why.push('歲破日')}if(info.sijue){sc-=2;why.push('四絕日')}if(info.yg){sc-=1.5;why.push('楊公忌日')}
+  let bad=false;const pn=[];whos.forEach(w=>{const p=personal(info,w);sc+=p.sc;if(p.bad)bad=true;pn.push(...p.notes)});
+  return {sc,why,bad,pn}}
+function whoList(){const L=[];if(typeof BZ!=='undefined'&&BZ&&BZ.P){L.push({name:'你',yz:BZ.P[0][1],dz:BZ.P[2][1],dg:BZ.P[2][0],xi:BZ.xi,ji:BZ.ji})}
+  const y2=+$('zrY2').value;if(y2>1900&&y2<2100){const b=bzAt(y2,7,1);L.push({name:'對方',yz:b.P[0][1]})}
+  return L}
+function grade(s){return s>=3.5?['大吉','#1a8f3c']:s>=2?['吉','#2e7d32']:s>=0.5?['小吉','#6a8f2e']:s>-1?['平','#888']:['不宜','#c62828']}
+function find(){const act=$('zrAct').value,days=Math.min(+$('zrN').value||60,180);const st=$('zrD').value?new Date($('zrD').value+'T12:00:00'):new Date();
+  const whos=whoList(),rows=[];for(let i=0;i<days;i++){const dt=new Date(st);dt.setDate(st.getDate()+i);const info=dayInfo(dt);const s=score(info,act,whos);rows.push({info,...s})}
+  const ok=rows.filter(r=>!r.bad&&r.sc>=2).sort((a,b)=>b.sc-a.sc).slice(0,12).sort((a,b)=>new Date(a.info.y,a.info.m-1,a.info.d)-new Date(b.info.y,b.info.m-1,b.info.d));
+  const avoid=rows.filter(r=>r.bad||r.sc<=-2).length;
+  let h=`<p class="small mute">${esc(act)}（${ACTS[act].note}）・${days} 天內共找到 ${ok.length} 個好日子，${avoid} 天不宜。${whos.length?'已避開與'+whos.map(w=>w.name).join('、')+'生肖相沖的日子。':'輸入生辰排盤後，會再避開沖到你生肖的日子。'}</p>`;
+  if(!ok.length)h+='<p>這段期間沒有特別理想的日子，可以把天數拉長再找。</p>';
+  h+='<div class="zr-list">'+ok.map(r=>{const I=r.info,[g,c]=grade(r.sc);return `<div class="card" style="margin:8px 0;padding:10px 12px;border-left:4px solid ${c}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${I.y}/${I.m}/${I.d}（${I.wd}）</b><span style="color:${c};font-weight:700">${g}</span></div>
+  <div class="small">農曆${esc(I.lunar)}・${I.dp}日・${I.jc}日・${I.shen}${I.huang?'（黃道）':'（黑道）'}・${I.xiu}${I.xiuAni}</div>
+  <div class="small mute">${JC_DESC[I.jc]}。沖${I.chong}・煞${I.sha}${r.pn.length?'｜'+esc(r.pn.join('、')):''}</div></div>`}).join('')+'</div>';
+  $('zrOut').innerHTML=h}
+function today1(){const dt=$('zrD').value?new Date($('zrD').value+'T12:00:00'):new Date();const I=dayInfo(dt),whos=whoList();
+  const acts=Object.keys(ACTS).map(a=>[a,score(I,a,whos)]);const good=acts.filter(([a,s])=>!s.bad&&s.sc>=1.5).map(x=>x[0]),bad=acts.filter(([a,s])=>s.bad||s.sc<0).map(x=>x[0]);
+  const pn=[...new Set(whos.flatMap(w=>personal(I,w).notes))];
+  $('zrOut').innerHTML=`<div class="card" style="padding:12px"><h3 style="margin:0 0 6px">${I.y}/${I.m}/${I.d}（${I.wd}）農曆${esc(I.lunar)}</h3>
+  <p>${I.yp}年 ${I.mp}月 ${I.dp}日・<b>${I.jc}日</b>・${I.shen}${I.huang?'<b style="color:#1a8f3c">黃道</b>':'<b style="color:#c62828">黑道</b>'}・值日星宿 ${I.xiu}${I.xiuAni}（${I.xiuGood?'吉':'凶'}）</p>
+  <p class="small">${JC_DESC[I.jc]}。</p><p class="small">沖${I.chong}（${I.chongZ}）・煞${I.sha}${I.suipo?'・<b>歲破日</b>':''}${I.sijue?'・<b>四絕日</b>':''}${I.yg?'・<b>楊公忌日</b>':''}</p>
+  <p><b style="color:#1a8f3c">宜：</b>${good.join('、')||'諸事平平'}　<b style="color:#c62828">忌：</b>${bad.join('、')||'—'}</p>${pn.length?`<p class="small">與你的關係：${esc(pn.join('、'))}</p>`:''}</div>`}
+
+// ===== 安太歲 =====
+function taisui(){const Y=+$('tsY').value||new Date().getFullYear();const yb=bzAt(Y,7,1).P[0];const tz=yb[1];
+  const rel=z=>{const r=[];if(z===tz)r.push(['值太歲',3]);if(CHONG(z,tz))r.push(['沖太歲',3]);if(z!==tz&&(xing(z,tz)||xing(tz,z)))r.push(['刑太歲',2]);if(hai(z,tz))r.push(['害太歲',1.5]);if(po(z,tz))r.push(['破太歲',1]);return r};
+  const me=(typeof BZ!=='undefined'&&BZ&&BZ.P)?BZ.P[0][1]:null;
+  const rows=[...Z].map(z=>{const r=rel(z);const lv=r.reduce((a,x)=>Math.max(a,x[1]),0);return {z,r,lv}});
+  let h=`<p>${Y} 年是<b>${yb}年</b>（${SX[zi(tz)]}年），太歲在${tz}。</p>`;
+  if(me){const r=rel(me),bz=BZ.P;const extra=[];if(CHONG(bz[2][1],tz))extra.push('流年沖到你的日支（夫妻宮），感情、居家容易有變動');if(bz[2][1]===tz)extra.push('流年和日支相同（伏吟），心情起伏、舊事重提');
+    h+=`<div class="card" style="padding:12px;border-left:4px solid ${r.length?'#c62828':'#1a8f3c'}"><b>你屬${SX[zi(me)]}（${me}）：</b>${r.length?r.map(x=>x[0]).join('、')+'。建議年初安太歲、行事保守，重大決定多想一步。':'今年沒有犯太歲。'}${extra.length?'<br><span class="small">'+extra.join('；')+'。</span>':''}</div>`}
+  h+=`<table class="t" style="width:100%;margin-top:8px"><tr><th>生肖</th><th>關係</th><th>建議</th></tr>${rows.map(x=>`<tr${x.z===me?' style="background:#fff4e5"':''}><td>${SX[zi(x.z)]}（${x.z}）</td><td>${x.r.map(y=>y[0]).join('、')||'—'}</td><td class="small">${x.lv>=3?'宜安太歲':x.lv>=1.5?'可安太歲、凡事謹慎':x.lv>0?'小心小人、口舌':'平順'}</td></tr>`).join('')}</table>
+  <p class="small mute">值太歲（本命年）、沖太歲影響最大，刑、害、破較輕。安太歲是民俗信仰，求的是心安；實際上多注意健康、財務與人際就好。</p>`;
+  $('tsOut').innerHTML=h}
+
+function init(){const z=$('tab-zeri'),t=$('tab-taisui');if(!z||!t)return;
+  z.innerHTML=`<div class="card"><h2>擇日・農民曆</h2><p class="small mute">依建除十二神、黃道黑道、二十八星宿、歲破、四絕、楊公忌日排吉凶，再避開與你（和對方）生肖相沖的日子，並參考你八字的喜用神。黃道以節氣月計算，各家農民曆可能略有出入。</p>
+  <div class="row"><label>事項</label><select id="zrAct">${Object.keys(ACTS).map(a=>`<option>${a}</option>`).join('')}</select><label>從</label><input type="date" id="zrD"><label>天數</label><select id="zrN"><option>30</option><option selected>60</option><option>90</option><option>180</option></select></div>
+  <div class="row" style="margin-top:6px"><label>對方出生年（選填，如結婚）</label><input id="zrY2" type="number" min="1901" max="2099" placeholder="例如 1992" style="width:110px"></div>
+  <div class="row" style="margin-top:8px"><button class="primary" id="zrGo">找好日子</button><button id="zrOne">看這一天</button></div><div id="zrOut" style="margin-top:10px"></div></div>`;
+  t.innerHTML=`<div class="card"><h2>安太歲・犯太歲查詢</h2><div class="row"><label>年份</label><input id="tsY" type="number" min="1901" max="2099" style="width:110px"><button class="primary" id="tsGo">查詢</button></div><div id="tsOut" style="margin-top:10px"></div></div>`;
+  $('tsY').value=new Date().getFullYear()+(new Date().getMonth()>=10?1:0);
+  $('zrGo').onclick=()=>safe(find,'zrOut');$('zrOne').onclick=()=>safe(today1,'zrOut');$('tsGo').onclick=()=>safe(taisui,'tsOut');
+  safe(taisui,'tsOut');
+  const ra=renderAll;renderAll=function(){ra();try{taisui()}catch(e){}const o=$('zrOut');if(o)o.innerHTML=''}}
+return {init,dayInfo,score,ACTS};
+})();
+ZERI.init();
+</script>
+<script>// ===== 風水：八宅（命卦＋宅卦）＋ 玄空飛星（運盤＋流年） =====
+const FENGSHUI=(function(){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIRS=['北','東北','東','東南','南','西南','西','西北'];
+const GUA={1:'坎',2:'坤',3:'震',4:'巽',6:'乾',7:'兌',8:'艮',9:'離'};
+const GUA_DIR={1:'北',8:'東北',3:'東',4:'東南',9:'南',2:'西南',7:'西',6:'西北'};
+const DIR_NUM={北:1,東北:8,東:3,東南:4,南:9,西南:2,西:7,西北:6};
+const STARS8=['生氣','天醫','延年','伏位','禍害','六煞','五鬼','絕命'];
+const BZT={1:['東南','東','南','北','西','西北','東北','西南'],2:['東北','西','西北','西南','東','南','東南','北'],3:['南','北','東南','東','西南','東北','西北','西'],4:['北','南','東','東南','西北','西','西南','東北'],
+  6:['西','東北','西南','西北','東南','北','東','南'],7:['西北','西南','東北','西','北','東南','南','東'],8:['西南','西北','西','東北','南','東','北','東南'],9:['東','東南','北','南','東北','西南','西','西北']};
+const S8D={生氣:'最旺的方位，主財運、活力、貴人',天醫:'主健康、貴人、病後康復',延年:'主感情、人緣、婚姻和睦',伏位:'主平穩、專注、適合靜思',禍害:'小凶，主口舌、小病、是非',六煞:'凶，主感情糾紛、桃花劫、破財',五鬼:'凶，主意外、火災、小人',絕命:'大凶，主重病、大破財'};
+const EAST=[1,3,4,9];
+function kua(y,g){const n=y%100;let k;if(y<2000)k=g==='男'?(100-n)%9:(n-4)%9;else k=g==='男'?(99-n)%9:(n+6)%9;k=((k%9)+9)%9;if(k===0)k=9;if(k===5)k=g==='男'?2:8;return k}
+const dirOf=deg=>DIRS[Math.floor(((deg+22.5)%360+360)%360/45)];
+// ---- 玄空 ----
+const MT=[['壬',1,0],['子',1,1],['癸',1,2],['丑',8,0],['艮',8,1],['寅',8,2],['甲',3,0],['卯',3,1],['乙',3,2],['辰',4,0],['巽',4,1],['巳',4,2],['丙',9,0],['午',9,1],['丁',9,2],['未',2,0],['坤',2,1],['申',2,2],['庚',7,0],['酉',7,1],['辛',7,2],['戌',6,0],['乾',6,1],['亥',6,2]];
+const mtOf=deg=>MT[Math.floor((((deg-337.5)%360)+360)%360/15)];
+const yangOf=(pal,ord)=>[1,3,7,9].includes(pal)?ord===0:ord!==0;
+const SEQ=[5,6,7,8,9,1,2,3,4];
+function fly(start,fwd){const o={};SEQ.forEach((p,k)=>{o[p]=fwd?((start-1+k)%9)+1:(((start-1-k)%9)+9)%9+1});return o}
+const periodOf=y=>Math.floor((y-1864)/20)%9+1;
+function yearStar(y){return ((((1-(y-2026))%9)+9)%9)||9}
+const STAR={1:['一白','貪狼','水','桃花、文昌、官運'],2:['二黑','巨門','土','病符，主疾病'],3:['三碧','祿存','木','是非口舌、官非'],4:['四綠','文曲','木','文昌、考試、文筆'],5:['五黃','廉貞','土','災厄，最凶'],6:['六白','武曲','金','偏財、權力、貴人'],7:['七赤','破軍','金','破財、盜賊、口舌'],8:['八白','左輔','土','正財、置產'],9:['九紫','右弼','火','喜慶、名聲、當旺']};
+function vigor(s,P){const d=((s-P)+9)%9;return d===0?'旺':d===1?'生':d===2?'次生':d===8?'退':(s===5||s===2||s===3||s===7)?'煞':'衰'}
+function xuankong(deg,built){const P=periodOf(built);const sit=mtOf((deg+180)%360),face=mtOf(deg);const base=fly(P,true);
+  const ms=base[sit[1]],fs=base[face[1]];
+  const dirM=s=>{if(s===5)return null;return MT.find(m=>m[1]===s&&m[2]===0)};
+  const fwdFor=(s,mt)=>s===5?yangOf(mt[1],mt[2]):yangOf(s,mt[2]);
+  const shan=fly(ms,fwdFor(ms,sit)),xiang=fly(fs,fwdFor(fs,face));
+  let ge='';if(shan[sit[1]]===P&&xiang[face[1]]===P)ge='旺山旺向（最佳格局，丁財兩旺）';else if(shan[face[1]]===P&&xiang[sit[1]]===P)ge='上山下水（丁財兩失，需靠擺設補救）';else if(shan[face[1]]===P&&xiang[face[1]]===P)ge='雙星到向（旺財，人丁要靠向首有水有山補）';else if(shan[sit[1]]===P&&xiang[sit[1]]===P)ge='雙星到坐（旺丁，財運要靠坐後有水補）';else ge='一般格局';
+  return {P,sit,face,base,shan,xiang,ge}}
+const PAL_DIR={1:'北',2:'西南',3:'東',4:'東南',5:'中宮',6:'西北',7:'西',8:'東北',9:'南'};
+const GRID=[[4,9,2],[3,5,7],[8,1,6]]; // 上南下北（傳統羅盤方向）
+const FIX={5:'放金屬製品（銅器、銅鈴、六帝錢）化解，避免在此動土、敲打',2:'放銅葫蘆或金屬擺設，避免長時間待在這裡',3:'擺紅色物品或燈光，減少口舌爭執',7:'放一盆清水或深色擺設，保管好財物'};
+function render(){const y=+$('fsYear').value||new Date().getFullYear();let deg=+$('fsDeg').value;if(!(deg>=0&&deg<360)){$('fsOut').innerHTML='<p>請輸入房子朝向的度數（0–359），或從選單選一個方向。</p>';return}
+  const built=+$('fsBuilt').value||new Date().getFullYear();
+  let by=null,g=null;if(typeof BZ!=='undefined'&&BZ&&BIRTH){by=BZ.yy||BIRTH.y;g=BIRTH.gender}
+  const my=+$('fsBY').value;if(my>1900){by=my;g=$('fsG').value}
+  const face=dirOf(deg),sitD=dirOf(deg+180),zk=DIR_NUM[sitD];
+  let h=`<h3>一、八宅：房子和你合不合</h3><p>房子<b>坐${sitD}朝${face}</b>（${deg}°），是<b>${GUA[zk]}宅</b>，屬${EAST.includes(zk)?'東四宅':'西四宅'}。</p>`;
+  if(by){const k=kua(by,g);const same=EAST.includes(k)===EAST.includes(zk);
+    h+=`<p>你的命卦是<b>${GUA[k]}卦</b>（${by} 年生・${g}），屬${EAST.includes(k)?'東四命':'西四命'}，${same?'<b style="color:#1a8f3c">和房子同組，人宅相配</b>':'<b style="color:#c62828">和房子不同組</b>，靠床位、書桌朝向自己的吉方來調整'}。</p>`;
+    const t=BZT[k];h+=`<table class="t" style="width:100%"><tr><th>你的方位</th><th>方向</th><th>用途建議</th></tr>${STARS8.map((s,i)=>`<tr${i<4?' style="background:#f3faf3"':''}><td><b>${s}</b></td><td>${t[i]}</td><td class="small">${S8D[s]}${i===0?'。書桌、辦公座位面向這裡':i===1?'。床頭朝這裡、或作臥室':i===2?'。夫妻臥室、客廳沙發':i===3?'。書房、靜心的角落':i>=4?'。適合放廁所、儲藏室、爐灶（坐凶向吉）':''}</td></tr>`).join('')}</table>`;
+    const md=t.slice(0,4);h+=`<p class="small">大門在${face}方：${md.includes(face)?'是你的吉方，很好':'不在你的吉方，可在玄關擺放植物、保持明亮，或常走吉方的側門'}。</p>`}
+  else h+='<p class="small mute">輸入生辰排盤（或在下面填出生年與性別）後，會算出你的命卦和個人吉凶方位。</p>';
+  const X=xuankong(deg,built);const ys=yearStar(y),yr=fly(ys,true);
+  h+=`<h3>二、玄空飛星：${X.P} 運宅・${X.sit[0]}山${X.face[0]}向</h3><p>格局：<b>${X.ge}</b>。${built} 年建成或入住，屬 ${X.P} 運（每 20 年一運，九運是 2024–2043）。</p>
+  <table class="t" style="width:100%;text-align:center;table-layout:fixed">${GRID.map(r=>`<tr>${r.map(p=>{const tags=[];const v=vigor(X.xiang[p],X.P);if(p!==5){if(v==='旺'||v==='生')tags.push('<span style="color:#1a8f3c">財位</span>');if(['旺','生'].includes(vigor(X.shan[p],X.P)))tags.push('<span style="color:#2b62c4">人丁</span>');if(yr[p]===5)tags.push('<b style="color:#c62828">五黃</b>');if(yr[p]===2)tags.push('<b style="color:#c62828">二黑</b>')}
+    return `<td style="padding:8px;vertical-align:top;${p===5?'background:#faf6ee':''}"><div class="small mute">${PAL_DIR[p]}</div><div style="font-size:18px"><b>${X.shan[p]}</b> <b style="color:#8a2c2c">${X.xiang[p]}</b></div><div class="small">運${X.base[p]}・年<b>${yr[p]}</b></div><div class="small">${tags.join(' ')}</div></td>`}).join('')}</tr>`).join('')}</table>
+  <p class="small mute">每格：左＝山星（人丁、健康），右＝向星（財運），下＝運星與 ${y} 年流年星。表格上南下北，照傳統羅盤方向。</p>`;
+  const tips=[];[1,2,3,4,6,7,8,9].forEach(p=>{const v=vigor(X.xiang[p],X.P),s=vigor(X.shan[p],X.P);
+    if(v==='旺')tips.push(`<b>${PAL_DIR[p]}</b>：向星${X.xiang[p]}當旺，是全屋財位，適合大門、客廳、工作區，保持明亮通暢、可放流水擺設`);
+    else if(v==='生')tips.push(`<b>${PAL_DIR[p]}</b>：向星${X.xiang[p]}生氣，未來財位，適合常活動的空間`);
+    if(s==='旺')tips.push(`<b>${PAL_DIR[p]}</b>：山星${X.shan[p]}當旺，適合臥室、長輩房，利健康人丁，宜安靜、放穩重家具`);
+    if((X.shan[p]===1&&X.xiang[p]===4)||(X.shan[p]===4&&X.xiang[p]===1)||yr[p]===4)tips.push(`<b>${PAL_DIR[p]}</b>：一四同宮或流年四綠，文昌位，適合書桌、孩子讀書`)});
+  const warn=[];[1,2,3,4,5,6,7,8,9].forEach(p=>{[yr[p]].forEach(s=>{if(FIX[s])warn.push(`<b>${PAL_DIR[p]}</b>（${y} 年${STAR[s][0]}：${STAR[s][3]}）：${FIX[s]}`)});if(p!==5&&X.xiang[p]===5)warn.push(`<b>${PAL_DIR[p]}</b>：向星五黃，長期不宜作大門或常坐的位置`)});
+  h+=`<h4>適合怎麼用</h4><ul class="small">${tips.map(t=>`<li>${t}</li>`).join('')||'<li>格局平穩，依八宅吉方安排即可</li>'}</ul><h4>${y} 年要注意的方位</h4><ul class="small">${warn.map(t=>`<li>${t}</li>`).join('')}</ul>
+  <h4>九星意義</h4><p class="small">${Object.entries(STAR).map(([k,v])=>`${v[0]}（${v[2]}）${v[3]}`).join('；')}。</p>
+  <p class="small mute">風水只算方位與時間，看不到你家外面的環境（巒頭：路沖、反弓、高樓壓迫等），那部分需要實地看。化解方式是傳統做法，求的是心安與整理環境。</p>`;
+  $('fsOut').innerHTML=h}
+function init(){const sec=$('tab-fs');if(!sec)return;
+  sec.innerHTML=`<div class="card"><h2>風水：八宅＋玄空飛星</h2><p class="small mute">站在大門（或主要採光的陽台、落地窗）往外看，用手機指南針量「面向」的度數。所有計算都在你的瀏覽器裡。</p>
+  <div class="row"><label>房子朝向</label><select id="fsSel"><option value="">選方向</option>${DIRS.map((d,i)=>`<option value="${i*45}">朝${d}（${i*45}°）</option>`).join('')}</select><label>或度數</label><input id="fsDeg" type="number" min="0" max="359" placeholder="例如 165" style="width:90px"></div>
+  <div class="row" style="margin-top:6px"><label>建成／入住年</label><input id="fsBuilt" type="number" min="1900" max="2100" style="width:90px"><label>看哪一年</label><input id="fsYear" type="number" min="1900" max="2100" style="width:90px"></div>
+  <div class="row small" style="margin-top:6px"><label>沒排盤時：出生年</label><input id="fsBY" type="number" min="1901" max="2099" style="width:90px" placeholder="選填"><select id="fsG"><option>男</option><option>女</option></select><span class="mute">（立春前出生請填前一年）</span></div>
+  <div class="row" style="margin-top:8px"><button class="primary" id="fsGo">看風水</button></div><div id="fsOut" style="margin-top:10px"></div></div>`;
+  const Y=new Date().getFullYear();$('fsBuilt').value=Y;$('fsYear').value=Y+(new Date().getMonth()>=10?1:0);
+  $('fsSel').onchange=()=>{if($('fsSel').value!=='')$('fsDeg').value=$('fsSel').value};
+  $('fsGo').onclick=()=>safe(render,'fsOut')}
+return {init,kua,xuankong,yearStar,fly,mtOf};
+})();
+FENGSHUI.init();
+</script>
+<script>// ===== 姓名學：康熙筆畫・三才五格・八十一數・八字喜用 =====
+const NAME=(function(){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EL='木火土金水';
+const MAP={};for(const k in NAMEDATA.c){const cs=[...NAMEDATA.c[k]],es=NAMEDATA.e[k];cs.forEach((c,i)=>MAP[c]=[+k,EL[+es[i]]])}
+const FUXING=['歐陽','司馬','上官','諸葛','東方','皇甫','尉遲','公孫','慕容','長孫','令狐','司徒','夏侯','鍾離','宇文','軒轅','端木','西門','南宮','万俟','張簡','范姜','歐陽','左丘','呼延','澹臺'];
+const numEl=n=>EL[Math.floor(((n%10)+9)%10/2)];// 1,2木 3,4火 5,6土 7,8金 9,0水
+const SHENG={木:'火',火:'土',土:'金',金:'水',水:'木'},KE={木:'土',土:'水',水:'火',火:'金',金:'木'};
+const N81=['','太極・萬物開泰','兩儀・混沌未定','三才・天地人和','四象・待於生發','五行・福祿長壽','六爻・安穩餘慶','七政・剛毅果斷','八卦・意志剛健','大成・利去功空','終結・萬事終局','旱苗逢雨・穩健','掘井無泉・薄弱','春日牡丹・智略','破兆・家庭緣薄','福壽・慈祥有德','厚重・貴人得助','剛強・突破萬難','鐵鏡重磨・有志竟成','多難・風雲蔽月','屋下藏金・非業破運','明月中天・獨立權威','秋草逢霜・薄弱','壯麗・旭日東昇','掘藏得金・家門餘慶','英俊・資性英敏','變怪・波瀾起伏','增長・自我心強','闊水浮萍・遭難','智謀・財力歸集','非運・吉凶參半','春日花開・智勇得志','寶馬金鞍・僥倖多望','旭日昇天・家門隆昌','破家・見識短小','高樓望月・溫和平靜','波瀾重疊・常陷困境','猛虎出林・權威顯達','磨鐵成針・藝術有成','富貴榮華・變化無窮','退安・謹慎保安','有德・德望高大','寒蟬在柳・博識多能','散財・外祥內苦','煩悶・破家亡身','順風・新生泰和','浪裡淘金・載寶沉舟','點石成金・開花結果','古松立鶴・德智兼備','轉變・吉凶難分','小舟入海・一成一敗','沉浮・盛衰交加','達眼・卓識先見','曲卷難星・外祥內患','石上栽花・多難不和','善惡・外美內苦','浪裡行舟・歷盡艱辛','日照春松・寒雪青松','晚行遇月・先苦後甘','寒蟬悲風・無謀','無謀・動搖不安','牡丹芙蓉・名利雙收','衰敗・內外不和','舟出平海・富貴榮華','非命・骨肉分離','巨流歸海・富貴長壽','岩頭步馬・進退兩難','順風通達・天賦幸運','順風吹帆・發明能智','非業・坐立不安','殘菊逢霜・寂寞','石上金花・一成一衰','勞苦・先甘後苦','無勇・志高力微','殘菊經霜・無能無智','退守・保守平安','離散・傾覆','半吉・家庭有悅','晚苦・禍福參半','雲頭望月・身疲力盡','遁吉・辛苦不絕','萬物回春・還本歸元'];
+const GOOD=new Set([1,3,5,6,7,8,11,13,15,16,17,18,21,23,24,25,29,31,32,33,35,37,39,41,45,47,48,52,57,61,63,65,67,68,81]);
+const HALF=new Set([27,30,38,49,51,55,58,71,73,75,77]);
+const luck=n=>{n=((n-1)%80)+1;return GOOD.has(n)?['吉',2]:HALF.has(n)?['半吉',0.5]:['凶',-2]};
+function info(ch){return MAP[ch]||null}
+function grids(sur,giv){const s=sur.map(c=>info(c)[0]),g=giv.map(c=>info(c)[0]);let t,r,d,w;const tot=[...s,...g].reduce((a,b)=>a+b,0);
+  if(s.length===1){t=s[0]+1;r=s[0]+g[0];if(g.length===1){d=g[0]+1;w=2}else{d=g[0]+g[1];w=g[1]+1}}
+  else{t=s[0]+s[1];r=s[1]+g[0];if(g.length===1){d=g[0]+1;w=s[0]+1}else{d=g[0]+g[1];w=s[0]+g[1]}}
+  return {天格:t,人格:r,地格:d,外格:w,總格:tot}}
+const rel=(a,b)=>a===b?'比和':SHENG[a]===b?'生':SHENG[b]===a?'被生':KE[a]===b?'剋':'被剋';
+function sancai(G){const t=numEl(G.天格),r=numEl(G.人格),d=numEl(G.地格);let s=0;const w=[];
+  const tr=rel(t,r),rd=rel(r,d);// 天→人、人→地
+  s+=tr==='生'||tr==='比和'?1:tr==='被生'?0.5:tr==='剋'?-1:-0.5;s+=rd==='生'||rd==='比和'?1:rd==='被生'?0.5:rd==='剋'?-0.5:-1;
+  return {t,r,d,sc:s,txt:`${t}${r}${d}（天${tr==='生'?'生':tr==='剋'?'剋':tr==='比和'?'同':'受'}人・人${rd==='生'?'生':rd==='剋'?'剋':rd==='比和'?'同':'受'}地）`}}
+function split(full){full=full.replace(/\s/g,'');const f=FUXING.find(x=>full.startsWith(x)&&full.length>=3);return f?[[...f],[...full.slice(2)]]:[[...full[0]],[...full.slice(1)]]}
+function evaluate(full,xi,ji){const [sur,giv]=split(full);if(!giv.length||giv.length>2)return {err:'請輸入完整姓名（名字 1–2 個字）'};
+  const miss=[...sur,...giv].filter(c=>!info(c));if(miss.length)return {err:`字庫找不到：${miss.join('、')}（目前收錄常用字約 5400 個）`};
+  const G=grids(sur,giv),S=sancai(G);let sc=0;const L={};for(const k in G){L[k]=luck(G[k]);const w=k==='人格'||k==='總格'?1.5:k==='地格'?1.2:k==='外格'?0.8:0.3;sc+=L[k][1]*w}
+  sc+=S.sc*1.2;let xiTxt='';
+  if(xi&&xi.length){const els=giv.map(c=>info(c)[1]);const hit=els.filter(e=>xi.includes(e)).length,bad=els.filter(e=>ji.includes(e)).length;sc+=hit*1.2-bad*0.8;xiTxt=`名字五行 ${els.join('、')}；你的喜用 ${xi.join('、')}${hit?`，補到 ${hit} 個喜用`:'，沒有補到喜用'}${bad?`，有 ${bad} 個是忌神`:''}`;
+    if(xi.includes(numEl(G.人格)))sc+=0.5}
+  return {sur,giv,G,S,L,sc,xiTxt,score:Math.max(0,Math.min(99,Math.round(55+sc*2.6)))}}
+// 取名用字（字義正面、常見）：m 男 f 女 u 皆可
+const POOL='宇m寬廣 翔m飛翔 睿m睿智 哲m智慧 宏m宏大 浩m浩瀚 軒m氣宇軒昂 澤m恩澤 晨u清晨 皓m潔白光明 凱m凱旋 傑m傑出 俊m英俊 彥m才德之士 誠u誠信 毅m堅毅 恆u恆久 霖u甘霖 謙u謙和 瑞u吉祥 祥u吉祥 安u平安 寧u安寧 承m承擔 錦u錦繡 嘉u美好 品u品德 聖m聖賢 博m博學 碩m碩大 楷m楷模 銘m銘記 鈞m重要 鴻m鴻圖 騰m奔騰 弘m弘揚 廷m朝廷 庭u家庭 崇m崇高 峰m山峰 嶽m山嶽 岳m山岳 磊m光明磊落 森m茂盛 楠m良木 柏m松柏 松m青松 杰m傑出 元m開始 正m端正 信u誠信 仁m仁愛 義m正義 禮u禮貌 智u智慧 德u品德 賢u賢能 明u光明 亮m明亮 昊m廣大 昱u日光 晟m光明 晉m進取 景u景色 曜m照耀 耀m光耀 煒m光彩 熙u和樂 照u照耀 燦u燦爛 達m通達 遠m遠大 進m進步 道m道理 運m運氣 宗m宗族 守m守護 宣m宣揚 定u安定 富m富足 泰m安泰 澄u清澈 瀚m浩瀚 潤u滋潤 濤m波濤 泓u清深 涵u涵養 沐u沐浴 洋m海洋 清u清澈 源m源頭 海m大海 江m江河 河m河流 鈺u珍寶 銓m衡量 鋒m鋒利 錫m賜予 鎮m鎮守 鑫m興旺 欣u欣喜 怡f怡然 悅f喜悅 恩u恩惠 惠f恩惠 慈f慈愛 慧f聰慧 思u思考 念u思念 心f心意 愛f愛 芳f芳香 芸f芸香 芷f香草 芬f芬芳 茵f綠茵 茜f茜草 菁f精華 萱f萱草 蓉f芙蓉 蓁f茂盛 薇f薔薇 蕙f蕙蘭 藍u藍色 蘭f蘭花 莉f茉莉 荷f荷花 華u華美 苗u新生 玲f玲瓏 珊f珊瑚 珍f珍貴 琪f美玉 琳f美玉 瑜f美玉 瑤f美玉 璇f美玉 瑄f美玉 瑩f晶瑩 璐f美玉 珮f玉佩 琬f美玉 玟f玉紋 婷f婷婷 妍f美麗 娟f秀美 嫻f嫻靜 媛f美女 婕f美好 姿f姿態 嬿f美好 雅f高雅 靜f安靜 霏f雪花 雯f雲彩 露f露水 霓f彩虹 雪f白雪 晴f晴朗 曦f晨光 晞f晨光 昕f黎明 暄f溫暖 晏u安寧 月f月亮 星u星辰 采f采 彤f紅色 彩f彩色 綺f美麗 純u純真 絢f絢麗 紫f紫色 綾f綾羅 詩f詩意 語f言語 諭u曉諭 誼u友誼 歆f欣羨 欣f喜悅 秀f秀麗 穎u聰穎 秋u秋天 禾u禾苗 穗f稻穗 甯u安寧 宜f適宜 宸m宮殿 容f包容 寬m寬厚 實u踏實 筠f竹 箏f古箏 簡u簡約 竹u竹子 樂u快樂 樺u樹木 楓u楓樹 槿f木槿 桐u梧桐 栩u栩栩如生 柔f溫柔 茹f柔和 言u言語 謹u謹慎 齊u整齊 群u群體 盈f圓滿 益u有益 誠u真誠 達m通達 豪m豪邁 彬m文質彬彬 煜m照耀 炫m光彩 堯m古聖王 均u平均 堅m堅定 培u培養 基m根基 境u境界 增u增加 坤m大地 垣u城牆 立m自立 竣m完成 端u端正 章u文章 新u新 振m振作 揚m飛揚 捷m敏捷 承m承擔 威m威武 武m勇武 勳m功勳 勤u勤勞 力m力量 功m功勞 舜m古聖王 禹m古聖王 堂m堂堂 尚u崇尚 希u希望 帆m船帆 平u平安 康u健康 廣m廣大 建m建立 弘m弘揚 彰u彰顯 慶u慶祝 憲m法度 成m成功 揚m飛揚 文u文采 斌m文武雙全 旭m旭日 昌m昌盛 易u簡易 映u映照 春u春天 昭u光明 晃m明亮 書u書 朗u明朗 望u希望 本u根本 杉u杉木 采f采 祐u保佑 禎u吉祥 福u福氣 禧u喜慶 秉m秉持 程m前程 立m自立 笙u樂器 紀u紀律 維u維繫 綸m經綸 群u群 羽u羽毛 翰m文翰 耕m耕耘 聖m聖賢 致u致力 興m興盛 舒u舒展 航m航行 若f若 茂m茂盛 萬m眾多 蔚u茂盛 裕u富裕 豐u豐收 賓m賓客 越m超越 軍m軍隊 輝u光輝 辰u時辰 迪m啟迪 逸u安逸 郁f香氣 鉅m巨大 銳m銳利 鎧m鎧甲 長u長久 閔u憐憫 陽m陽光 雄m雄壯 震m震動 霆m雷霆 韋m柔皮 韶f美好 順u順利 頌u歌頌 頤u頤養 馨f芳香 駿m駿馬 鵬m大鵬 麒m麒麟 麟m麒麟 黎u黎明';
+const POOL_A=POOL.split(' ').filter(Boolean).map(s=>({c:s[0],g:s[1],m:s.slice(2)})).filter((x,i,a)=>info(x.c)&&a.findIndex(y=>y.c===x.c)===i);
+function suggest(sur,gender,xi,ji,fix){const cand=POOL_A.filter(x=>gender==='u'||x.g==='u'||x.g===gender);const out=[];
+  const fixC=fix&&info(fix)?fix:null;
+  for(const a of (fixC?[{c:fixC,m:'（指定）'}]:cand))for(const b of cand){if(a.c===b.c)continue;const full=sur+a.c+b.c;const r=evaluate(full,xi,ji);if(r.err)continue;
+    const allGood=['人格','地格','總格','外格'].every(k=>r.L[k][0]!=='凶');if(!allGood||r.S.sc<0.5)continue;out.push({full,r,ma:a.m,mb:b.m})}
+  out.sort((x,y)=>y.r.sc-x.r.sc);const c1={},c2={},res=[];for(const o of out){const a=o.full.slice(-2,-1),b=o.full.slice(-1);if(!fixC&&(c1[a]||0)>=2)continue;if((c2[b]||0)>=2)continue;c1[a]=(c1[a]||0)+1;c2[b]=(c2[b]||0)+1;res.push(o);if(res.length>=30)break}
+  return res}
+function xiji(){if(typeof BZ!=='undefined'&&BZ&&BZ.xi&&$('nmUse').checked)return [BZ.xi,BZ.ji];return [[],[]]}
+function showEval(){const full=$('nmFull').value.trim();if(!full){$('nmOut').innerHTML='<p>請輸入姓名。</p>';return}
+  const [xi,ji]=xiji();const r=evaluate(full,xi,ji);if(r.err){$('nmOut').innerHTML=`<p>${esc(r.err)}</p>`;return}
+  const chars=[...r.sur,...r.giv];
+  let h=`<div class="card" style="padding:12px"><h3 style="margin:0">${esc(full)}　<span style="color:${r.score>=80?'#1a8f3c':r.score>=65?'#c47a00':'#c62828'}">${r.score} 分</span></h3>
+  <p class="small">康熙筆畫：${chars.map(c=>`${esc(c)} ${info(c)[0]}（${info(c)[1]}）`).join('、')}</p>
+  <table class="t" style="width:100%"><tr><th>五格</th><th>數</th><th>五行</th><th>吉凶</th><th>含義</th></tr>${Object.entries(r.G).map(([k,n])=>`<tr><td>${k}</td><td>${n}</td><td>${numEl(n)}</td><td style="color:${r.L[k][0]==='吉'?'#1a8f3c':r.L[k][0]==='凶'?'#c62828':'#c47a00'}">${r.L[k][0]}</td><td class="small">${N81[((n-1)%80)+1]}</td></tr>`).join('')}</table>
+  <p class="small"><b>三才：</b>${r.S.txt}，${r.S.sc>=1.5?'配置良好，基礎穩固':r.S.sc>=0.5?'配置尚可':'配置有剋，壓力較大'}。</p>
+  <p class="small"><b>五格的意思：</b>人格（主運，個性與一生核心）、地格（前運，36 歲前與家庭）、外格（人際與外在助力）、總格（後運，中晚年）、天格（祖上，影響較小）。</p>
+  ${r.xiTxt?`<p class="small"><b>八字：</b>${esc(r.xiTxt)}</p>`:'<p class="small mute">排盤後勾選「參考八字喜用神」，可以看名字有沒有補到你缺的五行。</p>'}</div>
+  <p class="small mute">姓名學流派很多（熊崎式五格、字義、字音、八字補缺），分數只代表這套規則下的評分。字的五行先看部首、沒有明確部首再看字音，各派取法不同。</p>`;
+  $('nmOut').innerHTML=h}
+function showSug(){const sur=$('nmSur').value.trim();if(!sur||[...sur].some(c=>!info(c))){$('nmOut').innerHTML='<p>請輸入姓氏（字庫要找得到）。</p>';return}
+  const [xi,ji]=xiji();const res=suggest(sur,$('nmGen').value,xi,ji,$('nmFix').value.trim());
+  $('nmOut').innerHTML=`<p class="small mute">依五格不帶凶數、三才相生${xi.length?`、補你的喜用（${xi.join('、')}）`:''}排序，列出前 ${res.length} 個。名字還是要唸起來順、字義喜歡才重要，這份名單只是起點。</p>
+  <table class="t" style="width:100%"><tr><th>名字</th><th>分數</th><th>五行</th><th>字義</th></tr>${res.map(o=>`<tr><td><b>${esc(o.full)}</b></td><td>${o.r.score}</td><td class="small">${o.r.giv.map(c=>info(c)[1]).join('')}・人格${o.r.G.人格}總格${o.r.G.總格}</td><td class="small">${esc(o.ma)}・${esc(o.mb)}</td></tr>`).join('')}</table>`}
+function init(){const sec=$('tab-name');if(!sec)return;
+  sec.innerHTML=`<div class="card"><h2>姓名學：評名與取名</h2><p class="small mute">用康熙字典筆畫算三才五格與八十一數，排盤後可以再加上八字喜用神。輸入的名字只在你的瀏覽器裡計算，不會保存或上傳。</p>
+  <label class="small"><input type="checkbox" id="nmUse" checked> 參考八字喜用神（需先排盤）</label>
+  <h3>評名字</h3><div class="row"><input id="nmFull" maxlength="5" placeholder="例如：王小明" style="width:160px"><button class="primary" id="nmGo">評分</button></div>
+  <h3>取名・改名建議</h3><div class="row"><input id="nmSur" maxlength="2" placeholder="姓" style="width:70px"><select id="nmGen"><option value="m">男生</option><option value="f">女生</option><option value="u">不限</option></select><input id="nmFix" maxlength="1" placeholder="指定第一字（選填）" style="width:150px"><button class="primary" id="nmSug">產生名單</button></div>
+  <div id="nmOut" style="margin-top:10px"></div></div>`;
+  $('nmGo').onclick=()=>safe(showEval,'nmOut');$('nmSug').onclick=()=>safe(showSug,'nmOut')}
+return {init,evaluate,suggest,info,grids};
+})();
+NAME.init();
+</script>
+<script>// ===== 河洛理數：八字干支配河洛之數起先天卦、後天卦，定元堂，推一生大運 =====
+const HELUO=(function(){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SN={甲:6,乙:2,丙:8,丁:7,戊:1,己:9,庚:3,辛:4,壬:6,癸:2};
+const BN={子:[1,6],亥:[1,6],寅:[3,8],卯:[3,8],巳:[2,7],午:[2,7],申:[4,9],酉:[4,9],辰:[5,10],戌:[5,10],丑:[5,10],未:[5,10]};
+const TRI={1:'010',2:'000',3:'100',4:'011',6:'111',7:'110',8:'001',9:'101'};
+const TN={1:'坎',2:'坤',3:'震',4:'巽',6:'乾',7:'兌',8:'艮',9:'離'};
+const Z='子丑寅卯辰巳午未申酉戌亥';
+function reduce(n,base){if(n>base)n-=base;while(n>10)n=n%10||Math.floor(n/10);if(n===10)n=1;if(n===0)n=1;return n}
+function yuan(y){return y<1924?'上':y<1984?'中':'下'}
+function lodge5(y,male,yangYear){const u=yuan(y);if(u==='上')return male?8:2;if(u==='中')return (male===yangYear)?8:2;return male?9:7}
+function compute(P,gender,year){const all=[];P.forEach(p=>{all.push(SN[p[0]]);all.push(...BN[p[1]])});
+  const tian=all.filter(n=>n%2).reduce((a,b)=>a+b,0),di=all.filter(n=>n%2===0).reduce((a,b)=>a+b,0);
+  const male=gender==='男',yangYear='甲丙戊庚壬'.includes(P[0][0]);
+  let tn=reduce(tian,25),dn=reduce(di,30);if(tn===5)tn=lodge5(year,male,yangYear);if(dn===5)dn=lodge5(year,male,yangYear);
+  const tianUp=(male&&yangYear)||(!male&&!yangYear);
+  const up=tianUp?tn:dn,lo=tianUp?dn:tn;const code=TRI[lo]+TRI[up];
+  // 元堂：陽時（子～巳）取陽爻、陰時（午～亥）取陰爻，依時辰分配
+  const h=Z.indexOf(P[3][1]),yangHour=h<6,k=h%6;
+  let L=[...code].map((c,i)=>[c,i]).filter(([c])=>(c==='1')===yangHour).map(x=>x[1]);if(!L.length)L=[0,1,2,3,4,5];
+  const yt=L[Math.floor(k*L.length/6)];
+  const flipped=code.split('');flipped[yt]=flipped[yt]==='1'?'0':'1';const f=flipped.join('');
+  const hou=f.slice(3)+f.slice(0,3);const yt2=yt<3?yt+3:yt-3;
+  // 大運：先天卦自元堂起逐爻上行，陽爻九年、陰爻六年；六爻走完換後天卦
+  const runs=[];let age=1;
+  [[code,yt,'先天'],[hou,yt2,'後天']].forEach(([c,s,tag])=>{for(let i=0;i<6;i++){const pos=(s+i)%6,yang=c[pos]==='1',len=yang?9:6;runs.push({tag,code:c,pos,yang,from:age,to:age+len-1});age+=len}});
+  return {tian,di,tn,dn,up,lo,code,yt,hou,yt2,runs,tianUp}}
+const POS=['初','二','三','四','五','上'];
+function lineName(code,pos){const y=code[pos]==='1';return pos===0?`初${y?'九':'六'}`:pos===5?`上${y?'九':'六'}`:`${y?'九':'六'}${POS[pos]}`}
+function render(){if(typeof BZ==='undefined'||!BZ||!BIRTH){$('hlOut').innerHTML='<p>請先輸入生辰並排盤。</p>';return}
+  if(BIRTH.noHour||BZ.P[3].includes('？')){$('hlOut').innerHTML='<p>河洛理數要用到出生時辰（四柱都要有），時辰不詳時無法起卦。</p>';return}
+  const r=compute(BZ.P,BIRTH.gender,BZ.yy||BIRTH.y);const A1=YJ.hex(r.code),B1=YJ.hex(r.hou);
+  const now=new Date().getFullYear(),age=now-(BZ.yy||BIRTH.y)+1;const cur=r.runs.find(x=>age>=x.from&&age<=x.to);
+  const yao=(c,p)=>{const z=YJ.hex(c).z;return z&&z.y&&z.y[p]?z.y[p]:null};
+  let h=`<p class="small">八字 ${BZ.P.join(' ')}：天數（奇數和）${r.tian} → ${r.tn}，地數（偶數和）${r.di} → ${r.dn}。${r.tianUp?'陽男陰女，天數為上卦':'陰男陽女，地數為上卦'}。</p>
+  <div class="row" style="gap:16px;align-items:flex-start;flex-wrap:wrap">
+  <div class="card" style="padding:10px 14px;flex:1;min-width:220px"><div class="small mute">先天卦（前半生）</div><h3 style="margin:4px 0">${esc(A1.z.n)}</h3><div>${YJ.lineSVG?YJ.lineSVG(r.code,[r.yt]):''}</div><p class="small">元堂在${lineName(r.code,r.yt)}。${esc(A1.mean[0])}</p><p class="small mute">卦辭：${esc(A1.z.g)}</p></div>
+  <div class="card" style="padding:10px 14px;flex:1;min-width:220px"><div class="small mute">後天卦（後半生）</div><h3 style="margin:4px 0">${esc(B1.z.n)}</h3><div>${YJ.lineSVG?YJ.lineSVG(r.hou,[r.yt2]):''}</div><p class="small">元堂在${lineName(r.hou,r.yt2)}。${esc(B1.mean[0])}</p><p class="small mute">卦辭：${esc(B1.z.g)}</p></div></div>`;
+  if(cur){const y=yao(cur.code,cur.pos);h+=`<div class="hit"><b>目前（${age} 歲）走${cur.tag}卦 ${esc(YJ.hex(cur.code).z.n)}・${lineName(cur.code,cur.pos)}運（${cur.from}–${cur.to} 歲）</b>${y?`<p>爻辭：${esc(y.c)}</p><p class="small mute">象曰：${esc(y.x)}</p>`:''}</div>`}
+  h+=`<h3>一生大運</h3><table class="t" style="width:100%"><tr><th>年齡</th><th>卦・爻</th><th>爻辭</th></tr>${r.runs.map(x=>{const y=yao(x.code,x.pos);return `<tr${x===cur?' style="background:#fff4e5"':''}><td>${x.from}–${x.to}</td><td>${x.tag}・${esc(YJ.hex(x.code).sn)}${lineName(x.code,x.pos)}</td><td class="small">${y?esc(y.c):''}</td></tr>`}).join('')}</table>
+  <p class="small mute">河洛理數相傳出自陳摶、邵雍：天干依納甲配洛書數（甲壬6、乙癸2、丙8、丁7、戊1、己9、庚3、辛4），地支依河圖生成數。天數過 25、地數過 30 先減去再取個位；遇 5 依三元與性別寄宮；元堂依時辰陰陽分配。各派在寄宮、元堂的細節有不同取法，這裡用其中一種，屬簡化版，供參考。</p>`;
+  $('hlOut').innerHTML=h}
+function init(){const sec=$('tab-heluo');if(!sec)return;sec.innerHTML=`<div class="card"><h2>河洛理數</h2><p class="small mute">把你的八字四柱換成河圖洛書之數，起出先天卦與後天卦，再以元堂爻推一生每一段的大運。</p><div class="row"><button class="primary" id="hlGo">起卦</button></div><div id="hlOut" style="margin-top:10px"></div></div>`;
+  $('hlGo').onclick=()=>safe(render,'hlOut');const ra=renderAll;renderAll=function(){ra();const o=$('hlOut');if(o&&o.innerHTML)try{render()}catch(e){}}}
+return {init,compute};
+})();
+HELUO.init();
+</script>
+<script>// ===== 六十甲子籤（天上聖母六十甲子籤，清代流傳之公版籤詩）＋結合命盤 =====
+const QIAN=(function(){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RAW=`甲子|日出便見風雲散光明清淨照世間一向前途通大道萬事清吉保平安
+甲寅|於今此景正當時看看欲吐百花魁若能遇得春色到一洒清吉脫塵埃
+甲辰|勸君把定心莫虛天註衣祿自有餘和合重重常吉慶時來終遇得明珠
+甲午|風恬浪靜可行舟恰是中秋月一輪凡事不須多憂慮福祿自有慶家門
+甲申|只恐前途命有變勸君作急可宜先且守長江無大事命逢太白守身邊
+甲戌|風雲致雨落洋洋天災時氣必有傷命內此事難和合更逢一足出外鄉
+乙丑|雲開月出正分明不須進退問前程婚姻皆由天註定和合清吉萬事成
+乙卯|禾稻看看結成完此事必定兩相全回到家中寬心坐妻兒鼓舞樂團圓
+乙巳|龍虎相隨在深山君爾何須背後看不知此去相愛愉他日與我卻無干
+乙未|花開結子一半枯可惜今年汝虛度漸漸日落西山去勸君不用向前途
+乙酉|靈雞漸漸見分明凡事且看子丑寅雲開月出照天下郎君即便見太平
+乙亥|長江風浪漸漸靜于今得進可安寧必有貴人相扶助凶事脫出見太平
+丙子|命中正逢羅孛關用盡心機總未休作福問神難得過恰是行舟上高灘
+丙寅|財中漸漸見分明花開花謝結子成寬心且看月中桂郎君即便見太平
+丙辰|八十原來是太公看看晚景遇文王目下緊事休相問勸君且守待運通
+丙午|不須作福不須求用盡心機總未休陽世不知陰世事官法如爐不自由
+丙申|舊恨重重未改為家中禍患不臨身須當謹防宜作福龍蛇交會得和合
+丙戌|君問中間此言因看看祿馬拱前程若得貴人多得利和合自有兩分明
+丁丑|富貴由命天註定心高必然誤君期不然且回依舊路雲開月出自分明
+丁卯|前途功名未得意只恐命內有交加兩家必定防損失勸君且退莫咨嗟
+丁巳|十方佛法有靈通大難禍患不相同紅日當空常照耀還有貴人到家堂
+丁未|太公家業八十成月出光輝四海明命內自然逢大吉茅屋中間百事亨
+丁酉|欲去長江水闊茫前途未遂運未通如今絲綸常在手只恐魚水不相逢
+丁亥|月出光輝四海明前途祿位見太平浮雲掃退終無事可保禍患不臨身
+戊子|總是前途莫心勞求神問聖枉是多但看雞犬日過後不須作福事如何
+戊寅|選出牡丹第一枝勸君折取莫遲疑世間若問相知處萬事逢春正及時
+戊辰|君爾寬心且自由門庭清吉家無憂財寶自然終吉利凡事無傷不用求
+戊午|於今莫作此當時虎落平陽被犬欺世間凡事何難定千山萬水也遲疑
+戊申|枯木可惜未逢春如今反在暗中藏寬心且守風霜退還君依舊作乾坤
+戊戌|漸漸看此月中和過後須防未得高改變顏色前途去凡事必定見重勞
+己丑|綠柳蒼蒼正當時任君此去作乾坤花果結實無殘謝福祿自有慶家門
+己卯|龍虎相交在門前此事必定兩相連黃金忽然變成鐵何用作福問神仙
+己巳|欲去長江水闊茫行舟把定未遭風戶內用心再作福看看魚水得相逢
+己未|危險高山行過盡莫嫌此路有重重若見蘭桂漸漸發長蛇反轉變成龍
+己酉|此事何須用心機前途變怪自然知看看此去得和合漸漸脫出見太平
+己亥|福如東海壽如山君爾何須嘆苦難命內自然逢大吉祈保分明自平安
+庚子|運逢得意身顯變君爾身中皆有益一向前途無難事決意之中保清吉
+庚寅|名顯有意在中央不須祈禱心自安看看早晚日過後即時得意在其間
+庚辰|意中若問神仙路勸爾且退望高樓寬心且守寬心坐必然遇得貴人扶
+庚午|平生富貴成祿位君家門戶定光輝此中必定無損失夫妻百歲喜相隨
+庚申|今行到此實難推歌歌暢飲自徘徊雞犬相聞消息近婚姻夙世結成雙
+庚戌|一重江水一重山誰知此去路又難任他改求終不過是非終久未得安
+辛丑|一年作事急如飛君爾寬心莫遲疑貴人還在千里外音信月中漸漸知
+辛卯|客到前途多得利君爾何故兩相疑雖是中間逢進退月出光輝得運時
+辛巳|花開今已結成果富貴榮華終到老君子小人相會合萬事清吉莫煩惱
+辛未|功名得意與君顯前途富貴喜安然若遇一輪明月照十五團圓光滿天
+辛酉|君爾何須問聖跡自己心中皆有益於今且看月中旬凶事脫出化成吉
+辛亥|陽世作事未和同雲遮月色正朦朧心中意欲前途去只恐命內運未通
+壬子|言語雖多不可從風雲靜處未行龍暗中終得明消息君爾何須問重重
+壬寅|佛前發誓無異心且看前途得好音此物原來本是鐵也能變化得成金
+壬辰|東西南北不堪行前途此事正可當勸君把定莫煩惱家門自有保安康
+壬午|功名事業本由天不須掛念意懸懸若問中間遲與速風雲際會在眼前
+壬申|看君來問心中事積善之家慶有餘運亨財子雙雙至指日喜氣溢門閭
+壬戌|孤燈寂寂夜沉沉萬事清吉萬事成若逢陰中有善果燒得好香達神明
+癸丑|須知進退總言虛看看發暗未必全珠玉深藏還未變心中但得枉徒然
+癸卯|病中若得苦心勞到底完全總未遭去後不須回頭問心中事務盡消磨
+癸巳|勸君把定心莫虛前途清吉得運時到底中間無大事又遇神仙守安居
+癸未|蛇身意欲變成龍只恐命內運未通久病且作寬心坐言語雖多不可從
+癸酉|有心作福莫遲疑求名清吉正當時此事必能成會合財寶自然喜相隨
+癸亥|月出光輝本清吉浮雲總是蔽陰色戶內用心再作福當官分理便有益`;
+const Q=RAW.trim().split('\n').map((l,i)=>{const [gz,t]=l.split('|');return {n:i+1,gz,lines:[t.slice(0,7),t.slice(7,14),t.slice(14,21),t.slice(21,28)]}});
+// 本工具依詩意給的吉凶等級（各廟解籤不一）：2 上上、1 上、0 中、-1 下
+const LV='2,2,1,2,-1,-2,2,2,-1,-2,0,1,-2,0,0,-2,0,1,0,-1,2,2,-1,2,0,2,2,-2,0,-1,2,-1,0,1,0,2,2,1,0,2,1,-1,0,1,2,2,0,-1,0,1,0,2,2,1,-1,-1,2,-1,2,0'.split(',').map(Number);
+const LVN={2:'上上',1:'上',0:'中','-1':'中下','-2':'下'};
+const ADV={2:'時機到了，可以放心去做，按部就班就會有好結果。',1:'整體偏順，還有些小波折，耐心處理就能成。',0:'好壞參半，關鍵在自己的用心與時機，先穩住再求進。','-1':'阻礙較多、時機未到，先守住現況，等待更好的時機。','-2':'目前不宜強求，退一步、多做準備，避免冒險與重大承諾。'};
+const GW={甲:'木',乙:'木',丙:'火',丁:'火',戊:'土',己:'土',庚:'金',辛:'金',壬:'水',癸:'水'},ZW={子:'水',丑:'土',寅:'木',卯:'木',辰:'土',巳:'火',午:'火',未:'土',申:'金',酉:'金',戌:'土',亥:'水'};
+function draw(){const a=new Uint32Array(1);crypto.getRandomValues(a);return Q[a[0]%60]}
+function html(ti,q,topic){const k=draw(),lv=LV[k.n-1];
+  let s=(q?`<p><b>問：</b>${esc(q)}</p>`:'')+`<p class="small mute">類別：${topic.n}</p>`;
+  s+=`<div style="margin:8px auto;max-width:320px;border:2px solid #8a2c2c;border-radius:10px;padding:14px 16px;background:#fffaf0;text-align:center">
+  <div style="color:#8a2c2c;font-weight:700">第 ${k.n} 籤・${k.gz}</div><div style="font-size:22px;line-height:1.8;margin:8px 0;letter-spacing:2px">${k.lines.join('<br>')}</div><div class="small">本工具判讀：<b>${LVN[lv]}</b></div></div>`;
+  s+=`<p>${ADV[lv]}</p>`;
+  const wx=[[GW[k.gz[0]],0.6,`籤的天干${k.gz[0]}`],[ZW[k.gz[1]],0.6,`籤的地支${k.gz[1]}`]];
+  const link=ZHAN.chartLink({topic,date:ti.dateStr,wx});
+  s+=link.html+ZHAN.verdictHTML(lv*0.8,link,'籤詩');
+  s+=`<p class="small mute">籤詩為清代流傳的天上聖母六十甲子籤（公版），各廟宇版本用字略有差異；吉凶等級是本工具依詩意整理，實際解籤仍以廟方與你的處境為準。</p>`;
+  return s}
+function init(){ZHAN.mount('qian','六十甲子籤','心中默念想問的事，按下求籤。籤詩抽出後會再結合你的紫微流年、八字喜忌與星座行運一起看。',html,'求籤')}
+return {init,Q,LV};
+})();
+QIAN.init();
+</script>
 <script>try{ZHAN.init()}catch(e){console.error(e)}try{HEPAN.init()}catch(e){console.error(e)}</script>
 <script>
 // 計數：只送「哪一頁／哪個功能被用了一次」，不含任何輸入內容；本機開檔（file://）時不計數。
@@ -3158,7 +3535,7 @@ CARD.init();
   }
   gc(location.pathname||'/','紫微・八字・星座・占卜',false);
   function onClick(id,name){var el=document.getElementById(id);if(el)el.addEventListener('click',function(){gc('use-'+name,name,true)})}
-  onClick('go','排盤');onClick('askGo','問命盤');onClick('tgo','塔羅');onClick('cGo','流日日曆');onClick('yjGo','易經卜卦');onClick('lnGo','流年詳批');onClick('lrGo','大六壬');onClick('qmGo','奇門遁甲');onClick('tyGo','太乙神數');onClick('hpGo','合盤');onClick('fullGo','完整命書');onClick('cardGo','命理圖卡');['bazi','west','yjm','int'].forEach(function(k){onClick('qaGo-'+k,'問答-'+k)});
+  onClick('go','排盤');onClick('askGo','問命盤');onClick('tgo','塔羅');onClick('cGo','流日日曆');onClick('yjGo','易經卜卦');onClick('lnGo','流年詳批');onClick('lrGo','大六壬');onClick('qmGo','奇門遁甲');onClick('tyGo','太乙神數');onClick('hpGo','合盤');onClick('fullGo','完整命書');onClick('cardGo','命理圖卡');onClick('zrGo','擇日');onClick('tsGo','安太歲');onClick('fsGo','風水');onClick('nmGo','姓名評分');onClick('nmSug','取名');onClick('hlGo','河洛理數');onClick('qianGo','求籤');['bazi','west','yjm','int'].forEach(function(k){onClick('qaGo-'+k,'問答-'+k)});
   window.__fbOK=1;
   document.addEventListener('zw-feedback',function(e){try{(e.detail||[]).slice(0,10).forEach(function(x){var k=String(x.k).replace(/[^a-z]/g,'').slice(0,6),v=Math.max(1,Math.min(5,parseInt(x.v,10)||0));gc('fb-'+k+'-'+v,'回饋 '+k+' '+v+'分',true)})}catch(err){}});
   document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.tab||b.dataset.main;if(t&&!seen[t]){seen[t]=1;gc('tab-'+t,'分頁 '+b.textContent,true)}})});

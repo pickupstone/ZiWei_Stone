@@ -45,4 +45,14 @@ SOFTWARE.
 
 - 依 Jean Meeus《Astronomical Algorithms》公式與 JPL「Approximate Positions of the Planets」軌道根數自行實作。
 
+
+## Unicode Unihan 資料庫（姓名學筆畫）
+
+- 康熙部首與筆畫取自 Unicode Unihan Database 16.0（kRSUnicode、kBigFive、kMandarin），經程式換算為康熙筆畫，只收錄常用字。
+- 授權：Unicode License v3（https://www.unicode.org/license.txt），Copyright © 1991-2024 Unicode, Inc.
+
+## 六十甲子籤
+
+- 天上聖母六十甲子籤，清代乾隆年間《幼學雜字》即有收錄，屬公共領域；各廟宇版本用字略有差異。吉凶等級為本站依詩意整理。
+
 其餘程式碼與白話解說為本站撰寫。
