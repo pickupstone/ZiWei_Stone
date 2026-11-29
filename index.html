@@ -3344,7 +3344,7 @@ function sancai(G){const t=numEl(G.天格),r=numEl(G.人格),d=numEl(G.地格);l
   s+=tr==='生'||tr==='比和'?1:tr==='被生'?0.5:tr==='剋'?-1:-0.5;s+=rd==='生'||rd==='比和'?1:rd==='被生'?0.5:rd==='剋'?-0.5:-1;
   return {t,r,d,sc:s,txt:`${t}${r}${d}（天${tr==='生'?'生':tr==='剋'?'剋':tr==='比和'?'同':'受'}人・人${rd==='生'?'生':rd==='剋'?'剋':rd==='比和'?'同':'受'}地）`}}
 function split(full){full=full.replace(/\s/g,'');const f=FUXING.find(x=>full.startsWith(x)&&full.length>=3);return f?[[...f],[...full.slice(2)]]:[[...full[0]],[...full.slice(1)]]}
-function evaluate(full,xi,ji){const [sur,giv]=split(full);if(!giv.length||giv.length>2)return {err:'請輸入完整姓名（名字 1–2 個字）'};
+function evaluate(full,xi,ji){xi=xi||[];ji=ji||[];const [sur,giv]=split(full);if(!giv.length||giv.length>2)return {err:'請輸入完整姓名（名字 1–2 個字）'};
   const miss=[...sur,...giv].filter(c=>!info(c));if(miss.length)return {err:`字庫找不到：${miss.join('、')}（目前收錄約 19,700 字）`};
   const G=grids(sur,giv),S=sancai(G);let sc=0;const L={};for(const k in G){L[k]=luck(G[k]);const w=k==='人格'||k==='總格'?1.5:k==='地格'?1.2:k==='外格'?0.8:0.3;sc+=L[k][1]*w}
   sc+=S.sc*1.2;let xiTxt='';
@@ -3354,36 +3354,99 @@ function evaluate(full,xi,ji){const [sur,giv]=split(full);if(!giv.length||giv.le
 // 取名用字（字義正面、常見）：m 男 f 女 u 皆可
 const POOL='宇m寬廣 翔m飛翔 睿m睿智 哲m智慧 宏m宏大 浩m浩瀚 軒m氣宇軒昂 澤m恩澤 晨u清晨 皓m潔白光明 凱m凱旋 傑m傑出 俊m英俊 彥m才德之士 誠u誠信 毅m堅毅 恆u恆久 霖u甘霖 謙u謙和 瑞u吉祥 祥u吉祥 安u平安 寧u安寧 承m承擔 錦u錦繡 嘉u美好 品u品德 聖m聖賢 博m博學 碩m碩大 楷m楷模 銘m銘記 鈞m重要 鴻m鴻圖 騰m奔騰 弘m弘揚 廷m朝廷 庭u家庭 崇m崇高 峰m山峰 嶽m山嶽 岳m山岳 磊m光明磊落 森m茂盛 楠m良木 柏m松柏 松m青松 杰m傑出 元m開始 正m端正 信u誠信 仁m仁愛 義m正義 禮u禮貌 智u智慧 德u品德 賢u賢能 明u光明 亮m明亮 昊m廣大 昱u日光 晟m光明 晉m進取 景u景色 曜m照耀 耀m光耀 煒m光彩 熙u和樂 照u照耀 燦u燦爛 達m通達 遠m遠大 進m進步 道m道理 運m運氣 宗m宗族 守m守護 宣m宣揚 定u安定 富m富足 泰m安泰 澄u清澈 瀚m浩瀚 潤u滋潤 濤m波濤 泓u清深 涵u涵養 沐u沐浴 洋m海洋 清u清澈 源m源頭 海m大海 江m江河 河m河流 鈺u珍寶 銓m衡量 鋒m鋒利 錫m賜予 鎮m鎮守 鑫m興旺 欣u欣喜 怡f怡然 悅f喜悅 恩u恩惠 惠f恩惠 慈f慈愛 慧f聰慧 思u思考 念u思念 心f心意 愛f愛 芳f芳香 芸f芸香 芷f香草 芬f芬芳 茵f綠茵 茜f茜草 菁f精華 萱f萱草 蓉f芙蓉 蓁f茂盛 薇f薔薇 蕙f蕙蘭 藍u藍色 蘭f蘭花 莉f茉莉 荷f荷花 華u華美 苗u新生 玲f玲瓏 珊f珊瑚 珍f珍貴 琪f美玉 琳f美玉 瑜f美玉 瑤f美玉 璇f美玉 瑄f美玉 瑩f晶瑩 璐f美玉 珮f玉佩 琬f美玉 玟f玉紋 婷f婷婷 妍f美麗 娟f秀美 嫻f嫻靜 媛f美女 婕f美好 姿f姿態 嬿f美好 雅f高雅 靜f安靜 霏f雪花 雯f雲彩 露f露水 霓f彩虹 雪f白雪 晴f晴朗 曦f晨光 晞f晨光 昕f黎明 暄f溫暖 晏u安寧 月f月亮 星u星辰 采f采 彤f紅色 彩f彩色 綺f美麗 純u純真 絢f絢麗 紫f紫色 綾f綾羅 詩f詩意 語f言語 諭u曉諭 誼u友誼 歆f欣羨 欣f喜悅 秀f秀麗 穎u聰穎 秋u秋天 禾u禾苗 穗f稻穗 甯u安寧 宜f適宜 宸m宮殿 容f包容 寬m寬厚 實u踏實 筠f竹 箏f古箏 簡u簡約 竹u竹子 樂u快樂 樺u樹木 楓u楓樹 槿f木槿 桐u梧桐 栩u栩栩如生 柔f溫柔 茹f柔和 言u言語 謹u謹慎 齊u整齊 群u群體 盈f圓滿 益u有益 誠u真誠 達m通達 豪m豪邁 彬m文質彬彬 煜m照耀 炫m光彩 堯m古聖王 均u平均 堅m堅定 培u培養 基m根基 境u境界 增u增加 坤m大地 垣u城牆 立m自立 竣m完成 端u端正 章u文章 新u新 振m振作 揚m飛揚 捷m敏捷 承m承擔 威m威武 武m勇武 勳m功勳 勤u勤勞 力m力量 功m功勞 舜m古聖王 禹m古聖王 堂m堂堂 尚u崇尚 希u希望 帆m船帆 平u平安 康u健康 廣m廣大 建m建立 弘m弘揚 彰u彰顯 慶u慶祝 憲m法度 成m成功 揚m飛揚 文u文采 斌m文武雙全 旭m旭日 昌m昌盛 易u簡易 映u映照 春u春天 昭u光明 晃m明亮 書u書 朗u明朗 望u希望 本u根本 杉u杉木 采f采 祐u保佑 禎u吉祥 福u福氣 禧u喜慶 秉m秉持 程m前程 立m自立 笙u樂器 紀u紀律 維u維繫 綸m經綸 群u群 羽u羽毛 翰m文翰 耕m耕耘 聖m聖賢 致u致力 興m興盛 舒u舒展 航m航行 若f若 茂m茂盛 萬m眾多 蔚u茂盛 裕u富裕 豐u豐收 賓m賓客 越m超越 軍m軍隊 輝u光輝 辰u時辰 迪m啟迪 逸u安逸 郁f香氣 鉅m巨大 銳m銳利 鎧m鎧甲 長u長久 閔u憐憫 陽m陽光 雄m雄壯 震m震動 霆m雷霆 韋m柔皮 韶f美好 順u順利 頌u歌頌 頤u頤養 馨f芳香 駿m駿馬 鵬m大鵬 麒m麒麟 麟m麒麟 黎u黎明 奕m神采奕奕 劭m美好勉勵 勛m功勳 嵩m高山 崴m高大 峻m高峻 崙m山名 嶸m崢嶸 巍m巍峨 弈m棋藝 彧m文采 徹m通徹 志m志向 忠m忠誠 惟u思考 愷m和樂 慕u仰慕 懋m勉勵 戩m福祿 昀u日光 昶m白晝長 晁m朝陽 晧m光明 暉u陽光 曄u光明 朔m初始 杭m渡水 東m東方 栢m柏樹 桓m威武 梓u梓木 棟m棟樑 榮u榮耀 樑m棟樑 權m權衡 檀u檀木 毓u養育 民m人民 永u永久 沛m充沛 治m治理 洵m誠然 洛m水名 浚m疏通 淳u淳厚 淵m深遠 渝u不變 湛u清澈 溢u充盈 滔m滔滔 漢m好漢 灝m浩大 烽m烽火 焜m明亮 煥m煥發 熠u光耀 燁u光盛 犀m靈犀 璋m美玉 瑋m美玉 瑾u美玉 璟u玉光 璿u美玉 甫m開始 盛m興盛 睦u和睦 硯m硯台 祁m盛大 祖m祖先 秦m國名 穆u和穆 竑m宏大 策m策略 紘m宏大 統m統領 綱m綱領 緯m經緯 繼m繼承 罡m剛正 翊m輔佐 翼m羽翼 耘m耕耘 聰u聰明 肇m開始 育u培育 臻u達到 至u至極 舟m船 良m善良 芃u茂盛 莊m莊重 衡m平衡 詠u歌詠 詮m詮釋 諺m諺語 謀m謀略 貫m貫通 賦m天賦 赫m顯赫 輔m輔助 轅m車轅 迅m迅速 邦m國家 鋼m鋼鐵 錚m錚錚 鍇m好鐵 鎔m鎔鑄 鏞m大鐘 鑑m借鑑 闊m開闊 隆m興隆 雋m雋永 雲u白雲 霄m雲霄 韜m韜略 頡m飛翔 顥m白亮 飛m飛翔 馳m奔馳 驊m駿馬 驥m千里馬 鳴m鳴放 鼎m鼎盛 龍m龍 冠m冠軍 勁m強勁 卓m卓越 叡m睿智 啟m開啟 奎m星宿 寰m寰宇 廉m廉潔 弦u弓弦 御m駕御 拓m開拓 敬u恭敬 斐u文采 旻u秋天 昂m昂揚 昆m眾多 朝m朝氣 柱m支柱 業m事業 楚u清楚 榕u榕樹 樟m樟木 汎u廣泛 沅u水名 洪m洪大 淮m水名 深m深厚 澔m浩大 濬m深遠 灃u水名 牧m牧養 璞u璞玉 甄u甄選 磐m磐石 穩m穩重 紹m繼承 經m經營 胤m後代 鏗m鏗鏘 開m開朗 陞m上升 靖m安定 風u風 騏m駿馬 昇m上升 憶u回憶 遙u遙遠 堃m大地 喆m聰明 峯m山峰 霈u雨盛 婉f溫婉 嫣f美好 姍f姍姍 姝f美好 嬋f美好 婧f有才 妤f美好 娜f婀娜 娉f美好 娥f美好 嫚f柔美 巧f靈巧 忻f喜悅 恬f恬靜 悠u悠然 愉f愉快 晶f晶亮 曉u曉得 朵f花朵 杏f杏花 桂f桂花 梅f梅花 棠f海棠 椿u長壽 榆u榆樹 歡f歡樂 沁f沁涼 泠f清涼 涓f細流 淇f水名 淑f賢淑 淨f潔淨 渟f水停 湘f水名 溱f水名 潔f潔淨 澐f大波 瀅f清澈 煦f溫暖 燕f燕子 玉f美玉 玫f玫瑰 玥f神珠 珈f首飾 珞f瓔珞 珠f珍珠 琦f美玉 琴f琴 琇f美石 瑀f美玉 瑛f玉光 璦f美玉 環f玉環 璽u玉璽 瞳f眼眸 窈f窈窕 筱f細竹 箐f竹林 紋f紋理 紓f舒緩 紗f輕紗 絃f琴弦 絮f柳絮 綠f綠色 綵f彩緞 緹f橘紅色 縈f縈繞 羚f羚羊 翎f羽毛 芊f草木茂盛 芙f芙蓉 芝f芝蘭 芮f柔細 苑f園林 苓f茯苓 茉f茉莉 茗f茶 莞f微笑 菀f茂盛 菱f菱角 萍f浮萍 葳f茂盛 蓓f花蕾 蔓f藤蔓 蕾f花蕾 薰f香草 藝u才藝 蘋f蘋果 虹f彩虹 蝶f蝴蝶 諾u承諾 貞f堅貞 鈴f鈴鐺 霞f彩霞 靈u靈巧 靚f美麗 韻f韻律 頎f修長 顏f容顏 馥f香氣 鶯f黃鶯 鷺f白鷺 麗f美麗 黛f黛色 冰f冰清 凝f凝聚 卉f花卉 可u可愛 君u君子 喬u高大 圓f圓滿 如f如意 妮f女孩 宛f宛如 寶u寶貝 岑u小山 微f細微 意u心意 憬u憧憬 敏u敏捷 柚f柚子 梨f梨花 楹u柱子 歌u歌唱 汐f晚潮 沂u水名 渲f渲染 漪f漣漪 潼u水名 湉f水流平靜 甜f甜美 盼f盼望 真u真誠 筑u建築 紜f眾多 羿u后羿 聆f聆聽 苡f薏苡 菡f荷花 萌u萌芽 葭f蘆葦 蓮f蓮花 蕎f蕎麥 薏f薏仁 蘊u蘊含 貝u寶貝 迎u迎接 閒u悠閒 雨u雨 青u青春 香f香 姵f佩飾 妡f美好 媗f美好 珺f美玉 妍f美麗 允u允諾 光u光明 全u完全 和u和平 喜u喜悅 天u天空 尋u探尋 悟u領悟 方u方正 時u時運 然u自然 諒u諒解 豫u安樂 願u願望 恆u恆久 宥u寬容 亭f亭亭玉立 芯f花心 伶f伶俐 佑u保佑 佳f美好 侑u勸助 俞u應允 倫m倫理 偉m偉大 傑m傑出 儒m儒雅 兆m吉兆 先m領先 克m克服 函u信函 利u順利 勝m勝利 勤u勤勞 千u眾多 博m博學 原u本原 友u友誼 同u和同 名u名聲 君u君子 吟f吟詠 呈u呈現 品u品格 唯u唯一 善u善良 嘯m長嘯 坊u街坊 城m城池 培u培育 堯m古聖王 境u境界 壯m壯大 士m士人 大m大 奇u奇特 妙f美妙 姿f姿態 威m威武 婭f美好 子u子 孟m排行之長 宣u宣揚 家u家 富m富足 寬m寬厚 尊m尊貴 崇m崇高 川m河川 州u州 巨m巨大 帝m帝 師u師長 康u健康 彬m文質彬彬 律u規律 徐u安穩 恆u恆久';
 const POOL_A=POOL.split(' ').filter(Boolean).map(s=>({c:s[0],g:s[1],m:s.slice(2)})).filter((x,i,a)=>info(x.c)&&a.findIndex(y=>y.c===x.c)===i);
-function suggest(sur,gender,xi,ji,fix,own){let cand=POOL_A.filter(x=>gender==='u'||x.g==='u'||x.g===gender);if(own&&own.length){const m=new Map(POOL_A.map(x=>[x.c,x.m]));cand=[...new Set(own)].filter(c=>info(c)).map(c=>({c,g:'u',m:m.get(c)||'自選'}))}const out=[];
-  const fixC=fix&&info(fix)?fix:null;
-  for(const a of (fixC?[{c:fixC,m:'（指定）'}]:cand))for(const b of cand){if(a.c===b.c)continue;const full=sur+a.c+b.c;const r=evaluate(full,xi,ji);if(r.err)continue;
-    const allGood=['人格','地格','總格','外格'].every(k=>r.L[k][0]!=='凶');if(!own&&(!allGood||r.S.sc<0.5))continue;const bonus=(gender!=='u'?((a.g===gender)+(b.g===gender))*0.3:0);out.push({full,r,ma:a.m,mb:b.m,k:r.sc+bonus})}
-  out.sort((x,y)=>y.k-x.k);const c1={},c2={},res=[];for(const o of out){const a=o.full.slice(-2,-1),b=o.full.slice(-1);if(!fixC&&(c1[a]||0)>=2)continue;if((c2[b]||0)>=2)continue;c1[a]=(c1[a]||0)+1;c2[b]=(c2[b]||0)+1;res.push(o);if(res.length>=30)break}
+// ---------- 與八字、紫微對照 ----------
+const GE_DESC={天格:'祖先與家世，名字改不了，影響最小',人格:'主運：個性與一生的核心，影響最大',地格:'前運（約 36 歲前）：家庭、子女、部屬',外格:'人際：社交、外在助力、貴人',總格:'後運（約 36 歲後）：整體成就與晚年'};
+const EL_TRAIT={木:'仁慈上進、重成長',火:'熱情積極、行動快',土:'穩重守信、重實際',金:'果斷剛毅、講原則',水:'聰明靈活、善變通'};
+const STAR_EL={紫微:'土',天機:'木',太陽:'火',武曲:'金',天同:'水',廉貞:'火',天府:'土',太陰:'水',貪狼:'水',巨門:'水',天相:'水',天梁:'土',七殺:'金',破軍:'水'};
+const GE_PAL={天格:'父母',人格:'命宮',地格:'田宅',外格:'僕役',總格:'福德'};
+const SC3={成功運:{生:'長輩、上司提攜，努力容易看到成果',被生:'付出比回報多，成就靠自己打拼',比和:'穩定順遂',剋:'壓力常來自上級或環境',被剋:'企圖心強，敢挑戰權威，也容易衝撞'},
+  基礎運:{生:'家庭、部屬給你支持，根基穩',被生:'為家人付出多',比和:'家庭和睦、根基平穩',剋:'家務或部屬帶來壓力',被剋:'對家人、部屬要求較高'},
+  社交運:{生:'貴人緣好，容易得到幫助',被生:'熱心助人，要防付出沒有回收',比和:'人緣平穩',剋:'容易遇到小人或人際壓力',被剋:'主見強，人際上偏強勢'}};
+// rel(a,b)：a 對 b；SC3 以「外部格 對 人格」來描述
+function chartCtx(){const c={bz:null,zw:null};
+  if(typeof BZ!=='undefined'&&BZ&&BZ.xi)c.bz={xi:BZ.xi,ji:BZ.ji,wx:BZ.wx,dm:BZ.dm,dmw:BZ.dmw,strong:BZ.strong};
+  if(typeof A!=='undefined'&&A&&A.palaces&&!(typeof NOHOUR!=='undefined'&&NOHOUR)){const pal=n=>A.palaces.find(p=>p.name===n);const m=pal('命宮');let ms=m.majorStars,bor=false;
+    if(!ms.length){const i=A.palaces.indexOf(m);ms=A.palaces[(i+6)%12].majorStars;bor=true}
+    const ps={};for(const g in GE_PAL){const p=pal(GE_PAL[g]);let ns={sc:0,why:[]};try{ns=ASK.natalScore(p)}catch(e){}ps[g]={name:GE_PAL[g],sc:ns.sc,ji:[...p.majorStars,...p.minorStars].some(s=>s.mutagen==='忌')}}
+    c.zw={star:ms[0]?ms[0].name:null,stars:ms.map(s=>s.name).join(''),bor,starEl:ms[0]?STAR_EL[ms[0].name]:null,ju:A.fiveElementsClass,juEl:(A.fiveElementsClass||'')[0],ps}}
+  return c}
+function bzFit(giv,G,c){if(!c.bz)return null;const {xi,ji,wx}=c.bz;let x=0;const lines=[];
+  giv.forEach(ch=>{const e=info(ch)[1];if(xi[0]===e){x+=2;lines.push(`「${ch}」屬${e}，正是你最需要的用神`)}else if(xi.includes(e)){x+=1.5;lines.push(`「${ch}」屬${e}，是喜用神`)}else if(ji.includes(e)){x-=1.5;lines.push(`「${ch}」屬${e}，是忌神，會加重八字原本的偏頗`)}else lines.push(`「${ch}」屬${e}，五行中性`)});
+  const re=numEl(G.人格),te=numEl(G.總格);if(xi.includes(re)){x+=1;lines.push(`人格屬${re}，主運五行合喜用`)}else if(ji.includes(re)){x-=1;lines.push(`人格屬${re}，主運五行落在忌神`)}
+  if(xi.includes(te))x+=0.5;else if(ji.includes(te))x-=0.5;
+  const lack=xi.filter(e=>(wx[e]||0)<1.3);if(lack.length&&giv.some(ch=>lack.includes(info(ch)[1]))){x+=0.6;lines.push(`補到八字偏弱的${lack.join('、')}`)}
+  return {sc:Math.max(0,Math.min(100,Math.round(50+x*9))),lines}}
+function zwFit(G,c){if(!c.zw)return null;const z=c.zw;let x=0;const lines=[];const re=numEl(G.人格);
+  const R=(a,b)=>rel(a,b);
+  if(z.starEl){const r=R(re,z.starEl);const t={生:[1.5,`人格（${re}）生命宮主星${z.star}（${z.starEl}），名字幫你發揮本命的長處`],比和:[1,`人格與命宮主星${z.star}同屬${re}，名字和本性一致`],被生:[0.3,`命宮主星${z.star}（${z.starEl}）生人格，本性撐著名字，較費力`],剋:[-1.5,`人格（${re}）剋命宮主星${z.star}（${z.starEl}），名字壓住本命特質`],被剋:[-0.5,`命宮主星${z.star}（${z.starEl}）剋人格，名字與本性有拉扯`]}[r];x+=t[0];lines.push(t[1]+(z.bor?'（命宮空宮，借對宮主星）':''))}
+  if(z.juEl){const r=R(re,z.juEl);const v={生:0.6,比和:0.5,被生:0.2,剋:-0.6,被剋:-0.3}[r];x+=v;if(Math.abs(v)>=0.5)lines.push(`人格與${z.ju}${v>0?'相合':'相剋'}`)}
+  for(const g in GE_PAL){const p=z.ps[g],lk=luck(G[g])[0];if(g==='天格')continue;
+    if((p.sc<0||p.ji)&&lk==='吉'){x+=0.6;lines.push(`${g}主${p.name}宮，你的${p.name}宮${p.ji?'有化忌':'偏弱'}，${g}吉數可以補強`)}
+    else if((p.sc<0||p.ji)&&lk==='凶'){x-=0.9;lines.push(`${g}主${p.name}宮，你的${p.name}宮${p.ji?'有化忌':'偏弱'}，${g}又是凶數，雪上加霜`)}
+    else if(lk==='凶'){x-=0.3}}
+  return {sc:Math.max(0,Math.min(100,Math.round(50+x*9))),lines}}
+function gridFit(r){let g=0;for(const k in r.G){const w=k==='人格'||k==='總格'?1.5:k==='地格'?1.2:k==='外格'?0.8:0.3;g+=r.L[k][1]*w}g+=r.S.sc*1.2;return Math.max(0,Math.min(100,Math.round(50+g*4)))}
+const WEI={eval:[0.4,0.35,0.25],rename:[0.35,0.4,0.25],baby:[0.1,0.55,0.35]};
+function total(f,mode){const [wg,wb,wz]=WEI[mode];let s=f.grid*wg,w=wg;if(f.bz){s+=f.bz.sc*wb;w+=wb}if(f.zw){s+=f.zw.sc*wz;w+=wz}return Math.round(s/w)}
+function full(fullName,c,mode){const r=evaluate(fullName);if(r.err)return r;const f={grid:gridFit(r),bz:bzFit(r.giv,r.G,c),zw:zwFit(r.G,c)};f.total=total(f,mode||'eval');return Object.assign(r,{f})}
+// ---------- 產生名單 ----------
+const MEAN=new Map();POOL_A.forEach(x=>MEAN.set(x.c,x.m));
+function suggest(sur,gender,c,mode,opt){opt=opt||{};let cand=POOL_A.filter(x=>gender==='u'||x.g==='u'||x.g===gender);
+  if(opt.own&&opt.own.length>=2)cand=[...new Set(opt.own)].filter(ch=>info(ch)).map(ch=>({c:ch,g:'u',m:MEAN.get(ch)||'自選'}));
+  const A1=opt.keepA?[{c:opt.keepA,g:'u',m:MEAN.get(opt.keepA)||'原名用字'}]:cand,B1=opt.keepB?[{c:opt.keepB,g:'u',m:MEAN.get(opt.keepB)||'原名用字'}]:cand;
+  const out=[];for(const a of A1)for(const b of B1){if(a.c===b.c)continue;const name=sur+a.c+b.c;if(opt.exclude&&name===opt.exclude)continue;const r=evaluate(name);if(r.err)continue;
+    if(!opt.own&&['人格','總格'].some(k=>r.L[k][0]==='凶'))continue;if(!opt.own&&mode!=='baby'&&(r.L.地格[0]==='凶'||r.S.sc<0.5))continue;if(mode==='baby'&&r.L.地格[0]==='凶')continue;
+    const f={grid:gridFit(r),bz:bzFit(r.giv,r.G,c),zw:zwFit(r.G,c)};f.total=total(f,mode);const bonus=gender!=='u'?((a.g===gender)+(b.g===gender))*0.3:0;out.push({name,r,f,ma:a.m,mb:b.m,k:f.total+bonus})}
+  out.sort((x,y)=>y.k-x.k);const c1={},c2={},res=[];for(const o of out){const a=o.name.slice(-2,-1),b=o.name.slice(-1);if(!opt.keepA&&(c1[a]||0)>=2)continue;if(!opt.keepB&&(c2[b]||0)>=2)continue;c1[a]=(c1[a]||0)+1;c2[b]=(c2[b]||0)+1;res.push(o);if(res.length>=30)break}
   return res}
-function xiji(){if(typeof BZ!=='undefined'&&BZ&&BZ.xi&&$('nmUse').checked)return [BZ.xi,BZ.ji];return [[],[]]}
-function showEval(){const full=$('nmFull').value.trim();if(!full){$('nmOut').innerHTML='<p>請輸入姓名。</p>';return}
-  const [xi,ji]=xiji();const r=evaluate(full,xi,ji);if(r.err){$('nmOut').innerHTML=`<p>${esc(r.err)}</p>`;return}
-  const chars=[...r.sur,...r.giv];
-  let h=`<div class="card" style="padding:12px"><h3 style="margin:0">${esc(full)}　<span style="color:${r.score>=80?'#1a8f3c':r.score>=65?'#c47a00':'#c62828'}">${r.score} 分</span></h3>
-  <p class="small">康熙筆畫：${chars.map(c=>`${esc(c)} ${info(c)[0]}（${info(c)[1]}）`).join('、')}</p>
-  <table class="t" style="width:100%"><tr><th>五格</th><th>數</th><th>五行</th><th>吉凶</th><th>含義</th></tr>${Object.entries(r.G).map(([k,n])=>`<tr><td>${k}</td><td>${n}</td><td>${numEl(n)}</td><td style="color:${r.L[k][0]==='吉'?'#1a8f3c':r.L[k][0]==='凶'?'#c62828':'#c47a00'}">${r.L[k][0]}</td><td class="small">${N81[((n-1)%80)+1]}</td></tr>`).join('')}</table>
-  <p class="small"><b>三才：</b>${r.S.txt}，${r.S.sc>=1.5?'配置良好，基礎穩固':r.S.sc>=0.5?'配置尚可':'配置有剋，壓力較大'}。</p>
-  <p class="small"><b>五格的意思：</b>人格（主運，個性與一生核心）、地格（前運，36 歲前與家庭）、外格（人際與外在助力）、總格（後運，中晚年）、天格（祖上，影響較小）。</p>
-  ${r.xiTxt?`<p class="small"><b>八字：</b>${esc(r.xiTxt)}</p>`:'<p class="small mute">排盤後勾選「參考八字喜用神」，可以看名字有沒有補到你缺的五行。</p>'}</div>
-  <p class="small mute">姓名學流派很多（熊崎式五格、字義、字音、八字補缺），分數只代表這套規則下的評分。字的五行先看部首、沒有明確部首再看字音，各派取法不同。</p>`;
-  $('nmOut').innerHTML=h}
-function showSug(){const sur=$('nmSur').value.trim();if(!sur||[...sur].some(c=>!info(c))){$('nmOut').innerHTML='<p>請輸入姓氏（字庫要找得到）。</p>';return}
-  const [xi,ji]=xiji();const own=[...($('nmOwn').value||'')].filter(c=>/[\u3400-\u9fff]/.test(c));const res=suggest(sur,$('nmGen').value,xi,ji,$('nmFix').value.trim(),own.length>=2?own:null);
-  $('nmOut').innerHTML=`<p class="small mute">${own.length>=2?'用你自選的字兩兩組合（含凶數也列出）、依分數':'依五格不帶凶數、三才相生'}${xi.length?`、參考你的喜用（${xi.join('、')}）`:''}排序，列出前 ${res.length} 個。名字還是要唸起來順、字義喜歡才重要，這份名單只是起點。</p>
-  <table class="t" style="width:100%"><tr><th>名字</th><th>分數</th><th>五行</th><th>字義</th></tr>${res.map(o=>`<tr><td><b>${esc(o.full)}</b></td><td>${o.r.score}</td><td class="small">${o.r.giv.map(c=>info(c)[1]).join('')}・人格${o.r.G.人格}總格${o.r.G.總格}</td><td class="small">${esc(o.ma)}・${esc(o.mb)}</td></tr>`).join('')}</table>`}
+// ---------- 畫面 ----------
+const col=s=>s>=80?'#1a8f3c':s>=65?'#c47a00':'#c62828';
+const chip=(t,s)=>s==null?`<span class="small mute">${t}：需排盤</span>`:`<span style="display:inline-block;margin-right:10px">${t} <b style="color:${col(s)}">${s}</b></span>`;
+function whoLine(c){if(!c.bz)return '<p class="small mute">尚未排盤：只能算五格。要對照八字與紫微，請先在上方輸入生辰並排盤（寶寶取名請輸入寶寶的生辰）。</p>';
+  const b=typeof BIRTH!=='undefined'&&BIRTH?BIRTH:{};return `<p class="small">對照的命盤：${b.y||''}/${b.m||''}/${b.d||''}${b.noHour||!c.zw?'（時辰不詳，只對照八字）':''}・${b.gender||''}。八字日主${c.bz.dm}${c.bz.dmw}、${c.bz.strong?'身強':'身弱'}，喜用 <b>${c.bz.xi.join('、')}</b>，忌 ${c.bz.ji.join('、')}${c.zw?`；紫微命宮 ${c.zw.stars||'空宮'}${c.zw.bor?'（借對宮）':''}、${c.zw.ju}`:''}。</p>`}
+function report(r,c,title){const chars=[...r.sur,...r.giv];const f=r.f;
+  let h=`<div class="card" style="padding:12px"><h3 style="margin:0 0 4px">${esc(title||r.sur.join('')+r.giv.join(''))}　<span style="color:${col(f.total)}">${f.total} 分</span></h3><p>${chip('五格',f.grid)}${chip('八字',f.bz&&f.bz.sc)}${chip('紫微',f.zw&&f.zw.sc)}</p>`;
+  h+=`<h4>一、逐字分析</h4><table class="t" style="width:100%"><tr><th>字</th><th>康熙筆畫</th><th>五行</th><th>字義</th>${c.bz?'<th>對你的八字</th>':''}</tr>${chars.map((ch,i)=>{const [n,e]=info(ch);const sur=i<r.sur.length;return `<tr><td><b>${esc(ch)}</b>${sur?'<span class="small mute">（姓）</span>':''}</td><td>${n}</td><td>${e}</td><td class="small">${esc(MEAN.get(ch)||'—')}</td>${c.bz?`<td class="small">${sur?'姓氏不計':c.bz.xi.includes(e)?'<span style="color:#1a8f3c">喜用</span>':c.bz.ji.includes(e)?'<span style="color:#c62828">忌神</span>':'中性'}</td>`:''}</tr>`}).join('')}</table>`;
+  h+=`<h4>二、五格詳解</h4><table class="t" style="width:100%"><tr><th>格</th><th>數</th><th>吉凶</th><th>代表</th><th>含義</th></tr>${Object.entries(r.G).map(([k,n])=>`<tr><td>${k}</td><td>${n}（${numEl(n)}）</td><td style="color:${r.L[k][0]==='吉'?'#1a8f3c':r.L[k][0]==='凶'?'#c62828':'#c47a00'}">${r.L[k][0]}</td><td class="small">${GE_DESC[k]}</td><td class="small">${N81[((n-1)%80)+1]}</td></tr>`).join('')}</table>
+  <p class="small">人格屬${numEl(r.G.人格)}：${EL_TRAIT[numEl(r.G.人格)]}。${r.L.人格[0]==='凶'?'人格是凶數，影響最大，這是改名最優先要處理的地方。':''}${r.L.總格[0]==='凶'?'總格凶數，中晚年運勢較辛苦。':''}</p>`;
+  const re=numEl(r.G.人格),t=numEl(r.G.天格),d=numEl(r.G.地格),w=numEl(r.G.外格);
+  h+=`<h4>三、三才與人際配置</h4><ul class="small"><li><b>成功運</b>（天格${t} → 人格${re}）：${SC3.成功運[rel(t,re)]}</li><li><b>基礎運</b>（地格${d} → 人格${re}）：${SC3.基礎運[rel(d,re)]}</li><li><b>社交運</b>（外格${w} → 人格${re}）：${SC3.社交運[rel(w,re)]}</li><li>三才 ${r.S.txt}，${r.S.sc>=1.5?'配置良好，基礎穩固':r.S.sc>=0.5?'配置尚可':'配置有剋，壓力較大'}。</li></ul>`;
+  h+=`<h4>四、與八字對照</h4>`+(f.bz?`<ul class="small">${f.bz.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'<p class="small mute">需先排盤。</p>');
+  h+=`<h4>五、與紫微對照</h4>`+(f.zw?`<ul class="small">${f.zw.lines.map(l=>`<li>${esc(l)}</li>`).join('')||'<li>名字與命盤沒有明顯衝突。</li>'}</ul><p class="small mute">對照方式：人格對命宮、地格對田宅（家庭）、外格對僕役（人際）、總格對福德（晚運），再看人格五行與命宮主星、五行局的生剋。</p>`:'<p class="small mute">需有出生時辰才能排紫微。</p>');
+  const adv=[];if(r.L.人格[0]==='凶')adv.push('人格凶數，建議調整名字第一個字（改變人格）');if(r.L.總格[0]==='凶')adv.push('總格凶數，調整任一個名字的筆畫即可');if(f.bz&&f.bz.sc<50)adv.push(`名字五行沒有幫到八字，可換成屬${c.bz.xi.join('或')}的字`);if(f.zw&&f.zw.sc<55){const neg=f.zw.lines.filter(l=>/剋|雪上加霜|拉扯/.test(l));adv.push('紫微方面'+(neg.length?'：'+neg.join('；'):'配合度普通')+(c.zw&&c.zw.starEl?`，人格最好是生扶命宮主星的五行（${Object.keys(SHENG).find(k=>SHENG[k]===c.zw.starEl)}或${c.zw.starEl}）`:''))}
+  h+=`<h4>六、建議</h4><p class="small">${adv.length?adv.join('；')+'。可以用「改名建議」產生合八字與紫微的名單。':'整體配置不錯，沒有必須改名的理由。'}</p></div>`;
+  return h}
+const xiji=()=>chartCtx();
+function showEval(){const nm=$('nmFull').value.trim();if(!nm){$('nmOut').innerHTML='<p>請輸入姓名。</p>';return}const c=chartCtx();const r=full(nm,c,'eval');
+  if(r.err){$('nmOut').innerHTML=`<p>${esc(r.err)}</p>`;return}$('nmOut').innerHTML=whoLine(c)+report(r,c)+'<p class="small mute">姓名學流派很多（熊崎式五格、字義、字音、八字補缺），分數只代表這套規則下的評分。字的五行先看部首、沒有明確部首再看字音，各派取法不同。</p>'}
+function listHTML(res,c,mode,head){return `${head}<table class="t" style="width:100%"><tr><th>名字</th><th>總分</th><th>五格</th><th>八字</th><th>紫微</th><th>字義・重點</th><th></th></tr>${res.map(o=>{const why=(o.f.bz&&o.f.bz.lines.find(l=>/用神|喜用/.test(l)))||(o.f.zw&&o.f.zw.lines[0])||'';return `<tr><td><b>${esc(o.name)}</b></td><td style="color:${col(o.f.total)}"><b>${o.f.total}</b></td><td>${o.f.grid}</td><td>${o.f.bz?o.f.bz.sc:'—'}</td><td>${o.f.zw?o.f.zw.sc:'—'}</td><td class="small">${esc(o.ma)}・${esc(o.mb)}${why?'<br><span class="mute">'+esc(why)+'</span>':''}</td><td><button type="button" class="nm-detail" data-name="${esc(o.name)}">詳解</button></td></tr>`}).join('')}</table>`}
+function ownChars(){return [...($('nmOwn').value||'')].filter(ch=>/[㐀-鿿]/.test(ch))}
+function genderOf(){const v=$('nmGen').value;if(v!=='auto')return v;const g=typeof BIRTH!=='undefined'&&BIRTH?BIRTH.gender:'';return g==='女'?'f':g==='男'?'m':'u'}
+function showRename(){const nm=$('nmFull').value.trim();if(!nm){$('nmOut').innerHTML='<p>請先在上面輸入現在的名字。</p>';return}const c=chartCtx();const cur=full(nm,c,'rename');if(cur.err){$('nmOut').innerHTML=`<p>${esc(cur.err)}</p>`;return}
+  const sur=cur.sur.join(''),keep=$('nmKeep').value,opt={own:ownChars().length>=2?ownChars():null,exclude:nm};if(keep==='a')opt.keepA=cur.giv[0];if(keep==='b'&&cur.giv[1])opt.keepB=cur.giv[1];
+  const res=suggest(sur,genderOf(),c,'rename',opt);const better=res.filter(o=>o.f.total>cur.f.total);
+  const head=`${whoLine(c)}<div class="card" style="padding:10px 12px"><b>現在的名字 ${esc(nm)}：${cur.f.total} 分</b>　${chip('五格',cur.f.grid)}${chip('八字',cur.f.bz&&cur.f.bz.sc)}${chip('紫微',cur.f.zw&&cur.f.zw.sc)}<br><span class="small">${better.length?`下面有 ${better.length} 個名字整體分數比現在高。`:'名單裡沒有比現在更好的組合，現在的名字已經不錯。'}改名排序：五格 35%、八字 40%、紫微 25%；人格、總格、地格不取凶數，三才要相生。</span></div>`;
+  $('nmOut').innerHTML=listHTML(res,c,'rename',head)+'<p class="small mute">按「詳解」看完整分析。改名是否真的有用見仁見智，常用名、證件、親友習慣的成本也要一起考慮。</p>'}
+function showBaby(){const sur=$('nmSur').value.trim();if(!sur||[...sur].some(ch=>!info(ch))){$('nmOut').innerHTML='<p>請輸入姓氏（字庫要找得到）。</p>';return}const c=chartCtx();
+  if(!c.bz){$('nmOut').innerHTML='<p>寶寶取名要看八字與紫微，請先在上方輸入<b>寶寶的生辰</b>並排盤。</p>';return}
+  const fix=$('nmFix').value.trim(),opt={own:ownChars().length>=2?ownChars():null};if(fix&&info(fix))opt.keepA=fix;
+  const res=suggest(sur,genderOf(),c,'baby',opt);
+  const head=`${whoLine(c)}<p class="small">寶寶取名以命盤為主：八字 55%、紫微 35%、五格 10%（人格、總格、地格不取凶數）。名字用字優先補寶寶八字的喜用神（${c.bz.xi.join('、')}），人格五行生扶紫微命宮主星${c.zw&&c.zw.star?`（${c.zw.star}・${c.zw.starEl}）`:''}。</p>`;
+  $('nmOut').innerHTML=listHTML(res,c,'baby',head)+'<p class="small mute">名單只從附字義的候選字（約 700 字）或你自選的字裡挑；唸起來順、字義喜歡、家人認同才是最重要的。</p>'}
+function setMode(m){['eval','rename','baby'].forEach(k=>{$('nmBox-'+k).style.display=k===m?'':'none'});$('nmOut').innerHTML=''}
 function init(){const sec=$('tab-name');if(!sec)return;
-  sec.innerHTML=`<div class="card"><h2>姓名學：評名與取名</h2><p class="small mute">用康熙字典筆畫算三才五格與八十一數，排盤後可以再加上八字喜用神。輸入的名字只在你的瀏覽器裡計算，不會保存或上傳。</p>
-  <label class="small"><input type="checkbox" id="nmUse" checked> 參考八字喜用神（需先排盤）</label>
-  <h3>評名字</h3><div class="row"><input id="nmFull" maxlength="5" placeholder="例如：王小明" style="width:160px"><button class="primary" id="nmGo">評分</button></div>
-  <h3>取名・改名建議</h3><div class="row"><input id="nmSur" maxlength="2" placeholder="姓" style="width:70px"><select id="nmGen"><option value="m">男生</option><option value="f">女生</option><option value="u">不限</option></select><input id="nmFix" maxlength="1" placeholder="指定第一字（選填）" style="width:150px"><button class="primary" id="nmSug">產生名單</button></div><div class="row" style="margin-top:6px"><input id="nmOwn" maxlength="40" placeholder="自選候選字（選填，例如：宇晴安睿芯，至少 2 個字）" style="flex:1;min-width:220px"></div>
+  sec.innerHTML=`<div class="card"><h2>姓名學：評名、改名、寶寶取名</h2><p class="small mute">用康熙筆畫算三才五格與八十一數，並和上方排盤的八字、紫微對照。輸入的名字只在你的瀏覽器裡計算，不會保存或上傳。</p>
+  <div class="row" role="radiogroup"><label><input type="radio" name="nmMode" value="eval" checked> 評名字</label><label><input type="radio" name="nmMode" value="rename"> 改名建議</label><label><input type="radio" name="nmMode" value="baby"> 寶寶取名</label></div>
+  <div id="nmBox-eval"><div class="row" style="margin-top:8px"><input id="nmFull" maxlength="5" placeholder="例如：王小明" style="width:160px"><button class="primary" id="nmGo">詳細分析</button></div></div>
+  <div id="nmBox-rename" style="display:none"><p class="small mute">先在上方排<b>本人</b>的盤，再在「評名字」欄輸入現在的名字。</p><div class="row"><label>保留原名的字</label><select id="nmKeep"><option value="">都可以換</option><option value="a">保留第一個字</option><option value="b">保留第二個字</option></select><button class="primary" id="nmRn">產生改名建議</button></div></div>
+  <div id="nmBox-baby" style="display:none"><p class="small mute">先在上方輸入<b>寶寶的生辰</b>並排盤，名字以寶寶的八字與紫微為主。</p><div class="row"><input id="nmSur" maxlength="2" placeholder="姓" style="width:70px"><input id="nmFix" maxlength="1" placeholder="指定第一字（選填）" style="width:150px"><button class="primary" id="nmSug">產生名單</button></div></div>
+  <div class="row" style="margin-top:6px"><label class="small">性別</label><select id="nmGen"><option value="auto">依排盤</option><option value="m">男生</option><option value="f">女生</option><option value="u">不限</option></select><input id="nmOwn" maxlength="40" placeholder="自選候選字（選填，至少 2 個字，例如：宇晴安睿芯）" style="flex:1;min-width:220px"></div>
   <div id="nmOut" style="margin-top:10px"></div></div>`;
-  $('nmGo').onclick=()=>safe(showEval,'nmOut');$('nmSug').onclick=()=>safe(showSug,'nmOut')}
-return {init,evaluate,suggest,info,grids};
+  sec.querySelectorAll('input[name=nmMode]').forEach(r=>r.onchange=()=>{setMode(r.value);if(r.value==='rename')$('nmBox-eval').style.display=''});
+  $('nmGo').onclick=()=>safe(showEval,'nmOut');$('nmRn').onclick=()=>safe(showRename,'nmOut');$('nmSug').onclick=()=>safe(showBaby,'nmOut');
+  $('nmOut').addEventListener('click',e=>{const b=e.target.closest('.nm-detail');if(!b)return;const c=chartCtx();const mode=(sec.querySelector('input[name=nmMode]:checked')||{}).value||'eval';const r=full(b.dataset.name,c,mode==='eval'?'eval':mode);if(r.err)return;
+    const box=document.createElement('div');box.innerHTML=report(r,c);const old=$('nmDetail');if(old)old.remove();box.id='nmDetail';$('nmOut').prepend(box);box.scrollIntoView({behavior:'smooth',block:'start'})})}
+return {init,evaluate,suggest,info,grids,full,chartCtx};
 })();
 NAME.init();
 </script>
@@ -3535,7 +3598,7 @@ QIAN.init();
   }
   gc(location.pathname||'/','紫微・八字・星座・占卜',false);
   function onClick(id,name){var el=document.getElementById(id);if(el)el.addEventListener('click',function(){gc('use-'+name,name,true)})}
-  onClick('go','排盤');onClick('askGo','問命盤');onClick('tgo','塔羅');onClick('cGo','流日日曆');onClick('yjGo','易經卜卦');onClick('lnGo','流年詳批');onClick('lrGo','大六壬');onClick('qmGo','奇門遁甲');onClick('tyGo','太乙神數');onClick('hpGo','合盤');onClick('fullGo','完整命書');onClick('cardGo','命理圖卡');onClick('zrGo','擇日');onClick('tsGo','安太歲');onClick('fsGo','風水');onClick('nmGo','姓名評分');onClick('nmSug','取名');onClick('hlGo','河洛理數');onClick('qianGo','求籤');['bazi','west','yjm','int'].forEach(function(k){onClick('qaGo-'+k,'問答-'+k)});
+  onClick('go','排盤');onClick('askGo','問命盤');onClick('tgo','塔羅');onClick('cGo','流日日曆');onClick('yjGo','易經卜卦');onClick('lnGo','流年詳批');onClick('lrGo','大六壬');onClick('qmGo','奇門遁甲');onClick('tyGo','太乙神數');onClick('hpGo','合盤');onClick('fullGo','完整命書');onClick('cardGo','命理圖卡');onClick('zrGo','擇日');onClick('tsGo','安太歲');onClick('fsGo','風水');onClick('nmGo','姓名評分');onClick('nmSug','寶寶取名');onClick('nmRn','改名建議');onClick('hlGo','河洛理數');onClick('qianGo','求籤');['bazi','west','yjm','int'].forEach(function(k){onClick('qaGo-'+k,'問答-'+k)});
   window.__fbOK=1;
   document.addEventListener('zw-feedback',function(e){try{(e.detail||[]).slice(0,10).forEach(function(x){var k=String(x.k).replace(/[^a-z]/g,'').slice(0,6),v=Math.max(1,Math.min(5,parseInt(x.v,10)||0));gc('fb-'+k+'-'+v,'回饋 '+k+' '+v+'分',true)})}catch(err){}});
   document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.tab||b.dataset.main;if(t&&!seen[t]){seen[t]=1;gc('tab-'+t,'分頁 '+b.textContent,true)}})});
