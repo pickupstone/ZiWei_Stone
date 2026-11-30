@@ -1634,7 +1634,7 @@ function renderInt(){
 // ===== 分頁重組 =====
 (function(){
   const AIT=!!window.AI_TEST;
-  const NAV=[['int','整合',null],['zw','紫微',AIT?['chart','ask','ai','ln','geju','natal','daily','cal']:['chart','ask','ln','geju','natal','daily','cal']],['bazi','八字',null],['west','星座',null],['yjm','易經',['yjm','heluo']],['hp','合盤',null],['trade','每日盤勢',null],['zhan','占卜',['yj','tarot','qian','lr','qm','ty']],['kai','開運',['zeri','taisui','fs','name']],['fb','回饋',null]];
+  const NAV=[['home','首頁',null],['int','整合',null],['zw','紫微',AIT?['chart','ask','ai','ln','geju','natal','daily','cal']:['chart','ask','ln','geju','natal','daily','cal']],['bazi','八字',null],['west','星座',null],['yjm','易經',['yjm','heluo']],['hp','合盤',null],['trade','每日盤勢',null],['zhan','占卜',['yj','tarot','qian','lr','qm','ty']],['kai','開運',['zeri','taisui','fs']],['name','姓名',null],['fb','回饋',null]];
   const SUBN={chart:'命盤',ask:'問命盤',ln:'流年詳批',geju:'格局',natal:'本命解說',daily:'流日',cal:'流日日曆',yj:'易經・六爻',tarot:'塔羅',lr:'大六壬',qm:'奇門遁甲',ty:'太乙神數',ai:'AI 詳解（測試）',yjm:'本命卦',heluo:'河洛理數',qian:'六十甲子籤',zeri:'擇日',taisui:'安太歲',fs:'風水',name:'姓名學'};
   const tabs=document.querySelector('.tabs');
   tabs.innerHTML=NAV.map(([k,n,sub])=>`<button data-main="${k}"${sub?'':` data-tab="${k}"`}>${n}</button>`).join('');
@@ -1642,8 +1642,8 @@ function renderInt(){
   subBar.innerHTML=NAV.filter(x=>x[2]).flatMap(([k,n,sub])=>sub.map(s=>`<button data-tab="${s}" data-parent="${k}">${SUBN[s]}</button>`)).join('');
   tabs.after(subBar);
   const main=document.querySelector('main');
-  [['ask',''],['ln',''],['int','<div class="card" id="int"></div>'],['bazi','<div class="card" id="bazi"></div>'],['west','<div class="card" id="west"></div>'],['yjm','<div class="card" id="yjm"></div>'],['fb','<div class="card" id="fb"></div>'],['hp',''],['lr',''],['qm',''],['ty',''],['heluo',''],['qian',''],['zeri',''],['taisui',''],['fs',''],['name',''],['tarot','<div class="card"><h2>塔羅占卜</h2><div id="tarotUI"></div></div>'],...(AIT?[['ai','<div class="card" id="aiBox"></div>']]:[])].forEach(([id,html])=>{const sec=document.createElement('section');sec.id='tab-'+id;sec.className='hide';sec.innerHTML=html;main.insertBefore(sec,document.querySelector('footer'))});
-  const ALL=['int','chart','ask','ln','geju','natal','daily','cal','bazi','west','yjm','hp','trade','yj','tarot','lr','qm','ty','fb','heluo','qian','zeri','taisui','fs','name',...(AIT?['ai']:[])];
+  [['home',''],['ask',''],['ln',''],['int','<div class="card" id="int"></div>'],['bazi','<div class="card" id="bazi"></div>'],['west','<div class="card" id="west"></div>'],['yjm','<div class="card" id="yjm"></div>'],['fb','<div class="card" id="fb"></div>'],['hp',''],['lr',''],['qm',''],['ty',''],['heluo',''],['qian',''],['zeri',''],['taisui',''],['fs',''],['name',''],['tarot','<div class="card"><h2>塔羅占卜</h2><div id="tarotUI"></div></div>'],...(AIT?[['ai','<div class="card" id="aiBox"></div>']]:[])].forEach(([id,html])=>{const sec=document.createElement('section');sec.id='tab-'+id;sec.className='hide';sec.innerHTML=html;main.insertBefore(sec,document.querySelector('footer'))});
+  const ALL=['home','int','chart','ask','ln','geju','natal','daily','cal','bazi','west','yjm','hp','trade','yj','tarot','lr','qm','ty','fb','heluo','qian','zeri','taisui','fs','name',...(AIT?['ai']:[])];
   let cur={zw:'chart',zhan:'yj',yjm:'yjm',kai:'zeri'};
   function show(sec){
     const parent=NAV.find(x=>x[0]===sec||(x[2]&&x[2].includes(sec)));const pk=parent[0];if(parent[2])cur[pk]=sec;
@@ -1657,12 +1657,23 @@ function renderInt(){
   window.showTab=show;
   // 日曆點擊跳流日
   const oldCal=renderCal;window.renderCal=function(){oldCal();$('cal').querySelectorAll('tr').forEach((tr,i)=>{if(!i)return;const f=tr.onclick;tr.onclick=()=>{f&&f();show('daily')}})};
-  show('int');safe(renderFb,'fb');
+  show('home');safe(renderFb,'fb');safe(renderHome,'tab-home');
 })();
 renderTarotUI();
 const _renderAll=renderAll;
 renderAll=function(){computeExtra();_renderAll();safe(renderBazi,'bazi');safe(renderWest,'west');safe(renderInt,'int');safe(renderYjm,'yjm')};
 renderAll();
+
+// ===== 首頁：功能總覽 =====
+function renderHome(){const el=$('tab-home');if(!el)return;
+  const G=[['命盤分析','輸入生辰排盤後，看一個人的本命與運勢',[['int','整合解讀','紫微、八字、星座、易經四套合看，含完整命書與命理圖卡'],['chart','紫微斗數','命盤、格局、本命解說、流年詳批、流日'],['ask','問命盤','輸入問題，例如「哪年結婚」「適合換工作嗎」'],['bazi','八字','四柱、五行、喜用神、大運'],['west','星座','太陽、月亮、上升與行運'],['yjm','易經本命卦','梅花本命卦、河洛理數'],['hp','合盤','兩人或一對二比較適合度']]],
+    ['占卜問事','心裡想一件事就能問，沒有生辰也可以',[['yj','易經・六爻','起卦解卦'],['tarot','塔羅','抽三張牌'],['qian','六十甲子籤','求籤解籤'],['lr','大六壬','四課三傳'],['qm','奇門遁甲','時家轉盤'],['ty','太乙神數','太乙局數']]],
+    ['姓名','評名字、改名、替寶寶取名，對照八字與紫微',[['name','姓名學','現代、復古、日式、美式等風格取名']]],
+    ['開運','挑日子、看房子',[['zeri','擇日','結婚、搬家、開市的好日子'],['taisui','安太歲','今年哪些生肖犯太歲'],['fs','風水','八宅吉凶方位與玄空飛星']]],
+    ['其他','',[['trade','每日盤勢','結合紫微與易經的每日觀察'],['fb','回饋','看完覺得準不準，給我們打分']]]];
+  el.innerHTML=`<div class="card"><h2 style="margin-top:0">想看哪一種？</h2><p class="small mute">所有計算都在你的瀏覽器裡完成，不會上傳生辰或問題。要看命盤類的功能，先在上方輸入生辰按「排盤」。</p>
+  ${G.map(([t,d,items])=>`<h3 style="margin:16px 0 4px">${t}</h3>${d?`<p class="small mute" style="margin:0 0 8px">${d}</p>`:''}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${items.map(([k,n,s])=>`<button type="button" class="home-go" data-go="${k}" style="text-align:left;padding:10px 12px;border-radius:10px;min-height:64px;line-height:1.35"><b>${n}</b><br><span class="small mute">${s}</span></button>`).join('')}</div>`).join('')}</div>`;
+  el.querySelectorAll('.home-go').forEach(b=>b.onclick=()=>{showTab(b.dataset.go);window.scrollTo({top:0,behavior:'smooth'})})}
 </script>
 <script>"use strict";
 // ===== 問命盤：離線規則式問答 =====
@@ -3389,15 +3400,38 @@ function gridFit(r){let g=0;for(const k in r.G){const w=k==='人格'||k==='總�
 const WEI={eval:[0.4,0.35,0.25],rename:[0.35,0.4,0.25],baby:[0.1,0.55,0.35]};
 function total(f,mode){const [wg,wb,wz]=WEI[mode];let s=f.grid*wg,w=wg;if(f.bz){s+=f.bz.sc*wb;w+=wb}if(f.zw){s+=f.zw.sc*wz;w+=wz}return Math.round(s/w)}
 function full(fullName,c,mode){const r=evaluate(fullName);if(r.err)return r;const f={grid:gridFit(r),bz:bzFit(r.giv,r.G,c),zw:zwFit(r.G,c)};f.total=total(f,mode||'eval');return Object.assign(r,{f})}
+// ---------- 取名風格與時代感 ----------
+const STY_ADD='宥u寬容 睿m睿智 恩u恩惠 晴f晴朗 妍f美麗 霏f雨雪紛飛 菲f芳菲 苡f薏苡 芯f花心 沐u沐浴 澄u清澈 栩u栩栩如生 昕u黎明 禾u禾苗 予u給予 亦u也、亦然 以u以 知u知曉 樂u快樂 安u平安 承m承擔 廷m朝廷 宸m宮殿 碩m碩大 品u品格 詠u歌詠 歆f欣羨 語f言語 希u希望 甯u安寧 叡m睿智 謙u謙和 澔m浩大 晞f晨光 曦f晨光 硯m硯台 允u允諾 柏m松柏 朵f花朵 槿f木槿 悠u悠然 謹u謹慎 森m森林 橙u橙子 嵐u山嵐 霽u雨後天晴 澈u清澈 湲f水流 溦f小雨 沄u水流 卿u古代尊稱 薇f薔薇 芷f香草 蘅f杜蘅香草 若f若 采f采 儀f儀態 琬f美玉 瑾u美玉 瑜f美玉 璋m美玉 珩m佩玉 懷m懷抱 修m修養 遠m遠大 之u之 景u景仰 行m德行 舒u舒展 書u書卷 墨u筆墨 竹u竹子 松m青松 筠f竹 清u清澈 疏u疏朗 岫u山峰 雲u白雲 鶴m白鶴 弦u琴弦 吟f吟詠 歌u歌唱 蒹f蘆葦 葭f蘆葦 鳶u鳶 瑤f美玉 綰f繫住 鈺u珍寶 結f結緣 葵f向日葵 凜m凜然 陽m陽光 蓮f蓮花 湊m匯聚 蒼m蒼翠 翔m飛翔 楓u楓樹 葉u葉子 奈f奈 紗f輕紗 彩f彩色 咲f花開 澪f水脈 遙u遙遠 颯m颯爽 律u韻律 朔m初始 櫻f櫻花 柚f柚子 茉f茉莉 琴f琴 凪u風平浪靜 紬f絲綢 優u優秀 莉f茉莉 菜f菜 真u真誠 千u眾多 心f心意 夏u夏天 雪f白雪 月f月亮 涼u清涼 空u天空 海u大海 樹m樹木 光u光明 翼m羽翼 星u星辰 依f依靠 芽f新芽 美f美好 華u華美 大m大 輝m光輝 斗m北斗 陸m陸地 慎m謹慎';
+const STYLES={
+  modern:{n:'現代風',d:'近年新生兒常見的清新字：晴、妍、霏、睿、宥、恩、苡、芯、沐、澄、予、亦',set:'宥睿恩晴妍霏菲苡芯沐澄栩昕禾予亦以知樂安承廷宸碩品詠歆語希甯叡謙澔晞曦硯允柏朵槿悠謹森橙嵐霽澈湲溦沄'},
+  retro:{n:'復古風',d:'古典詩詞感（詩經、楚辭、宋詞），文雅、有書卷氣，不是阿公阿嬤那種老派',set:'卿薇芷蘅若采儀琬瑾瑜璋珩懷修遠之景行舒書墨硯竹松筠清疏岫雲鶴弦吟歌蒹葭鳶瑤綰謹知允嵐霽澄'},
+  jp:{n:'日式風',d:'日本名字常用的漢字：結、葵、凜、陽、蓮、悠、楓、紗、彩、澪、遙、櫻、柚、紬、凪',set:'結葵凜陽蓮湊蒼翔悠楓葉奈紗彩咲澪遙颯律朔櫻柚茉琴凪紬優莉菜真千心夏雪月涼空海樹光翼星依芽美華輝陸慎晴'},
+  us:{n:'美式風',d:'中文名本身就能直接當英文名唸，例如以恩（Ian）、艾莉（Ellie）'}};
+const US_NAMES=[['以恩','Ian','m'],['伊恩','Ian','m'],['立恩','Ryan','m'],['睿恩','Ryan','m'],['萊恩','Ryan','m'],['凱恩','Kane','m'],['尚恩','Sean','m'],['亞倫','Aaron','m'],['艾倫','Allen','m'],['以森','Ethan','m'],['伊森','Ethan','m'],['傑森','Jason','m'],['凱文','Kevin','m'],['安迪','Andy','m'],['里昂','Leon','m'],['理昂','Leon','m'],['喬伊','Joey','m'],['諾亞','Noah','m'],['以理','Eli','m'],['以利','Eli','m'],['丹尼','Danny','m'],['馬克','Mark','m'],['文森','Vincent','m'],['艾登','Aiden','m'],['傑登','Jayden','m'],['路易','Louis','m'],['里歐','Leo','m'],['亞當','Adam','m'],['凱爾','Kyle','m'],['傑西','Jesse','m'],['路加','Luke','m'],['馬修','Matthew','m'],['亞瑟','Arthur','m'],['東尼','Tony','m'],['丹恩','Dan','m'],['恩佑','Enzo','m'],['奧斯','Oz','m'],['宇恩','Ewan','m'],
+ ['安娜','Anna','f'],['安妮','Annie','f'],['艾莉','Ellie','f'],['愛莉','Ellie','f'],['依蓮','Elaine','f'],['艾琳','Irene','f'],['莉娜','Lina','f'],['莉莉','Lily','f'],['茉莉','Molly','f'],['蘇菲','Sophie','f'],['艾瑪','Emma','f'],['艾米','Amy','f'],['凱莉','Kelly','f'],['凱蒂','Katie','f'],['米雅','Mia','f'],['妮可','Nicole','f'],['蘿拉','Laura','f'],['雪莉','Shirley','f'],['黛西','Daisy','f'],['安琪','Angie','f'],['茱莉','Julie','f'],['珍妮','Jenny','f'],['妮娜','Nina','f'],['琳達','Linda','f'],['婕西','Jessie','f'],['艾薇','Ivy','f'],['伊芙','Eve','f'],['瑞秋','Rachel','f'],['莎拉','Sarah','f'],['薇妮','Winnie','f'],['薇薇','Vivi','f'],['喬安','Joanne','f'],['葛蕾','Grace','f'],['露西','Lucy','f'],['艾拉','Ella','f'],['伊莎','Isa','f'],['奧莉','Olly','f'],['瑪雅','Maya','f'],['蕾雅','Leia','f'],['諾拉','Nora','f'],['艾琪','Aggie','f'],['以安','Ian / Ann','u'],['恩恩','Ann','u'],['安安','Ann','u'],['樂樂','Lele','u']];
+const CAI_SHI=new Set(['家豪','志明','建宏','俊傑','志偉','志強','冠宇','冠廷','家瑋','承恩','承翰','宥廷','品睿','恩碩','子睿','淑芬','淑惠','美玲','麗華','美惠','淑貞','雅婷','秀英','淑娟','秀琴','怡君','雅雯','宜蓁','欣妤','詩涵','品妍','子晴','詠晴','雨霏','苡菲']);
+const OLD='淑芬惠玲秀英麗華珍貞娟琴春枝金雄志建宏偉強國榮福財鳳霞順德昌興旺雲嬌桂蘭梅娥素碧粉阿益治發添';
 // ---------- 產生名單 ----------
+STY_ADD.split(' ').filter(Boolean).forEach(t=>{const c=t[0];if(info(c)&&!POOL_A.some(x=>x.c===c))POOL_A.push({c,g:t[1],m:t.slice(2)})});
 const MEAN=new Map();POOL_A.forEach(x=>MEAN.set(x.c,x.m));
-function suggest(sur,gender,c,mode,opt){opt=opt||{};let cand=POOL_A.filter(x=>gender==='u'||x.g==='u'||x.g===gender);
-  if(opt.own&&opt.own.length>=2)cand=[...new Set(opt.own)].filter(ch=>info(ch)).map(ch=>({c:ch,g:'u',m:MEAN.get(ch)||'自選'}));
-  const A1=opt.keepA?[{c:opt.keepA,g:'u',m:MEAN.get(opt.keepA)||'原名用字'}]:cand,B1=opt.keepB?[{c:opt.keepB,g:'u',m:MEAN.get(opt.keepB)||'原名用字'}]:cand;
-  const out=[];for(const a of A1)for(const b of B1){if(a.c===b.c)continue;const name=sur+a.c+b.c;if(opt.exclude&&name===opt.exclude)continue;const r=evaluate(name);if(r.err)continue;
-    if(!opt.own&&['人格','總格'].some(k=>r.L[k][0]==='凶'))continue;if(!opt.own&&mode!=='baby'&&(r.L.地格[0]==='凶'||r.S.sc<0.5))continue;if(mode==='baby'&&r.L.地格[0]==='凶')continue;
-    const f={grid:gridFit(r),bz:bzFit(r.giv,r.G,c),zw:zwFit(r.G,c)};f.total=total(f,mode);const bonus=gender!=='u'?((a.g===gender)+(b.g===gender))*0.3:0;out.push({name,r,f,ma:a.m,mb:b.m,k:f.total+bonus})}
-  out.sort((x,y)=>y.k-x.k);const c1={},c2={},res=[];for(const o of out){const a=o.name.slice(-2,-1),b=o.name.slice(-1);if(!opt.keepA&&(c1[a]||0)>=2)continue;if(!opt.keepB&&(c2[b]||0)>=2)continue;c1[a]=(c1[a]||0)+1;c2[b]=(c2[b]||0)+1;res.push(o);if(res.length>=30)break}
+function flags(giv){const g=giv.join('');const f=[];if(CAI_SHI.has(g))f.push('熱門名，撞名機率高');const o=[...g].filter(ch=>OLD.includes(ch));if(o.length)f.push(`「${o.join('')}」時代感較老`);return f}
+function suggest(sur,gender,c,mode,opt){opt=opt||{};const sty=opt.style||'';const out=[];
+  const push=(name,ma,mb,g1,g2,en)=>{if(opt.exclude&&name===opt.exclude)return;const r=evaluate(name);if(r.err)return;const fl=flags(r.giv);
+    if(opt.fresh&&fl.some(x=>x.startsWith('熱門')))return;
+    const strict=!opt.own&&sty!=='us';
+    if(strict&&['人格','總格'].some(k=>r.L[k][0]==='凶'))return;if(strict&&mode!=='baby'&&(r.L.地格[0]==='凶'||r.S.sc<0.5))return;if(strict&&mode==='baby'&&r.L.地格[0]==='凶')return;
+    const f={grid:gridFit(r),bz:bzFit(r.giv,r.G,c),zw:zwFit(r.G,c)};f.total=total(f,mode);
+    let k=f.total+(gender!=='u'?((g1===gender)+(g2===gender))*0.3:0);
+    if(sty!=='retro'&&opt.fresh){const n=[...r.giv.join('')].filter(ch=>OLD.includes(ch)).length;if(n>=2)return;k-=n*8}
+    if(sty&&STYLES[sty].set){k+=[...r.giv.join('')].filter(ch=>STYLES[sty].set.includes(ch)).length*4}else if(!sty&&opt.fresh){k+=[...r.giv.join('')].filter(ch=>STYLES.modern.set.includes(ch)).length*2}
+    out.push({name,r,f,ma,mb,en,fl,k})};
+  if(sty==='us'){US_NAMES.filter(x=>gender==='u'||x[2]==='u'||x[2]===gender).forEach(([g,en,gg])=>push(sur+g,'英文：'+en,'',gg,gg,en))}
+  else{let cand=POOL_A.filter(x=>gender==='u'||x.g==='u'||x.g===gender);
+    if(sty&&STYLES[sty].set){const st=new Set(STYLES[sty].set);const inS=cand.filter(x=>st.has(x.c));cand=inS}
+    if(opt.own&&opt.own.length>=2)cand=[...new Set(opt.own)].filter(ch=>info(ch)).map(ch=>({c:ch,g:'u',m:MEAN.get(ch)||'自選'}));
+    const A1=opt.keepA?[{c:opt.keepA,g:'u',m:MEAN.get(opt.keepA)||'原名用字'}]:cand,B1=opt.keepB?[{c:opt.keepB,g:'u',m:MEAN.get(opt.keepB)||'原名用字'}]:cand;
+    for(const a of A1)for(const b of B1){if(a.c===b.c)continue;push(sur+a.c+b.c,a.m,b.m,a.g,b.g)}}
+  out.sort((x,y)=>y.k-x.k);const c1={},c2={},res=[];for(const o of out){const a=o.name.slice(-2,-1),b=o.name.slice(-1);if(sty!=='us'){if(!opt.keepA&&(c1[a]||0)>=2)continue;if(!opt.keepB&&(c2[b]||0)>=2)continue}c1[a]=(c1[a]||0)+1;c2[b]=(c2[b]||0)+1;res.push(o);if(res.length>=30)break}
   return res}
 // ---------- 畫面 ----------
 const col=s=>s>=80?'#1a8f3c':s>=65?'#c47a00':'#c62828';
@@ -3419,19 +3453,20 @@ function report(r,c,title){const chars=[...r.sur,...r.giv];const f=r.f;
 const xiji=()=>chartCtx();
 function showEval(){const nm=$('nmFull').value.trim();if(!nm){$('nmOut').innerHTML='<p>請輸入姓名。</p>';return}const c=chartCtx();const r=full(nm,c,'eval');
   if(r.err){$('nmOut').innerHTML=`<p>${esc(r.err)}</p>`;return}$('nmOut').innerHTML=whoLine(c)+report(r,c)+'<p class="small mute">姓名學流派很多（熊崎式五格、字義、字音、八字補缺），分數只代表這套規則下的評分。字的五行先看部首、沒有明確部首再看字音，各派取法不同。</p>'}
-function listHTML(res,c,mode,head){return `${head}<table class="t" style="width:100%"><tr><th>名字</th><th>總分</th><th>五格</th><th>八字</th><th>紫微</th><th>字義・重點</th><th></th></tr>${res.map(o=>{const why=(o.f.bz&&o.f.bz.lines.find(l=>/用神|喜用/.test(l)))||(o.f.zw&&o.f.zw.lines[0])||'';return `<tr><td><b>${esc(o.name)}</b></td><td style="color:${col(o.f.total)}"><b>${o.f.total}</b></td><td>${o.f.grid}</td><td>${o.f.bz?o.f.bz.sc:'—'}</td><td>${o.f.zw?o.f.zw.sc:'—'}</td><td class="small">${esc(o.ma)}・${esc(o.mb)}${why?'<br><span class="mute">'+esc(why)+'</span>':''}</td><td><button type="button" class="nm-detail" data-name="${esc(o.name)}">詳解</button></td></tr>`}).join('')}</table>`}
+function listHTML(res,c,mode,head){return `${head}<table class="t" style="width:100%"><tr><th>名字</th><th>總分</th><th>五格</th><th>八字</th><th>紫微</th><th>字義・重點</th><th></th></tr>${res.map(o=>{const why=(o.f.bz&&o.f.bz.lines.find(l=>/用神|喜用/.test(l)))||(o.f.zw&&o.f.zw.lines[0])||'';return `<tr><td><b>${esc(o.name)}</b></td><td style="color:${col(o.f.total)}"><b>${o.f.total}</b></td><td>${o.f.grid}</td><td>${o.f.bz?o.f.bz.sc:'—'}</td><td>${o.f.zw?o.f.zw.sc:'—'}</td><td class="small">${esc(o.ma)}${o.mb?'・'+esc(o.mb):''}${o.fl&&o.fl.length?'<br><span style="color:#c47a00">'+esc(o.fl.join('；'))+'</span>':''}${why?'<br><span class="mute">'+esc(why)+'</span>':''}</td><td><button type="button" class="nm-detail" data-name="${esc(o.name)}">詳解</button></td></tr>`}).join('')}</table>`}
+function styNote(){const v=$('nmStyle').value;return v?`風格：<b>${STYLES[v].n}</b>（${STYLES[v].d}）。${v==='us'?'美式風從固定的中英對照名單挑，不套保留字，凶數也列出供參考。':''}`:''}
 function ownChars(){return [...($('nmOwn').value||'')].filter(ch=>/[㐀-鿿]/.test(ch))}
 function genderOf(){const v=$('nmGen').value;if(v!=='auto')return v;const g=typeof BIRTH!=='undefined'&&BIRTH?BIRTH.gender:'';return g==='女'?'f':g==='男'?'m':'u'}
 function showRename(){const nm=$('nmFull').value.trim();if(!nm){$('nmOut').innerHTML='<p>請先在上面輸入現在的名字。</p>';return}const c=chartCtx();const cur=full(nm,c,'rename');if(cur.err){$('nmOut').innerHTML=`<p>${esc(cur.err)}</p>`;return}
-  const sur=cur.sur.join(''),keep=$('nmKeep').value,opt={own:ownChars().length>=2?ownChars():null,exclude:nm};if(keep==='a')opt.keepA=cur.giv[0];if(keep==='b'&&cur.giv[1])opt.keepB=cur.giv[1];
+  const sur=cur.sur.join(''),keep=$('nmKeep').value,opt={own:ownChars().length>=2?ownChars():null,exclude:nm,style:$('nmStyle').value,fresh:$('nmFresh').checked};if(keep==='a')opt.keepA=cur.giv[0];if(keep==='b'&&cur.giv[1])opt.keepB=cur.giv[1];
   const res=suggest(sur,genderOf(),c,'rename',opt);const better=res.filter(o=>o.f.total>cur.f.total);
-  const head=`${whoLine(c)}<div class="card" style="padding:10px 12px"><b>現在的名字 ${esc(nm)}：${cur.f.total} 分</b>　${chip('五格',cur.f.grid)}${chip('八字',cur.f.bz&&cur.f.bz.sc)}${chip('紫微',cur.f.zw&&cur.f.zw.sc)}<br><span class="small">${better.length?`下面有 ${better.length} 個名字整體分數比現在高。`:'名單裡沒有比現在更好的組合，現在的名字已經不錯。'}改名排序：五格 35%、八字 40%、紫微 25%；人格、總格、地格不取凶數，三才要相生。</span></div>`;
+  const head=`${whoLine(c)}<div class="card" style="padding:10px 12px"><b>現在的名字 ${esc(nm)}：${cur.f.total} 分</b>　${chip('五格',cur.f.grid)}${chip('八字',cur.f.bz&&cur.f.bz.sc)}${chip('紫微',cur.f.zw&&cur.f.zw.sc)}<br><span class="small">${better.length?`下面有 ${better.length} 個名字整體分數比現在高。`:'名單裡沒有比現在更好的組合，現在的名字已經不錯。'}${styNote()}改名排序：五格 35%、八字 40%、紫微 25%；人格、總格、地格不取凶數，三才要相生。</span></div>`;
   $('nmOut').innerHTML=listHTML(res,c,'rename',head)+'<p class="small mute">按「詳解」看完整分析。改名是否真的有用見仁見智，常用名、證件、親友習慣的成本也要一起考慮。</p>'}
 function showBaby(){const sur=$('nmSur').value.trim();if(!sur||[...sur].some(ch=>!info(ch))){$('nmOut').innerHTML='<p>請輸入姓氏（字庫要找得到）。</p>';return}const c=chartCtx();
   if(!c.bz){$('nmOut').innerHTML='<p>寶寶取名要看八字與紫微，請先在上方輸入<b>寶寶的生辰</b>並排盤。</p>';return}
-  const fix=$('nmFix').value.trim(),opt={own:ownChars().length>=2?ownChars():null};if(fix&&info(fix))opt.keepA=fix;
+  const fix=$('nmFix').value.trim(),opt={own:ownChars().length>=2?ownChars():null,style:$('nmStyle').value,fresh:$('nmFresh').checked};if(fix&&info(fix))opt.keepA=fix;
   const res=suggest(sur,genderOf(),c,'baby',opt);
-  const head=`${whoLine(c)}<p class="small">寶寶取名以命盤為主：八字 55%、紫微 35%、五格 10%（人格、總格、地格不取凶數）。名字用字優先補寶寶八字的喜用神（${c.bz.xi.join('、')}），人格五行生扶紫微命宮主星${c.zw&&c.zw.star?`（${c.zw.star}・${c.zw.starEl}）`:''}。</p>`;
+  const head=`${whoLine(c)}<p class="small">${styNote()}寶寶取名以命盤為主：八字 55%、紫微 35%、五格 10%（人格、總格、地格不取凶數）。名字用字優先補寶寶八字的喜用神（${c.bz.xi.join('、')}），人格五行生扶紫微命宮主星${c.zw&&c.zw.star?`（${c.zw.star}・${c.zw.starEl}）`:''}。</p>`;
   $('nmOut').innerHTML=listHTML(res,c,'baby',head)+'<p class="small mute">名單只從附字義的候選字（約 700 字）或你自選的字裡挑；唸起來順、字義喜歡、家人認同才是最重要的。</p>'}
 function setMode(m){['eval','rename','baby'].forEach(k=>{$('nmBox-'+k).style.display=k===m?'':'none'});$('nmOut').innerHTML=''}
 function init(){const sec=$('tab-name');if(!sec)return;
@@ -3440,7 +3475,7 @@ function init(){const sec=$('tab-name');if(!sec)return;
   <div id="nmBox-eval"><div class="row" style="margin-top:8px"><input id="nmFull" maxlength="5" placeholder="例如：王小明" style="width:160px"><button class="primary" id="nmGo">詳細分析</button></div></div>
   <div id="nmBox-rename" style="display:none"><p class="small mute">先在上方排<b>本人</b>的盤，再在「評名字」欄輸入現在的名字。</p><div class="row"><label>保留原名的字</label><select id="nmKeep"><option value="">都可以換</option><option value="a">保留第一個字</option><option value="b">保留第二個字</option></select><button class="primary" id="nmRn">產生改名建議</button></div></div>
   <div id="nmBox-baby" style="display:none"><p class="small mute">先在上方輸入<b>寶寶的生辰</b>並排盤，名字以寶寶的八字與紫微為主。</p><div class="row"><input id="nmSur" maxlength="2" placeholder="姓" style="width:70px"><input id="nmFix" maxlength="1" placeholder="指定第一字（選填）" style="width:150px"><button class="primary" id="nmSug">產生名單</button></div></div>
-  <div class="row" style="margin-top:6px"><label class="small">性別</label><select id="nmGen"><option value="auto">依排盤</option><option value="m">男生</option><option value="f">女生</option><option value="u">不限</option></select><input id="nmOwn" maxlength="40" placeholder="自選候選字（選填，至少 2 個字，例如：宇晴安睿芯）" style="flex:1;min-width:220px"></div>
+  <div class="row" style="margin-top:6px"><label class="small">風格</label><select id="nmStyle"><option value="">不限</option><option value="modern">現代風</option><option value="retro">復古風（古典詩詞）</option><option value="jp">日式風</option><option value="us">美式風（中文名可當英文名）</option></select><label class="small"><input type="checkbox" id="nmFresh" checked> 避開菜市場名與老派用字</label></div><div class="row" style="margin-top:6px"><label class="small">性別</label><select id="nmGen"><option value="auto">依排盤</option><option value="m">男生</option><option value="f">女生</option><option value="u">不限</option></select><input id="nmOwn" maxlength="40" placeholder="自選候選字（選填，至少 2 個字，例如：宇晴安睿芯）" style="flex:1;min-width:220px"></div>
   <div id="nmOut" style="margin-top:10px"></div></div>`;
   sec.querySelectorAll('input[name=nmMode]').forEach(r=>r.onchange=()=>{setMode(r.value);if(r.value==='rename')$('nmBox-eval').style.display=''});
   $('nmGo').onclick=()=>safe(showEval,'nmOut');$('nmRn').onclick=()=>safe(showRename,'nmOut');$('nmSug').onclick=()=>safe(showBaby,'nmOut');
