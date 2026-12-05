@@ -1,0 +1,1 @@
+    topResumedActivity=ActivityRecord{92d9dd3 u0 com.pickupstone.ziweistone/.MainActivity t9}

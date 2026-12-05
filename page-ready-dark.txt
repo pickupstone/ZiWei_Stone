@@ -1,0 +1,2 @@
+--------- beginning of main
+12-05 03:30:01.787  5725  5725 I ZiWeiStone: page ready, home buttons=24
