@@ -1,0 +1,350 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project app/ios/ZiWeiStone.xcodeproj -target ZiWeiStone -sdk iphonesimulator -configuration Debug SYMROOT=/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphonesimulator18.5
+    SYMROOT = /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'ZiWeiStone' in project 'ZiWeiStone' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: b1aa469aac9a218abf3847d4c7f91230
+Build description path: /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/XCBuildData/b1aa469aac9a218abf3847d4c7f91230.xcbuilddata
+CreateBuildDirectory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build
+
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone-3f056f82db68db08bd96a11262c0c7ff-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone.xcodeproj
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone-3f056f82db68db08bd96a11262c0c7ff-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/EagerLinkingTBDs/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/empty-ZiWeiStone.plist (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/empty-ZiWeiStone.plist
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone.hmap (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone.DependencyStaticMetadataFileList (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone.DependencyMetadataFileList (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-project-headers.hmap (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-own-target-headers.hmap (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-generated-files.hmap (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-all-target-headers.hmap (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-all-non-framework-target-headers.hmap (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone_const_extract_protocols.json (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.SwiftFileList (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.SwiftConstValuesFileList (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.LinkFileList (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone-OutputFileMap.json (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone_const_extract_protocols.json (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.SwiftFileList (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.SwiftConstValuesFileList (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.LinkFileList (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone-OutputFileMap.json (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    write-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone-OutputFileMap.json
+
+MkDir /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /bin/mkdir -p /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app
+
+MkDir /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_output/unthinned (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /bin/mkdir -p /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_output/thinned (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /bin/mkdir -p /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/Assets.xcassets (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/Assets.xcassets --compile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region zh-Hant --target-device iphone --minimum-deployment-target 16.0 --platform iphonesimulator --bundle-identifier com.pickupstone.ziweistone --generate-swift-asset-symbols /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/index.html /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/index.html (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/index.html /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app
+
+CpResource /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/PrivacyInfo.xcprivacy /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/PrivacyInfo.xcprivacy (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/PrivacyInfo.xcprivacy /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/Assets.xcassets (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/Assets.xcassets --compile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region zh-Hant --target-device iphone --minimum-deployment-target 16.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver ZiWeiStone normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZiWeiStone -Onone -enforce-exclusivity\=checked @/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target x86_64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -F /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-generated-files.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-own-target-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-project-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone-Swift.h -working-directory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver ZiWeiStone normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZiWeiStone -Onone -enforce-exclusivity\=checked @/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -F /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-generated-files.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-own-target-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-project-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone-Swift.h -working-directory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ ZiWeiStone (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+EmitSwiftModule normal x86_64 (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ZiWeiStone (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+EmitSwiftModule normal arm64 (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftCompile normal arm64 /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ GeneratedAssetSymbols.swift /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftCompile normal x86_64 /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for ZiWeiStone (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for ZiWeiStone (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftDriver\ Compilation\ Requirements ZiWeiStone normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZiWeiStone -Onone -enforce-exclusivity\=checked @/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target x86_64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -F /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-generated-files.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-own-target-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-project-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone-Swift.h -working-directory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling GeneratedAssetSymbols.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftDriver\ Compilation\ Requirements ZiWeiStone normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZiWeiStone -Onone -enforce-exclusivity\=checked @/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -F /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-generated-files.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-own-target-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-project-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone-Swift.h -working-directory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal x86_64 Compiling\ ZiWeiStoneApp.swift /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/ZiWeiStoneApp.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftCompile normal x86_64 /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/ZiWeiStoneApp.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ WebContainer.swift /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/WebContainer.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+SwiftCompile normal x86_64 /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/WebContainer.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/ZiWeiStone-Swift.h /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone-Swift.h /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone-Swift.h (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone-Swift.h -arch x86_64 /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone-Swift.h -o /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/ZiWeiStone-Swift.h
+
+SwiftDriverJobDiscovery normal x86_64 Compiling ZiWeiStoneApp.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+Copy /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.swiftmodule (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.swiftmodule /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.swiftdoc (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.swiftdoc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.abi.json (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.abi.json /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.swiftmodule (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.swiftmodule /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.swiftdoc (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.swiftdoc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.abi.json (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.abi.json /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.swiftsourceinfo (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.swiftsourceinfo /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.swiftsourceinfo (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.swiftsourceinfo /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ ZiWeiStoneApp.swift /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/ZiWeiStoneApp.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+SwiftCompile normal arm64 /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/ZiWeiStoneApp.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    
+
+SwiftCompile normal arm64 Compiling\ WebContainer.swift /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/WebContainer.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+SwiftCompile normal arm64 /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/WebContainer.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    
+
+LinkAssetCatalog /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios/ZiWeiStone/Assets.xcassets (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app --plist-output /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/AppIcon60x60@2x.png (in target 'ZiWeiStone' from project 'ZiWeiStone')
+note: Emplaced /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/AppIcon76x76@2x~ipad.png (in target 'ZiWeiStone' from project 'ZiWeiStone')
+note: Emplaced /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/Assets.car (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling WebContainer.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftDriver\ Compilation ZiWeiStone normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZiWeiStone -Onone -enforce-exclusivity\=checked @/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target x86_64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -F /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-generated-files.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-own-target-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-project-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone-Swift.h -working-directory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/Info.plist /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/empty-ZiWeiStone.plist (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-infoPlistUtility /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/empty-ZiWeiStone.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/assetcatalog_generated_info.plist -o /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/Info.plist
+
+Ld /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/Binary/ZiWeiStone normal x86_64 (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -F/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -filelist /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.LinkFileList -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.swiftmodule -o /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/Binary/ZiWeiStone
+
+SwiftDriverJobDiscovery normal arm64 Compiling ZiWeiStoneApp.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WebContainer.swift (in target 'ZiWeiStone' from project 'ZiWeiStone')
+
+SwiftDriver\ Compilation ZiWeiStone normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZiWeiStone -Onone -enforce-exclusivity\=checked @/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -F /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-generated-files.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-own-target-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone-project-headers.hmap -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone-Swift.h -working-directory /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/Binary/ZiWeiStone normal arm64 (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -F/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator -filelist /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.LinkFileList -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.swiftmodule -o /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/Binary/ZiWeiStone
+
+CreateUniversalBinary /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/ZiWeiStone normal arm64\ x86_64 (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/Binary/ZiWeiStone /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/Binary/ZiWeiStone -output /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/ZiWeiStone
+
+CopySwiftLibs /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/ZiWeiStone --scan-folder /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/Frameworks --scan-folder /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/PlugIns --scan-folder /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/SystemExtensions --scan-folder /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name ZiWeiStone --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.pickupstone.ziweistone --output /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app --target-triple arm64-apple-ios16.0-simulator --target-triple x86_64-apple-ios16.0-simulator --binary-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/ZiWeiStone --dependency-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone_dependency_info.dat --dependency-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone_dependency_info.dat --stringsdata-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.SwiftFileList --source-file-list /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.SwiftFileList --metadata-file-list /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/arm64/ZiWeiStone.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/Objects-normal/x86_64/ZiWeiStone.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-05 03:27:39.779 appintentsmetadataprocessor[2275:10476] Starting appintentsmetadataprocessor export
+2026-12-05 03:27:39.787 appintentsmetadataprocessor[2275:10476] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/Info.plist --temp-dir-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ssu --bundle-id com.pickupstone.ziweistone --product-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app --extracted-metadata-path /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app/Metadata.appintents --metadata-file-list /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/ZiWeiStone.build/Debug-iphonesimulator/ZiWeiStone.build/ZiWeiStone.DependencyMetadataFileList --archive-ssu-assets
+2026-12-05 03:27:39.830 appintentsnltrainingprocessor[2276:10477] Parsing options for appintentsnltrainingprocessor
+2026-12-05 03:27:39.832 appintentsnltrainingprocessor[2276:10477] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app
+
+Validate /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    builtin-validationUtility /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app (in target 'ZiWeiStone' from project 'ZiWeiStone')
+    cd /Users/runner/work/ZiWei_Stone/ZiWei_Stone/app/ios
+    /usr/bin/touch -c /Users/runner/work/ZiWei_Stone/ZiWei_Stone/build/Debug-iphonesimulator/ZiWeiStone.app
+
+warning: ONLY_ACTIVE_ARCH=YES requested with multiple ARCHS and no active architecture could be computed; building for all applicable architectures (in target 'ZiWeiStone' from project 'ZiWeiStone')
+** BUILD SUCCEEDED **
+

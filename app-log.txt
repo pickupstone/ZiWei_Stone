@@ -1,0 +1,934 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-05 03:30:39.961 Df ZiWeiStone[4873:4f5c] [com.apple.xpc:connection] [0x101805c80] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-05 03:30:39.961 Df ZiWeiStone[4873:4f49] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-05 03:30:39.965 Df ZiWeiStone[4873:4f5e] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-05 03:30:39.966 Df ZiWeiStone[4873:4f5e] [com.apple.xpc:connection] [0x101905200] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:30:39.967 Df ZiWeiStone[4873:4f5c] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-05 03:30:39.971 A  ZiWeiStone[4873:4f5d] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-05 03:30:39.972 Df ZiWeiStone[4873:4f5c] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-05 03:30:39.973 Df ZiWeiStone[4873:4f5c] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600002106f80>
+2026-12-05 03:30:39.973 Df ZiWeiStone[4873:4f5c] [com.apple.runningboard:connection] Initializing connection
+2026-12-05 03:30:39.973 Df ZiWeiStone[4873:4f5c] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-05 03:30:39.973 Df ZiWeiStone[4873:4f5c] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-05 03:30:39.973 Df ZiWeiStone[4873:4f5c] [com.apple.xpc:connection] [0x100f06320] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-05 03:30:39.974 Df ZiWeiStone[4873:4f62] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-05 03:30:39.975 Df ZiWeiStone[4873:4f62] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-05 03:30:39.976 Df ZiWeiStone[4873:4f62] [com.apple.runningboard:connection] Identity resolved as app<com.pickupstone.ziweistone((null))>
+2026-12-05 03:30:39.977 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-05 03:30:39.978 Df ZiWeiStone[4873:4f5c] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002106f80>
+2026-12-05 03:30:39.978 Df ZiWeiStone[4873:4f49] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-05 03:30:39.978 Df ZiWeiStone[4873:4f5c] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001701080>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 330 (elapsed = 0).
+2026-12-05 03:30:39.979 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-05 03:30:39.979 Df ZiWeiStone[4873:4f49] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-05 03:30:39.980 Df ZiWeiStone[4873:4f49] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-05 03:30:39.982 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-05 03:30:39.982 Df ZiWeiStone[4873:4f49] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x600000210bc0; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-05 03:30:39.982 Df ZiWeiStone[4873:4f49] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003008750 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-05 03:30:39.983 Df ZiWeiStone[4873:4f49] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003008750 com.apple.frontboard.systemappservices> sent handshake
+2026-12-05 03:30:39.983 Df ZiWeiStone[4873:4f49] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x6000002113c0>
+2026-12-05 03:30:39.983 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-05 03:30:39.984 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-05 03:30:39.985 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-05 03:30:39.986 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-05 03:30:39.987 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-05 03:30:39.988 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-05 03:30:39.988 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-05 03:30:39.988 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-05 03:30:39.988 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-05 03:30:39.989 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-05 03:30:39.989 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-05 03:30:39.989 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-05 03:30:39.989 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-05 03:30:39.989 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-05 03:30:39.990 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-05 03:30:39.991 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-05 03:30:39.991 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-05 03:30:39.992 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-05 03:30:39.992 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-05 03:30:39.992 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-05 03:30:39.993 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-05 03:30:39.993 Df ZiWeiStone[4873:4f5c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-05 03:30:39.993 Df ZiWeiStone[4873:4f5f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-05 03:30:39.993 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x100f06cc0> for initial
+2026-12-05 03:30:39.994 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x100f06cc0> for CADisplay KVO
+2026-12-05 03:30:39.994 Df ZiWeiStone[4873:4f5f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-05 03:30:39.999 Df ZiWeiStone[4873:4f49] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-05 03:30:39.999 Df ZiWeiStone[4873:4f5f] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-05 03:30:39.999 Df ZiWeiStone[4873:4f49] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-05 03:30:40.000 Df ZiWeiStone[4873:4f5f] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-05 03:30:40.000 Df ZiWeiStone[4873:4f5f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-05 03:30:40.005 Df ZiWeiStone[4873:4f49] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-05 03:30:40.005 Df ZiWeiStone[4873:4f49] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-05 03:30:40.005 Df ZiWeiStone[4873:4f49] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-05 03:30:40.005 Df ZiWeiStone[4873:4f49] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-05 03:30:40.007 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-05 03:30:40.008 A  ZiWeiStone[4873:4f61] (RunningBoardServices) didChangeInheritances
+2026-12-05 03:30:40.010 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-05 03:30:40.011 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-05 03:30:40.011 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-05 03:30:40.011 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-05 03:30:40.019 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e61729e0>
+2026-12-05 03:30:40.019 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x600002106f80>
+2026-12-05 03:30:40.019 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002106f80>
+2026-12-05 03:30:40.019 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001710100>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 330 (elapsed = 0).
+2026-12-05 03:30:40.020 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-05 03:30:40.021 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:30:40.022 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:30:40.024 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x6000029049a0>; with scene: <UIWindowScene: 0x10190a270>
+2026-12-05 03:30:40.025 Df ZiWeiStone[4873:4f49] [com.apple.BacklightServices:scenes] 0x600000c11440 setDelegate:<0x600000c0b840 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:30:40.027 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:30:40.027 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:EventDeferring] [0x600002911a40] Initialized with scene: <UIWindowScene: 0x10190a270>; behavior: <_UIEventDeferringBehavior_iOS: 0x600000217e40>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-05 03:30:40.029 Df ZiWeiStone[4873:4f49] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-05 03:30:40.029 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x10190a9a0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:30:40.030 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002609c80; process scope; status: target> was:none
+2026-12-05 03:30:40.030 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-05 03:30:40.031 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10190a270; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:30:40.031 Df ZiWeiStone[4873:4f5e] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-05 03:30:40.031 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:EventDeferring] [0x600002911a40] Scene target of event deferring environments did update: scene: 0x10190a270; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-05 03:30:40.031 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10190a270; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:30:40.031 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c0f0f0: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-05 03:30:40.031 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-05 03:30:40.031 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10190a270; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10190a270: Window scene became target of keyboard environment
+2026-12-05 03:30:40.032 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:30:40.032 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:30:40.109 Df ZiWeiStone[4873:4f49] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIApplicationSceneDisplaySettings> on FBSSceneSettings
+2026-12-05 03:30:40.146 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F) Scene updated orientation preferences: none -> ( Pu )
+2026-12-05 03:30:40.146 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-05 03:30:40.147 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10190a270: Window became key in scene: UIWindow: 0x1019071a0; contextId: 0x25773E1E: reason: UIWindowScene: 0x10190a270: Window requested to become key in scene: 0x1019071a0
+2026-12-05 03:30:40.147 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10190a270; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x1019071a0; reason: UIWindowScene: 0x10190a270: Window requested to become key in scene: 0x1019071a0
+2026-12-05 03:30:40.147 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x1019071a0; contextId: 0x25773E1E; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:30:40.147 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:EventDeferring] [0x600002911a40] Begin local event deferring requested for token: 0x600002602fa0; environments: 1; reason: UIWindowScene: 0x10190a270: Begin event deferring in keyboardFocus for window: 0x1019071a0
+2026-12-05 03:30:40.149 Df ZiWeiStone[4873:4f5d] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-05 03:30:40.151 Df ZiWeiStone[4873:4f5e] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002609c80; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F; status: ancestor> was:target
+2026-12-05 03:30:40.153 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:30:40.157 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F  persistentID: 4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:30:40.157 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-05 03:30:40.157 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-05 03:30:40.157 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-05 03:30:40.158 Df ZiWeiStone[4873:4f49] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-05 03:30:40.159 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:30:40.160 Df ZiWeiStone[4873:4f5e] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-05 03:30:40.161 Df ZiWeiStone[4873:4f5e] [com.apple.xpc:session] [0x600002108e60] Session created.
+2026-12-05 03:30:40.161 Df ZiWeiStone[4873:4f5e] [com.apple.xpc:session] [0x600002108e60] Session created from connection [0x10180b9e0]
+2026-12-05 03:30:40.161 Df ZiWeiStone[4873:4f5e] [com.apple.xpc:connection] [0x10180b9e0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-05 03:30:40.162 Df ZiWeiStone[4873:4f5e] [com.apple.xpc:session] [0x600002108e60] Session activated
+2026-12-05 03:30:40.170 A  ZiWeiStone[4873:4f49] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.269 A  ZiWeiStone[4873:4f49] (TCC) TCCAccessRequest() IPC
+2026-12-05 03:30:40.269 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x10190bdc0] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-05 03:30:40.299 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x10190bdc0] invalidated after the last release of the connection object
+2026-12-05 03:30:40.304 A  ZiWeiStone[4873:4f49] (TCC) TCCAccessRequest() IPC
+2026-12-05 03:30:40.305 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x100f0def0] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-05 03:30:40.306 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x100f0def0] invalidated after the last release of the connection object
+2026-12-05 03:30:40.329 Df ZiWeiStone[4873:4f49] (WebKit) 0x10e0680e0 - [PID=0] WebProcessCache::updateCapacity: Cache is disabled because process swap on navigation is disabled
+2026-12-05 03:30:40.342 Df ZiWeiStone[4873:4f49] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-05 03:30:40.372 Df ZiWeiStone[4873:4f5d] [com.apple.xpc:connection] [0x100f0a7a0] activating connection: mach=true listener=false peer=false name=com.apple.webprivacyd
+2026-12-05 03:30:40.390 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Storage] 0x10190cdc8 - WebsiteDataStore::WebsiteDataStore sessionID=1 identifier=null
+2026-12-05 03:30:40.400 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x100f0f908 - PageConfiguration::delaysWebProcessLaunchUntilFirstLoad() -> false because of associated processPool value
+2026-12-05 03:30:40.400 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x102029a08 - WebProcessPool::createWebPage: Not delaying WebProcess launch
+2026-12-05 03:30:40.402 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e0ac0c0 - [PID=0] WebProcessProxy::constructor:
+2026-12-05 03:30:40.414 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app'
+2026-12-05 03:30:40.421 Df ZiWeiStone[4873:4f5e] [com.apple.xpc:connection] [0x10190e790] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-05 03:30:40.434 Df ZiWeiStone[4873:4f5e] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.WebContent instance ID: Optional([_EXExtensionInstanceIdentifier: 8E8CDF34-798C-494E-9FC8-E644829A1AC0])
+2026-12-05 03:30:40.466 Df ZiWeiStone[4873:4f49] [com.apple.avkit:AVKit] +[AVPictureInPicturePlatformAdapter isPictureInPictureSupported]_block_invoke isPictureInPictureSupported NO
+2026-12-05 03:30:40.478 Df ZiWeiStone[4873:4f49] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-05 03:30:40.479 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x101910780] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-05 03:30:40.483 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/MediaKeys/v1'
+2026-12-05 03:30:40.484 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c80c0 - [PID=0, throttler=0x10e0ac150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-05 03:30:40.498 A  ZiWeiStone[4873:4f49] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-05 03:30:40.498 Df ZiWeiStone[4873:4f49] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = (null), group_identifier = systemgroup.com.apple.configurationprofiles, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-05 03:30:40.498 A  ZiWeiStone[4873:4f49] (libsystem_containermanager.dylib) container_query_t
+2026-12-05 03:30:40.499 Df ZiWeiStone[4873:4f49] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [(null)](0), flags = 900000003
+2026-12-05 03:30:40.501 Df ZiWeiStone[4873:4f49] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-05 03:30:40.501 A  ZiWeiStone[4873:4f49] (libsystem_containermanager.dylib) container_copy_object
+2026-12-05 03:30:40.501 Df ZiWeiStone[4873:4f49] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-05 03:30:40.502 Df ZiWeiStone[4873:4f49] [com.apple.ManagedConfiguration:MC] Got system group container path from MCM for systemgroup.com.apple.configurationprofiles: /Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles
+2026-12-05 03:30:40.510 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::constructor, site isolation enabled 0
+2026-12-05 03:30:40.513 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Media] PlaybackSessionManagerProxy::PlaybackSessionManagerProxy(2906663760)
+2026-12-05 03:30:40.514 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Fullscreen] PlaybackSessionManagerProxy::VideoPresentationManagerProxy(2906663760)
+2026-12-05 03:30:40.519 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e0ac0c0 - [PID=0] WebProcessProxy::addExistingWebPage: webPage=0x10284ae18, pageProxyID=7, webPageID=8
+2026-12-05 03:30:40.521 Df ZiWeiStone[4873:4f5c] [com.apple.xpc:connection] [0x100f156c0] activating connection: mach=true listener=false peer=false name=com.apple.accessibility.mediaaccessibilityd
+2026-12-05 03:30:40.522 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSwapping] 0x10e0680e0 - [PID=0] WebProcessCache::updateCapacity: Cache is disabled by client
+2026-12-05 03:30:40.523 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.apple.WebKit.GPU'
+2026-12-05 03:30:40.523 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/tmp/com.apple.WebKit.GPU'
+2026-12-05 03:30:40.524 Df ZiWeiStone[4873:4f49] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-05 03:30:40.524 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c8120 - [PID=0, throttler=0x10e108270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-05 03:30:40.534 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:TextInteraction] Conforming to BrowserEngineKit text input protocol
+2026-12-05 03:30:40.541 Df ZiWeiStone[4873:4f66] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 44DE0B1E-9A31-4F43-80CA-93EF7920E8E7])
+2026-12-05 03:30:40.550 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::loadFile:
+2026-12-05 03:30:40.554 Df ZiWeiStone[4873:4f49] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-05 03:30:40.554 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x101913a40] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-05 03:30:40.562 Df ZiWeiStone[4873:4f49] [com.apple.runningboard:process] Hit the server for a process handle 51ad46100001309 that resolved to: [app<com.pickupstone.ziweistone((null))>:4873]
+2026-12-05 03:30:40.562 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::WebPageProxy::shouldForceForegroundPriorityForClientNavigation() returns 1 based on PageClient::canTakeForegroundAssertions()
+2026-12-05 03:30:40.563 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c81b0 - [PID=0, throttler=0x10e0ac150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Client navigation'
+2026-12-05 03:30:40.564 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::maybeInitializeSandboxExtensionHandle: url(7936476) = file:///Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app/index.html, resourceDirectoryURL(2505800) = file:///Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app/, checkAssumedReadAccessToResourceURL = 1
+2026-12-05 03:30:40.564 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::maybeInitializeSandboxExtensionHandle: process is launching
+2026-12-05 03:30:40.568 Df ZiWeiStone[4873:4f65] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-05 03:30:40.568 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e120100 - NavigationState is taking a process network assertion because a page load started
+2026-12-05 03:30:40.569 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c81e0 - [PID=0, throttler=0x10e0ac150] ProcessThrottler::Activity::Activity: Starting background activity / 'Page Load'
+2026-12-05 03:30:40.577 Df ZiWeiStone[4873:4f65] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x600001710100>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 330 (elapsed = 1), _expireHandler: <__NSGlobalBlock__: 0x1e61729e0>
+2026-12-05 03:30:40.577 Df ZiWeiStone[4873:4f65] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002106f80> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x600001710100>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 330 (elapsed = 1))
+2026-12-05 03:30:40.606 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ViewState] 0x10e0a8100 - ApplicationStateTracker::setIsInBackground: 0
+2026-12-05 03:30:40.606 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ViewState] 0x10e0a8100 - ApplicationStateTracker: add observers for scene
+2026-12-05 03:30:40.606 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ViewState] 0x102848400 - WKApplicationStateTrackingView: View with page [0x10284ae18, pageProxyID=7] was added to a window, _lastObservedStateWasBackground=0, isNowBackground=0
+2026-12-05 03:30:40.650 Df ZiWeiStone[4873:4f65] [com.apple.xpc:connection] [0x101804370] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-05 03:30:40.654 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ViewState] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::updateActivityState: view visibility state changed 0 -> 1
+2026-12-05 03:30:40.660 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] Activating connection to server: (null)
+2026-12-05 03:30:40.660 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] server remote target <BSXPCServiceConnectionProxy<BKSKeyboardServiceClientToServerIPC>: 0x60000291a610>
+2026-12-05 03:30:40.660 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-05 03:30:40.661 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x6000002462a0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:30:40.661 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-05 03:30:40.662 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x6000002462a0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:30:40.662 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-05 03:30:40.662 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x6000002603e0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:30:40.662 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-05 03:30:40.663 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x6000002603e0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:30:40.668 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:HardwareKeyboard] -[UIApplication GSKeyboardForHWLayout:senderID:forceRebuild:createIfNeeded:], New hardware layout is created with US layout and 0 standardType.
+2026-12-05 03:30:40.668 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-05 03:30:40.669 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x600000260560> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:30:40.669 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-05 03:30:40.669 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x600000260560> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:30:40.669 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ViewState] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::viewIsBecomingVisible:
+2026-12-05 03:30:40.705 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ScreenTime] Screen Time has updated to use the system shield for any blocked URL.
+2026-12-05 03:30:40.706 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::updateThrottleState: UIProcess is taking a foreground assertion because the view is visible
+2026-12-05 03:30:40.706 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c82a0 - [PID=0, throttler=0x10e0ac150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'View is visible'
+2026-12-05 03:30:40.707 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:RemoteLayerTree] RemoteLayerTreeDrawingAreaProxy(10)::hideContentUntilAnyUpdate
+2026-12-05 03:30:40.707 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ViewState] 0x101026e00 (pageProxyID=7) -[WKWebView _endLiveResize]
+2026-12-05 03:30:40.715 A  ZiWeiStone[4873:4f5f] (RunningBoardServices) didChangeInheritances
+2026-12-05 03:30:40.721 A  ZiWeiStone[4873:4f65] (RunningBoardServices) didChangeInheritances
+2026-12-05 03:30:40.771 Df ZiWeiStone[4873:4f49] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [83AF0263-0807-4AE7-88EA-E759F6A920B8] (reporting strategy default)>
+2026-12-05 03:30:40.772 Df ZiWeiStone[4873:4f49] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [3AAE7915-909F-4DBC-A2FC-E1FE072D9F32] (reporting strategy default)>
+2026-12-05 03:30:40.772 Df ZiWeiStone[4873:4f49] [com.apple.network:activity] Set activity <nw_activity 50:1 [83AF0263-0807-4AE7-88EA-E759F6A920B8] (reporting strategy default)> as the global parent
+2026-12-05 03:30:40.772 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-05 03:30:40.772 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x600001701080>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 330 (elapsed = 1), _expireHandler: (null)
+2026-12-05 03:30:40.772 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002106f80> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x600001701080>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 330 (elapsed = 1))
+2026-12-05 03:30:40.772 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002106f80> for task identifier: 1
+2026-12-05 03:30:40.772 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-05 03:30:40.782 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:EventDeferring] [0x600002911a40] Scene target of event deferring environments did update: scene: 0x10190a270; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-05 03:30:40.782 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10190a270; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:30:40.788 Df ZiWeiStone[4873:4f49] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2026-12-05 03:30:40.800 Df ZiWeiStone[4873:4f49] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002600ba0; process scope; status: target> was:none
+2026-12-05 03:30:40.800 A  ZiWeiStone[4873:4f49] (GameController) [GCDeviceSession] Activate
+2026-12-05 03:30:40.801 Df ZiWeiStone[4873:4f49] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-05 03:30:40.802 Df ZiWeiStone[4873:4f49] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-05 03:30:40.804 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x1019155c0] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-05 03:30:40.809 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F  persistentID: 4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:30:40.810 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:30:40.836 Df ZiWeiStone[4873:4f49] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x600000263be0 'Generic Keyboard'>,
+    <GCController 0x600003d044b0 'MFi'/'Gamepad'>
+)}
+2026-12-05 03:30:40.838 Df ZiWeiStone[4873:4f49] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-05 03:30:40.839 Df ZiWeiStone[4873:4f49] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x600000263be0 'Generic Keyboard'>,
+    <GCController 0x600003d044b0 'MFi'/'Gamepad'>
+)}
+2026-12-05 03:30:40.839 Df ZiWeiStone[4873:4f49] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x600000263be0 'Generic Keyboard'>,
+    <GCController 0x600003d044b0 'MFi'/'Gamepad'>
+)}
+2026-12-05 03:30:40.839 A  ZiWeiStone[4873:4f49] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-05 03:30:40.841 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:30:40.844 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F  persistentID: 4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:30:40.844 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-05 03:30:40.845 Df ZiWeiStone[4873:4f49] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-05 03:30:40.846 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-05 03:30:40.847 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Fullscreen] PlaybackSessionManagerProxy::applicationDidBecomeActive(2906663760)
+2026-12-05 03:30:40.848 A  ZiWeiStone[4873:4f49] (GameController) Notify ApplicationDidBecomeActive
+2026-12-05 03:30:40.849 A  ZiWeiStone[4873:4f62] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.852 A  ZiWeiStone[4873:4f62] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.860 A  ZiWeiStone[4873:4f62] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.861 Df ZiWeiStone[4873:4f49] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-05 03:30:40.870 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-05 03:30:40.871 A  ZiWeiStone[4873:4f62] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.873 A  ZiWeiStone[4873:4f62] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.875 A  ZiWeiStone[4873:4f62] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.876 A  ZiWeiStone[4873:4f62] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.878 A  ZiWeiStone[4873:4f62] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.879 A  ZiWeiStone[4873:4f62] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.889 A  ZiWeiStone[4873:4f62] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:30:40.915 Df ZiWeiStone[4873:4f49] [com.apple.network:activity] <nw_activity 50:1 [83AF0263-0807-4AE7-88EA-E759F6A920B8] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 1322ms
+2026-12-05 03:30:40.915 Df ZiWeiStone[4873:4f49] [com.apple.network:activity] <nw_activity 50:2 [3AAE7915-909F-4DBC-A2FC-E1FE072D9F32] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 1322ms
+2026-12-05 03:30:40.915 Df ZiWeiStone[4873:4f49] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [83AF0263-0807-4AE7-88EA-E759F6A920B8] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-05 03:30:40.915 Df ZiWeiStone[4873:4f49] [com.apple.network:activity] Unset the global parent activity
+2026-12-05 03:30:41.143 Df ZiWeiStone[4873:4f5e] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.WebContent([app<com.pickupstone.ziweistone((null))>:4873])>{vt hash: 71395982}[uuid:8E8CDF34-798C-494E-9FC8-E644829A1AC0]{definition:com.apple.WebKit.WebContent[extension][client]}:4900]
+2026-12-05 03:30:41.163 Df ZiWeiStone[4873:4f5e] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.WebContent instance ID: Optional([_EXExtensionInstanceIdentifier: 8E8CDF34-798C-494E-9FC8-E644829A1AC0]) pid: 4900.
+2026-12-05 03:30:41.164 Df ZiWeiStone[4873:4f5e] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:30:41.222 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x101918590] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:30:41.379 Df ZiWeiStone[4873:4f66] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.GPU([app<com.pickupstone.ziweistone((null))>:4873])>{vt hash: 223737757}[uuid:44DE0B1E-9A31-4F43-80CA-93EF7920E8E7]{definition:com.apple.WebKit.GPU[extension][client]}:4915]
+2026-12-05 03:30:41.401 Df ZiWeiStone[4873:4f66] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 44DE0B1E-9A31-4F43-80CA-93EF7920E8E7]) pid: 4915.
+2026-12-05 03:30:41.402 Df ZiWeiStone[4873:4f66] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:30:41.403 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x10190fff0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:30:41.493 Df ZiWeiStone[4873:4f49] (WebKit) WebContent[4900] Installed launch log hook
+2026-12-05 03:30:41.500 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e0ac0c0 - [PID=4900] WebProcessProxy::didFinishLaunching:
+2026-12-05 03:30:41.500 F  ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] WebContent process (0x10e0ac0c0) took 1.095762 seconds to launch
+2026-12-05 03:30:41.500 A  ZiWeiStone[4873:4f49] (libsystem_trace.dylib) Activity for state dumps
+2026-12-05 03:30:41.505 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::maybeInitializeSandboxExtensionHandle: url(7936476) = file:///Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app/index.html, resourceDirectoryURL(2505800) = file:///Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app/, checkAssumedReadAccessToResourceURL = 0
+2026-12-05 03:30:41.505 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] 0x10e0ac0c0 - [PID=4900] WebProcessProxy::sandboxExtensionForFile: /Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app, has cached extension: 0
+2026-12-05 03:30:41.506 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app'
+2026-12-05 03:30:41.506 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] 0x10e0ac0c0 - [PID=4900] WebProcessProxy::addSandboxExtensionForFile: /Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app
+2026-12-05 03:30:41.506 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::maybeInitializeSandboxExtensionHandle: created sandbox extension to resource directory
+2026-12-05 03:30:41.507 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] 0x10e0ac0c0 - [PID=4900] WebProcessProxy::assumeReadAccessToBaseURL(2505800): path = /Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app
+2026-12-05 03:30:41.508 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e148100 - NetworkProcessProxy::NetworkProcessProxy
+2026-12-05 03:30:41.508 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/ResourceLoadStatistics'
+2026-12-05 03:30:41.509 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.pickupstone.ziweistone/WebKit/NetworkCache'
+2026-12-05 03:30:41.509 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.pickupstone.ziweistone/WebKit/HSTS'
+2026-12-05 03:30:41.509 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/ResourceMonitorThrottler'
+2026-12-05 03:30:41.510 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/LocalStorage'
+2026-12-05 03:30:41.510 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/IndexedDB'
+2026-12-05 03:30:41.511 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/Default'
+2026-12-05 03:30:41.511 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.pickupstone.ziweistone/WebKit/CacheStorage'
+2026-12-05 03:30:41.512 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.pickupstone.ziweistone/WebKit/ServiceWorkers'
+2026-12-05 03:30:41.512 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.pickupstone.ziweistone/WebKit/AlternativeServices'
+2026-12-05 03:30:41.512 Df ZiWeiStone[4873:4f66] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: BE214883-AF1B-40B8-A417-E339FD6D1C5F])
+2026-12-05 03:30:41.513 Df ZiWeiStone[4873:4f49] [com.apple.CFNetwork:Default] Initializing CFHTTPCookieStorage singleton
+2026-12-05 03:30:41.513 Df ZiWeiStone[4873:4f49] [com.apple.CFNetwork:Default] Creating default cookie storage with process/bundle identifier
+2026-12-05 03:30:41.514 E  ZiWeiStone[4873:4f66] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: BE214883-AF1B-40B8-A417-E339FD6D1C5F])
+2026-12-05 03:30:41.515 Df ZiWeiStone[4873:4f49] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-12-05 03:30:41.515 Df ZiWeiStone[4873:4f49] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-12-05 03:30:41.516 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Cookies'
+2026-12-05 03:30:41.516 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.apple.WebKit.Networking'
+2026-12-05 03:30:41.517 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app'
+2026-12-05 03:30:41.520 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c82d0 - [PID=0, throttler=0x10e148190] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-05 03:30:41.521 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0ac150 - [PID=4900] ProcessThrottler::didConnectToProcess
+2026-12-05 03:30:41.521 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0ac150 - [PID=4900] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=3, backgroundActivities=5)
+2026-12-05 03:30:41.521 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:30:41.523 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x60000172c780 - WKProcessAssertionBackgroundTaskManager: beginBackgroundTaskWithName
+2026-12-05 03:30:41.524 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] WKProcessAssertionBackgroundTaskManager: Took a FinishTaskInterruptable assertion for own process
+2026-12-05 03:30:41.524 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0ac0c0 - [PID=4900] WebProcessProxy::didChangeThrottleState: type=2
+2026-12-05 03:30:41.524 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0ac0c0 - [PID=4900] WebProcessProxy::didChangeThrottleState(Foreground) Taking foreground assertion for network process
+2026-12-05 03:30:41.524 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c8360 - [PID=0, throttler=0x10e148190] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Networking for foreground view(s)'
+2026-12-05 03:30:41.524 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c8390 - [PID=0, throttler=0x10e108270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'GPU for foreground view(s)'
+2026-12-05 03:30:41.524 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e148100 - NetworkProcessProxy::sendXPCEndpointToProcess(0x10e0ac0c0) state = 1 has connection = 1 XPC endpoint message = 0x0
+2026-12-05 03:30:41.524 Df ZiWeiStone[4873:4f5f] [com.apple.WebKit:ProcessSuspension] 0x10e1600c0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'WebProcess Foreground Assertion' for process with PID=4900
+2026-12-05 03:30:41.525 Sd ZiWeiStone[4873:0] (71A4AB2B-6C63-3811-A45D-80D677A41A21) UAUserActivity
+UAUserActivityManager supportsActivityContinuation=YES isEnabled=YES serverPid=0 PROJECT:UserActivity-551
+2026-12-05 03:30:41.525 Sd ZiWeiStone[4873:0] (71A4AB2B-6C63-3811-A45D-80D677A41A21) UAUserActivity
+[07C31920-B363-4CC6-A426-629096D5E2D5 userInfo.count=1 dirty 
+2026-12-05 03:30:41.535 Df ZiWeiStone[4873:4f5f] [com.apple.WebKit:ProcessSuspension] 0x10e1600c0 - ProcessAssertion() Successfully granted capability
+2026-12-05 03:30:41.565 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c80c0 - [PID=4900, throttler=0x10e0ac150] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-05 03:30:41.566 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e148100 - NetworkProcessProxy::getNetworkProcessConnection: Taking a background assertion because web process pid 4900 (core identifier 2) is requesting a connection
+2026-12-05 03:30:41.567 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] WebContent[4900] getNetworkProcessConnection: Request connection for core identifier 2
+2026-12-05 03:30:41.613 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e1081e0 - GPUProcessProxy::didFinishLaunching:
+2026-12-05 03:30:41.613 F  ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] GPU process (0x10e1081e0) took 1.090351 seconds to launch
+2026-12-05 03:30:41.613 A  ZiWeiStone[4873:4f49] (libsystem_trace.dylib) Activity for state dumps
+2026-12-05 03:30:41.613 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e1081e0 - GPUProcessProxy::connectionWillOpen:
+2026-12-05 03:30:41.613 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e108270 - [PID=4915] ProcessThrottler::didConnectToProcess
+2026-12-05 03:30:41.613 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e108270 - [PID=4915] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=2, backgroundActivities=1)
+2026-12-05 03:30:41.613 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:30:41.613 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e148100 - NetworkProcessProxy::sendXPCEndpointToProcess(0x10e1081e0) state = 1 has connection = 1 XPC endpoint message = 0x0
+2026-12-05 03:30:41.613 Df ZiWeiStone[4873:4f5f] [com.apple.WebKit:ProcessSuspension] 0x10e160180 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=4915
+2026-12-05 03:30:41.613 A  ZiWeiStone[4873:4f5c] (CoreServicesInternal) CFURLCreateBookmarkData
+2026-12-05 03:30:41.618 Df ZiWeiStone[4873:4f5f] [com.apple.WebKit:ProcessSuspension] 0x10e160180 - ProcessAssertion() Successfully granted capability
+2026-12-05 03:30:41.670 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c8120 - [PID=4915, throttler=0x10e108270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-05 03:30:41.707 Df ZiWeiStone[4873:4f66] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.Networking([app<com.pickupstone.ziweistone((null))>:4873])>{vt hash: 114736818}[uuid:BE214883-AF1B-40B8-A417-E339FD6D1C5F]{definition:com.apple.WebKit.Networking[extension][client]}:4917]
+2026-12-05 03:30:41.723 Df ZiWeiStone[4873:4f66] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: BE214883-AF1B-40B8-A417-E339FD6D1C5F]) pid: 4917.
+2026-12-05 03:30:41.723 Df ZiWeiStone[4873:4f5f] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:30:41.724 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x101908520] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:30:41.908 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e148100 - NetworkProcessProxy::didFinishLaunching
+2026-12-05 03:30:41.908 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e148190 - [PID=4917] ProcessThrottler::didConnectToProcess
+2026-12-05 03:30:41.908 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e148190 - [PID=4917] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=2, backgroundActivities=3)
+2026-12-05 03:30:41.908 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:30:41.908 Df ZiWeiStone[4873:4f66] [com.apple.WebKit:ProcessSuspension] 0x10e160240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'NetworkProcess Foreground Assertion' for process with PID=4917
+2026-12-05 03:30:41.909 Df ZiWeiStone[4873:4f66] [com.apple.WebKit:ProcessSuspension] 0x10e160240 - ProcessAssertion() Successfully granted capability
+2026-12-05 03:30:41.914 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e148100 - NetworkProcessProxy::sendXPCEndpointToProcess(0x10e0ac0c0) state = 1 has connection = 1 XPC endpoint message = 0x600003e10d00
+2026-12-05 03:30:41.914 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e148100 - NetworkProcessProxy::sendXPCEndpointToProcess(0x10e1081e0) state = 1 has connection = 1 XPC endpoint message = 0x600003e10d00
+2026-12-05 03:30:41.914 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] WebContent[4900] [0x100504a30] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:30:41.941 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c82d0 - [PID=4917, throttler=0x10e148190] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-05 03:30:41.952 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] WebContent[4900] Received Launch Services database
+2026-12-05 03:30:41.953 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] WebContent[4900] 0x10c060150 - [sessionID=1] WebProcess::initializeLogForwarding: Debug logging enabled: 0
+2026-12-05 03:30:41.953 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] WebContent[4900] WebProcess::platformInitializeWebProcess
+2026-12-05 03:30:41.957 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] WebContent[4900] [0x100505170] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-05 03:30:41.957 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] WebContent[4900] [0x100505170] Connection returned listener port: 0x3303
+2026-12-05 03:30:41.957 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] WebContent[4900] [0x1005052b0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:30:41.957 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] WebContent[4900] [0x1005053f0] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x100505170.peer[4900].0x1005053f0
+2026-12-05 03:30:41.997 Df ZiWeiStone[4873:4f49] [com.apple.Accessibility:AXSupportCommon] WebContent[4900] Application accessibility enabled: 0, (
+	0   libAccessibility.dylib              0x000000019215585c _AXSApplicationAccessibilitySetEnabled + 76
+	1   WebKit                              0x000000018e01aa24 _ZN6WebKit10WebProcess28platformInitializeWebProcessERNS_28WebProcessCreationParametersE + 2096
+	2   WebKit                              0x000000018e1fcc94 _ZN6WebKit10WebProcess20initializeWebProcessEONS_28WebProcessCreationParametersEON3WTF17CompletionHandlerIFvN7WebCore15ProcessIdentityEEEE + 188
+	3   WebKit                              0x000000018db9b684 _ZN3IPC18handleMessageAsyncIN8Messages10WebProcess20InitializeWebProcessENS_10ConnectionEN6WebKit10WebProcessES6_FvONS5_28WebProcessCreationParametersEON3WTF17CompletionHandlerIFvN7WebCore15ProcessIdentityEEEEEEEvRT0_RNS_7DecoderEPT1_MT2_T3_ + 224
+	4   WebKit                              0x000000018e5c03cc _ZN3IPC10Connection15dispatchMessageEN3WTF9UniqueRefINS_7DecoderEEE + 556
+	5   WebKit                              0x000000018e5db49c _Z<…>
+2026-12-05 03:30:41.997 Df ZiWeiStone[4873:4f49] [com.apple.Accessibility:AXSupportCommon] WebContent[4900] Stored App AX setting: 0
+2026-12-05 03:30:42.000 Df ZiWeiStone[4873:4f49] [com.apple.Accessibility:AXSupportCommon] WebContent[4900] AXS AccessibilityEnabled: (app ax: 0), ax settings: 0, cached: 0
+2026-12-05 03:30:42.002 Df ZiWeiStone[4873:4f66] [com.apple.xpc:connection] [0x101918590] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-05 03:30:42.118 E  ZiWeiStone[4873:4f49] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access quirks from WebPrivacy.
+2026-12-05 03:30:42.118 E  ZiWeiStone[4873:4f49] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access user agent string quirks from WebPrivacy.
+2026-12-05 03:30:42.118 E  ZiWeiStone[4873:4f49] [com.apple.WebKit:ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2026-12-05 03:30:42.322 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::decidePolicyForNavigationAction: frameID=4294967297, isMainFrame=1, navigationID=13
+2026-12-05 03:30:42.328 A  ZiWeiStone[4873:4f5f] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-05 03:30:42.338 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:AppSSO] 0x10e0d00b0 - SOAuthorizationCoordinator::tryAuthorize
+2026-12-05 03:30:42.338 Df ZiWeiStone[4873:500b] [com.apple.WebKit:RemoteLayerBuffers] WebContent[4900]: [renderingBackend=11] Created rendering backend for pageProxyID=7, webPageID=8
+2026-12-05 03:30:42.339 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Process] WebContent[4900] GPUProcessConnection::create - 0x10c0d2ca0
+2026-12-05 03:30:42.347 A  ZiWeiStone[4873:4f49] (AppSSO) canPerformAuthorizationWithURL
+2026-12-05 03:30:42.348 A  ZiWeiStone[4873:4f49] (AppSSOCore) canPerformAuthorizationWithURL
+2026-12-05 03:30:42.350 Df ZiWeiStone[4873:4f49] [com.apple.authkit:nto] Fetching native takeover URLs
+2026-12-05 03:30:42.353 Df ZiWeiStone[4873:4f49] [com.apple.xpc:connection] [0x10191b800] activating connection: mach=true listener=false peer=false name=com.apple.ak.authorizationservices.xpc
+2026-12-05 03:30:42.353 E  ZiWeiStone[4873:4f49] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-05 03:30:42.353 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/tmp/com.pickupstone.ziweistone/WebKit/MediaCache'
+2026-12-05 03:30:42.354 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/MediaKeys/v1'
+2026-12-05 03:30:42.354 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e1081e0 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-05 03:30:42.385 Df ZiWeiStone[4873:4f5f] [com.apple.authkit:nto] URL shouldn't be processed
+2026-12-05 03:30:42.385 Df ZiWeiStone[4873:4f5f] [com.apple.AppSSO:SOConfigurationClient] -[SOConfigurationClient init]  on <SOConfigurationClient: 0x600000228e20>
+2026-12-05 03:30:42.386 Df ZiWeiStone[4873:4f5f] [com.apple.xpc:connection] [0x10191ab80] activating connection: mach=true listener=false peer=false name=com.apple.AppSSO.service-xpc
+2026-12-05 03:30:42.387 Df ZiWeiStone[4873:4f5f] [com.apple.AppSSO:SOServiceConnection] <SOServiceConnection: 0x600000225da0>: new XPC connection
+2026-12-05 03:30:42.387 Df ZiWeiStone[4873:4f66] [com.apple.AppSSO:SOConfigurationClient] -[SOConfigurationClient _reloadConfig]  on <SOConfigurationClient: 0x600000228e20>
+2026-12-05 03:30:42.387 Df ZiWeiStone[4873:4f66] [com.apple.AppSSO:SOClient] -[SOClient configurationWithCompletion:]  on <SOClient: 0x60000000e650>
+2026-12-05 03:30:42.446 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e1081e0 - GPUProcessProxy::didCreateContextForVisibilityPropagation: webPageProxyID: 7, pagePID: 8, contextID: 3
+2026-12-05 03:30:42.446 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] Created visibility propagation interaction <_UIVisibilityPropagationInteraction: 0x600002601020> for process with PID=4915
+2026-12-05 03:30:42.453 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Process] WebContent[4900] 0x10c0d2ca0 - GPUProcessConnection::didInitialize
+2026-12-05 03:30:42.514 Df ZiWeiStone[4873:500b] [com.apple.Accessibility:AXCommon] WebContent[4900] Read Per-App on Init: Smart invert = (null)
+2026-12-05 03:30:42.883 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:RemoteLayerTree] RemoteLayerTreeDrawingAreaProxy(10) Unhiding layer tree
+2026-12-05 03:30:43.153 Df ZiWeiStone[4873:4f66] [com.apple.AppSSO:SOClient] configurationWithCompletion: success = YES, error = (null)
+2026-12-05 03:30:43.153 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:AppSSO] SOAuthorizationCoordinator::tryAuthorize: The requested URL is not registered for AppSSO handling. No further action needed.
+2026-12-05 03:30:43.153 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::decidePolicyForNavigationAction: listener called: frameID=4294967297, isMainFrame=1, navigationID=13, policyAction=Use, isAppBoundDomain=0, wasNavigationIntercepted=0
+2026-12-05 03:30:43.153 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::receivedNavigationActionPolicyDecision: frameID=4294967297, isMainFrame=1, navigationID=13, policyAction=Use
+2026-12-05 03:30:43.154 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSwapping] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::decidePolicyForNavigationAction: keep using process 4900 for navigation, reason=Process has not yet committed any provisional loads
+2026-12-05 03:30:43.154 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Process] 0x10e0ac0c0 - [PID=4900] WebProcessProxy::canTerminateAuxiliaryProcess: returns false (pageCount=1, provisionalPageCount=0, suspendedPageCount=0, m_isInProcessCache=0, m_shutdownPreventingScopeCounter=0)
+2026-12-05 03:30:43.154 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [webFrameID=4294967297, webPageID=8] WebFrameLoaderClient::dispatchDecidePolicyForNavigationAction: Got policyAction Use from async IPC
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Loading] WebContent[4900] 0x10c07c8c0 - [pageID=8, frameID=4294967297] PolicyChecker::checkNavigationPolicy: continuing because this policyAction from dispatchDecidePolicyForNavigationAction is Use
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::stopAllLoaders: m_provisionalDocumentLoader=0, m_documentLoader=4513894400
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::stopLoading
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 4513886208 (was 0)
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::continueLoadAfterNavigationPolicy: Setting provisional document loader (m_provisionalDocumentLoader=4513886208)
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ProcessSuspension] WebContent[4900]: [webPageID=8] WebPage::freezeLayerTree: Adding a reason to freeze layer tree (reason=1, new=1, old=0)
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setPolicyDocumentLoader: Setting policy document loader to 0 (was 4513886208)
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::prepareForLoadStart: Starting frame load
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: ProgressTracker::progressStarted: frameID 4294967297, value 0.100000, tracked frames 1, originating frameID 4294967297, isMainLoad 1
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::startLoadingMainResource: Starting load
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::didStartProvisionalLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-05 03:30:43.155 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10e0ac0c0 - [PID=4900] WebProcessProxy::didStartProvisionalLoadForMainFrame:
+2026-12-05 03:30:43.156 E  ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoadStatistics] WebContent[4900] Unable to filter tracking query parameters (missing data)
+2026-12-05 03:30:43.158 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [pageID=8, frameID=4294967297, resourceID=18] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-05 03:30:43.158 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8, frameID=4294967297, resourceID=18 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-05 03:30:43.159 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [webPageID=8, frameID=8, resourceID=8] WebLoaderStrategy::scheduleLoad: URL will be scheduled with the NetworkProcess
+2026-12-05 03:30:43.159 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Sandbox] WebContent[4900] Successfully created sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app/index.html'
+2026-12-05 03:30:43.159 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [webPageID=8, frameID=8, resourceID=8] WebLoaderStrategy::scheduleLoad: Resource is being scheduled with the NetworkProcess (priority=4, existingNetworkResourceLoadIdentifierToResume=0)
+2026-12-05 03:30:43.159 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [webPageID=8, frameID=4294967297, resourceID=18] WebResourceLoader::WebResourceLoader
+2026-12-05 03:30:43.167 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [webPageID=8, frameID=4294967297, resourceID=18] WebResourceLoader::didReceiveResponse: (httpStatusCode=0)
+2026-12-05 03:30:43.168 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [webPageID=8, frameID=4294967297, resourceID=18] WebResourceLoader::didReceiveData: Started receiving data
+2026-12-05 03:30:43.168 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setDocumentLoader: Setting document loader to 4513886208 (was 4513894400)
+2026-12-05 03:30:43.168 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::detachFromFrame
+2026-12-05 03:30:43.169 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::stopLoading
+2026-12-05 03:30:43.169 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::transitionToCommitted: Clearing provisional document loader (m_provisionalDocumentLoader=4513886208)
+2026-12-05 03:30:43.169 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 0 (was 4513886208)
+2026-12-05 03:30:43.169 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::didNavigateWithNavigationDataShared:
+2026-12-05 03:30:43.171 E  ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoadStatistics] WebContent[4900] Unable to hide query parameters from script (missing data)
+2026-12-05 03:30:43.171 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ProcessSuspension] WebContent[4900]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=128, new=1, old=1)
+2026-12-05 03:30:43.171 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ProcessSuspension] WebContent[4900]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=128, new=1, old=1)
+2026-12-05 03:30:43.174 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::didCommitLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-05 03:30:43.174 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ProcessSuspension] WebContent[4900]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=32, new=1, old=1)
+2026-12-05 03:30:43.176 E  ZiWeiStone[4873:4f49] [com.apple.WebKit:ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2026-12-05 03:30:43.619 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ResourceLoadStatistics] StorageAccessPromptQuirkController::didUpdateCachedListData: Loaded 1 storage access prompt(s) quirks from WebPrivacy.
+2026-12-05 03:30:43.807 A  ZiWeiStone[4873:4f49] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-05 03:30:43.807 Df ZiWeiStone[4873:4f49] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = com.apple.nsurlsessiond, group_identifier = systemgroup.com.apple.nsurlstoragedresources, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-05 03:30:43.807 A  ZiWeiStone[4873:4f49] (libsystem_containermanager.dylib) container_query_t
+2026-12-05 03:30:43.807 Df ZiWeiStone[4873:4f49] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [com.apple.nsurlsessiond](1), flags = 900000003
+2026-12-05 03:30:43.809 Df ZiWeiStone[4873:4f49] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-05 03:30:43.809 A  ZiWeiStone[4873:4f49] (libsystem_containermanager.dylib) container_copy_object
+2026-12-05 03:30:43.809 Df ZiWeiStone[4873:4f49] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-05 03:30:44.025 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: [webPageID=8, frameID=4294967297, resourceID=18] WebResourceLoader::didFinishResourceLoad: (length=1150841)
+2026-12-05 03:30:44.025 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8, frameID=4294967297, resourceID=18 SubResourceLoader::didFinishLoading
+2026-12-05 03:30:46.763 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ProcessSuspension] WebContent[4900]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=1, new=0, old=1)
+2026-12-05 03:30:46.763 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Layout] WebContent[4900]: [pageID=8, frameID=4294967297, isMainFrame=1] LocalFrameView::fireLayoutRelatedMilestonesIfNeeded: Firing first visually non-empty layout milestone on the main frame
+2026-12-05 03:30:46.763 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Layout] WebContent[4900]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstVisuallyNonEmptyLayout)
+2026-12-05 03:30:46.763 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Layout] WebContent[4900]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidFirstVisuallyNonEmptyLayoutForFrame
+2026-12-05 03:30:46.763 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Layout] WebContent[4900]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::completePageTransitionIfNeeded: dispatching didCompletePageTransition
+2026-12-05 03:30:46.880 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Layout] WebContent[4900]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidFirstLayoutForFrame
+2026-12-05 03:30:46.880 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Layout] WebContent[4900]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstLayout)
+2026-12-05 03:30:46.900 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Layout] WebContent[4900]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstMeaningfulPaint)
+2026-12-05 03:30:47.686 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setState: main frame load completed
+2026-12-05 03:30:47.686 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]: Memory usage info dump at MainFrameLoadCompleted:
+2026-12-05 03:30:47.686 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]:   page_count: 1
+2026-12-05 03:30:47.686 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]:   backforward_cache_page_count: 0
+2026-12-05 03:30:47.686 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]:   document_count: 1
+2026-12-05 03:30:47.686 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]:   javascript_gc_heap_capacity_mb: 48
+2026-12-05 03:30:47.686 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]:   javascript_gc_heap_extra_memory_size_mb: 3
+2026-12-05 03:30:47.686 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]:   internal_mb: 75
+2026-12-05 03:30:47.686 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]:   compressed_mb: 3
+2026-12-05 03:30:47.687 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]:   phys_footprint_mb: 79
+2026-12-05 03:30:47.687 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]:   resident_size_mb: 245
+2026-12-05 03:30:47.687 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]:   virtual_size_mb: 419568
+2026-12-05 03:30:47.688 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: ProgressTracker::progressCompleted: frameID 4294967297, value 0.500000, tracked frames 1, originating frameID 4294967297, isMainLoad 1
+2026-12-05 03:30:47.688 Df ZiWeiStone[4873:500b] [com.apple.WebKit:Network] WebContent[4900]: ProgressTracker::finalProgressComplete: value 0.500000, tracked frames 0, originating frameID 4294967297, isMainLoad 1, isMainLoadProgressing 0
+2026-12-05 03:30:47.688 Df ZiWeiStone[4873:500b] [com.apple.WebKit:ResourceLoading] WebContent[4900]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::checkLoadCompleteForThisFrame: Finished frame load
+2026-12-05 03:30:47.689 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::didFinishDocumentLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-05 03:30:47.691 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:Loading] 0x10284ae18 - [pageProxyID=7, webPageID=8, PID=4900] WebPageProxy::didFinishLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-05 03:30:47.691 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e120100 - NavigationState will release its process network assertion soon because the page load completed
+2026-12-05 03:30:47.692 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c81b0 - [PID=4900, throttler=0x10e0ac150] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Client navigation'
+2026-12-05 03:30:47.694 E  ZiWeiStone[4873:4f49] [com.apple.WebKit:ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+2026-12-05 03:30:50.694 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e120100 NavigationState is releasing background process assertion because a page load completed
+2026-12-05 03:30:50.694 Df ZiWeiStone[4873:4f49] [com.apple.WebKit:ProcessSuspension] 0x10e0c81e0 - [PID=4900, throttler=0x10e0ac150] ProcessThrottler::Activity::invalidate: Ending background activity / 'Page Load'
+2026-12-05 03:30:57.687 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 62775616 bytes of memory after the page load.
+2026-12-05 03:31:02.693 Df ZiWeiStone[4873:500b] [com.apple.WebKit:PerformanceLogging] WebContent[4900]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 0.1% CPU after the page load.
+2026-12-05 03:31:09.780 Df ZiWeiStone[4873:4f49] [com.apple.runningboard:process] Hit the server for a process handle 51ad46100001309 that resolved to: [app<com.pickupstone.ziweistone((null))>:4873]
+2026-12-05 03:31:09.782 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F  persistentID: 4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:31:09.782 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Scene did update interface style to 2, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:09.835 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:09.839 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:InterfaceStyle] Push traits update to screen for new style 2, <UIWindowScene: 0x10190a270> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:09.843 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F  persistentID: 4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:31:10.748 A  ZiWeiStone[4873:4f65] (RunningBoardServices) didChangeInheritances
+2026-12-05 03:31:10.864 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:EventEnvironment] Enqueuing clear events of window: <_UIWindowSceneUserInterfaceStyleAnimationSnapshotWindow: 0x101920da0>; contextId: 0x9F8BEDE9
+2026-12-05 03:31:10.865 Df ZiWeiStone[4873:4f49] [com.apple.UIKit:EventEnvironment] Performing clear events of window: <_UIWindowSceneUserInterfaceStyleAnimationSnapshotWindow: 0x101920da0>; contextId: 0x0
+2026-12-05 03:31:15.032 Df ZiWeiStone[6414:5fdf] [com.apple.xpc:connection] [0x103205300] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-05 03:31:15.035 Df ZiWeiStone[6414:5fda] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-05 03:31:15.035 Df ZiWeiStone[6414:5fe5] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-05 03:31:15.038 Df ZiWeiStone[6414:5fe5] [com.apple.xpc:connection] [0x103205520] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:31:15.046 A  ZiWeiStone[6414:5fe4] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-05 03:31:15.055 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-05 03:31:15.055 Df ZiWeiStone[6414:5fda] [com.apple.runningboard:connection] Initializing connection
+2026-12-05 03:31:15.055 Df ZiWeiStone[6414:5fda] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-05 03:31:15.055 Df ZiWeiStone[6414:5fda] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-05 03:31:15.056 Df ZiWeiStone[6414:5fe4] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-05 03:31:15.056 Df ZiWeiStone[6414:5fe4] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-05 03:31:15.056 Df ZiWeiStone[6414:5fe4] [com.apple.xpc:connection] [0x103107340] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-05 03:31:15.056 Df ZiWeiStone[6414:5fdf] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-05 03:31:15.056 Df ZiWeiStone[6414:5fdf] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-05 03:31:15.056 Df ZiWeiStone[6414:5fda] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-05 03:31:15.056 Df ZiWeiStone[6414:5fdf] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600002106a80>
+2026-12-05 03:31:15.057 Df ZiWeiStone[6414:5fda] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-05 03:31:15.057 A  ZiWeiStone[6414:5fe6] (RunningBoardServices) didChangeInheritances
+2026-12-05 03:31:15.059 Df ZiWeiStone[6414:5fe4] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-05 03:31:15.059 Df ZiWeiStone[6414:5fe4] [com.apple.runningboard:connection] Identity resolved as app<com.pickupstone.ziweistone((null))>
+2026-12-05 03:31:15.060 Df ZiWeiStone[6414:5fdf] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002106a80>
+2026-12-05 03:31:15.060 Df ZiWeiStone[6414:5fdf] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x6000017022c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 365 (elapsed = 0).
+2026-12-05 03:31:15.060 Df ZiWeiStone[6414:5fda] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x600000210ac0; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-05 03:31:15.061 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-05 03:31:15.061 Df ZiWeiStone[6414:5fda] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003000240 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-05 03:31:15.061 Df ZiWeiStone[6414:5fda] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003000240 com.apple.frontboard.systemappservices> sent handshake
+2026-12-05 03:31:15.062 Df ZiWeiStone[6414:5fda] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x60000020e040>
+2026-12-05 03:31:15.087 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-05 03:31:15.088 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-05 03:31:15.089 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-05 03:31:15.090 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x103109830> for initial
+2026-12-05 03:31:15.090 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x103109830> for CADisplay KVO
+2026-12-05 03:31:15.092 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-05 03:31:15.100 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-05 03:31:15.105 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-05 03:31:15.106 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-05 03:31:15.107 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-05 03:31:15.109 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-05 03:31:15.110 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-05 03:31:15.110 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-05 03:31:15.111 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-05 03:31:15.111 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-05 03:31:15.111 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-05 03:31:15.113 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-05 03:31:15.114 Df ZiWeiStone[6414:5fda] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-05 03:31:15.115 Df ZiWeiStone[6414:5fda] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-05 03:31:15.115 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-05 03:31:15.121 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-05 03:31:15.123 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-05 03:31:15.124 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-05 03:31:15.125 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-05 03:31:15.126 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-05 03:31:15.126 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-05 03:31:15.126 Df ZiWeiStone[6414:5fdf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-05 03:31:15.128 Df ZiWeiStone[6414:5fe4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-05 03:31:15.128 Df ZiWeiStone[6414:5fda] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-05 03:31:15.129 Df ZiWeiStone[6414:5fda] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-05 03:31:15.129 Df ZiWeiStone[6414:5fe4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-05 03:31:15.130 Df ZiWeiStone[6414:5fda] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-05 03:31:15.131 Df ZiWeiStone[6414:5fda] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-05 03:31:15.134 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-05 03:31:15.144 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-05 03:31:15.145 Df ZiWeiStone[6414:5fe4] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-05 03:31:15.146 Df ZiWeiStone[6414:5fe4] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-05 03:31:15.146 Df ZiWeiStone[6414:5fe4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-05 03:31:15.151 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-05 03:31:15.152 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-05 03:31:15.152 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-05 03:31:15.156 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103005040] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-05 03:31:15.273 Df ZiWeiStone[6414:5fda] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-05 03:31:15.273 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103007fc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:31:15.275 Df ZiWeiStone[6414:5fe4] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-05 03:31:15.285 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-05 03:31:15.286 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 2 -> 2, <UIWindowScene: 0x103209810> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:15.291 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103209810> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:15.292 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x6000029008c0>; with scene: <UIWindowScene: 0x103209810>
+2026-12-05 03:31:15.296 Df ZiWeiStone[6414:5fda] [com.apple.BacklightServices:scenes] 0x600000c1b390 setDelegate:<0x600000c0dd70 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:31:15.297 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103209810> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:15.297 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:EventDeferring] [0x600002912530] Initialized with scene: <UIWindowScene: 0x103209810>; behavior: <_UIEventDeferringBehavior_iOS: 0x600000224b80>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-05 03:31:15.300 Df ZiWeiStone[6414:5fdf] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-05 03:31:15.300 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x60000260cd80; process scope; status: target> was:none
+2026-12-05 03:31:15.300 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-05 03:31:15.300 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x103209810; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:31:15.300 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:EventDeferring] [0x600002912530] Scene target of event deferring environments did update: scene: 0x103209810; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-05 03:31:15.300 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x103209810; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:31:15.300 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c1c150: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-05 03:31:15.300 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-05 03:31:15.300 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x103209810; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x103209810: Window scene became target of keyboard environment
+2026-12-05 03:31:15.301 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103209810> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:15.303 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103209810> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:15.478 Df ZiWeiStone[6414:5fda] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIApplicationSceneDisplaySettings> on FBSSceneSettings
+2026-12-05 03:31:15.513 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:Orientation] <UIWindowScene: 0x103209810> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F) Scene updated orientation preferences: none -> ( Pu )
+2026-12-05 03:31:15.513 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-05 03:31:15.513 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x103209810: Window became key in scene: UIWindow: 0x103110920; contextId: 0x46A8A948: reason: UIWindowScene: 0x103209810: Window requested to become key in scene: 0x103110920
+2026-12-05 03:31:15.513 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x103209810; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x103110920; reason: UIWindowScene: 0x103209810: Window requested to become key in scene: 0x103110920
+2026-12-05 03:31:15.513 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x103110920; contextId: 0x46A8A948; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:31:15.513 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:EventDeferring] [0x600002912530] Begin local event deferring requested for token: 0x60000260eac0; environments: 1; reason: UIWindowScene: 0x103209810: Begin event deferring in keyboardFocus for window: 0x103110920
+2026-12-05 03:31:15.515 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103209810> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:15.518 Df ZiWeiStone[6414:5fdf] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x60000260cd80; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F; status: ancestor> was:target
+2026-12-05 03:31:15.518 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F  persistentID: 4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:31:15.519 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-05 03:31:15.519 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-05 03:31:15.519 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-05 03:31:15.520 Df ZiWeiStone[6414:5fda] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-05 03:31:15.522 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103209810> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:15.523 Df ZiWeiStone[6414:5fdf] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-05 03:31:15.524 Df ZiWeiStone[6414:5fdf] [com.apple.xpc:session] [0x600002115d10] Session created.
+2026-12-05 03:31:15.524 Df ZiWeiStone[6414:5fdf] [com.apple.xpc:session] [0x600002115d10] Session created from connection [0x10320ef10]
+2026-12-05 03:31:15.524 Df ZiWeiStone[6414:5fdf] [com.apple.xpc:connection] [0x10320ef10] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-05 03:31:15.528 Df ZiWeiStone[6414:5fdf] [com.apple.xpc:session] [0x600002115d10] Session activated
+2026-12-05 03:31:15.533 A  ZiWeiStone[6414:5fda] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:15.602 A  ZiWeiStone[6414:5fda] (TCC) TCCAccessRequest() IPC
+2026-12-05 03:31:15.602 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103209360] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-05 03:31:15.616 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103209360] invalidated after the last release of the connection object
+2026-12-05 03:31:15.618 A  ZiWeiStone[6414:5fda] (TCC) TCCAccessRequest() IPC
+2026-12-05 03:31:15.618 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103005900] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-05 03:31:15.623 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103005900] invalidated after the last release of the connection object
+2026-12-05 03:31:15.644 Df ZiWeiStone[6414:5fda] (WebKit) 0x1100680e0 - [PID=0] WebProcessCache::updateCapacity: Cache is disabled because process swap on navigation is disabled
+2026-12-05 03:31:15.657 Df ZiWeiStone[6414:5fda] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-05 03:31:15.694 Df ZiWeiStone[6414:5fe4] [com.apple.xpc:connection] [0x103005900] activating connection: mach=true listener=false peer=false name=com.apple.webprivacyd
+2026-12-05 03:31:15.703 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Storage] 0x10320f578 - WebsiteDataStore::WebsiteDataStore sessionID=1 identifier=null
+2026-12-05 03:31:15.709 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x103104538 - PageConfiguration::delaysWebProcessLaunchUntilFirstLoad() -> false because of associated processPool value
+2026-12-05 03:31:15.709 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x103827e08 - WebProcessPool::createWebPage: Not delaying WebProcess launch
+2026-12-05 03:31:15.709 A  ZiWeiStone[6414:5fe7] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-05 03:31:15.709 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x1100b80c0 - [PID=0] WebProcessProxy::constructor:
+2026-12-05 03:31:15.710 Df ZiWeiStone[6414:5fe7] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = (null), group_identifier = systemgroup.com.apple.configurationprofiles, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-05 03:31:15.710 A  ZiWeiStone[6414:5fe7] (libsystem_containermanager.dylib) container_query_t
+2026-12-05 03:31:15.710 Df ZiWeiStone[6414:5fe7] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [(null)](0), flags = 900000003
+2026-12-05 03:31:15.714 Df ZiWeiStone[6414:5fe4] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.WebContent instance ID: Optional([_EXExtensionInstanceIdentifier: 39DAD7A3-A345-4B69-BC3C-26F32B4FDD09])
+2026-12-05 03:31:15.720 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app'
+2026-12-05 03:31:15.733 Df ZiWeiStone[6414:5fe7] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-05 03:31:15.733 A  ZiWeiStone[6414:5fe7] (libsystem_containermanager.dylib) container_copy_object
+2026-12-05 03:31:15.733 Df ZiWeiStone[6414:5fe7] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-05 03:31:15.733 Df ZiWeiStone[6414:5fe7] [com.apple.ManagedConfiguration:MC] Got system group container path from MCM for systemgroup.com.apple.configurationprofiles: /Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles
+2026-12-05 03:31:15.803 Df ZiWeiStone[6414:5fda] [com.apple.avkit:AVKit] +[AVPictureInPicturePlatformAdapter isPictureInPictureSupported]_block_invoke isPictureInPictureSupported NO
+2026-12-05 03:31:15.813 Df ZiWeiStone[6414:5fda] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-05 03:31:15.813 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x1030129f0] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-05 03:31:15.814 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/MediaKeys/v1'
+2026-12-05 03:31:15.815 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d80c0 - [PID=0, throttler=0x1100b8150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-05 03:31:15.819 Df ZiWeiStone[6414:5fe5] [com.apple.xpc:connection] [0x10320ae90] activating connection: mach=true listener=false peer=false name=com.apple.accessibility.mediaaccessibilityd
+2026-12-05 03:31:15.828 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::constructor, site isolation enabled 0
+2026-12-05 03:31:15.829 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Media] PlaybackSessionManagerProxy::PlaybackSessionManagerProxy(2906663760)
+2026-12-05 03:31:15.829 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Fullscreen] PlaybackSessionManagerProxy::VideoPresentationManagerProxy(2906663760)
+2026-12-05 03:31:15.833 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x1100b80c0 - [PID=0] WebProcessProxy::addExistingWebPage: webPage=0x10404ac18, pageProxyID=7, webPageID=8
+2026-12-05 03:31:15.834 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSwapping] 0x1100680e0 - [PID=0] WebProcessCache::updateCapacity: Cache is disabled by client
+2026-12-05 03:31:15.835 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.apple.WebKit.GPU'
+2026-12-05 03:31:15.835 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/tmp/com.apple.WebKit.GPU'
+2026-12-05 03:31:15.836 Df ZiWeiStone[6414:5fda] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-05 03:31:15.836 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d8120 - [PID=0, throttler=0x110114270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-05 03:31:15.841 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:TextInteraction] Conforming to BrowserEngineKit text input protocol
+2026-12-05 03:31:15.842 Df ZiWeiStone[6414:5fe7] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: C6796C63-FA4E-407C-983A-85D3BBA40093])
+2026-12-05 03:31:15.862 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::loadFile:
+2026-12-05 03:31:15.865 Df ZiWeiStone[6414:5fda] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-05 03:31:15.865 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103215620] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-05 03:31:15.867 Df ZiWeiStone[6414:5fda] [com.apple.runningboard:process] Hit the server for a process handle 18a0b0e90000190e that resolved to: [app<com.pickupstone.ziweistone((null))>:6414]
+2026-12-05 03:31:15.867 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::WebPageProxy::shouldForceForegroundPriorityForClientNavigation() returns 1 based on PageClient::canTakeForegroundAssertions()
+2026-12-05 03:31:15.868 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d81b0 - [PID=0, throttler=0x1100b8150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Client navigation'
+2026-12-05 03:31:15.868 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::maybeInitializeSandboxExtensionHandle: url(7936476) = file:///Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app/index.html, resourceDirectoryURL(2505800) = file:///Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app/, checkAssumedReadAccessToResourceURL = 1
+2026-12-05 03:31:15.868 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::maybeInitializeSandboxExtensionHandle: process is launching
+2026-12-05 03:31:15.875 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x110128100 - NavigationState is taking a process network assertion because a page load started
+2026-12-05 03:31:15.875 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d81e0 - [PID=0, throttler=0x1100b8150] ProcessThrottler::Activity::Activity: Starting background activity / 'Page Load'
+2026-12-05 03:31:15.898 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ViewState] 0x1100a8100 - ApplicationStateTracker::setIsInBackground: 0
+2026-12-05 03:31:15.898 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ViewState] 0x1100a8100 - ApplicationStateTracker: add observers for scene
+2026-12-05 03:31:15.898 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ViewState] 0x104070200 - WKApplicationStateTrackingView: View with page [0x10404ac18, pageProxyID=7] was added to a window, _lastObservedStateWasBackground=0, isNowBackground=0
+2026-12-05 03:31:15.950 Df ZiWeiStone[6414:5fdf] [com.apple.xpc:connection] [0x10311a100] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-05 03:31:15.955 Df ZiWeiStone[6414:5fe4] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.WebContent([app<com.pickupstone.ziweistone((null))>:6414])>{vt hash: 71395982}[uuid:39DAD7A3-A345-4B69-BC3C-26F32B4FDD09]{definition:com.apple.WebKit.WebContent[extension][client]}:6445]
+2026-12-05 03:31:15.957 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ViewState] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::updateActivityState: view visibility state changed 0 -> 1
+2026-12-05 03:31:15.963 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] Activating connection to server: (null)
+2026-12-05 03:31:15.964 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] server remote target <BSXPCServiceConnectionProxy<BKSKeyboardServiceClientToServerIPC>: 0x600002919ab0>
+2026-12-05 03:31:15.964 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-05 03:31:15.964 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x600000268360> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:31:15.964 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-05 03:31:15.964 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x600000268360> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:31:15.965 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-05 03:31:15.965 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x600000264300> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:31:15.965 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-05 03:31:15.965 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x600000264300> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:31:15.973 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:HardwareKeyboard] -[UIApplication GSKeyboardForHWLayout:senderID:forceRebuild:createIfNeeded:], New hardware layout is created with US layout and 0 standardType.
+2026-12-05 03:31:15.973 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-05 03:31:15.974 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x60000026c0c0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:31:15.974 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-05 03:31:15.974 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x60000026c0c0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 03:31:15.974 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ViewState] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::viewIsBecomingVisible:
+2026-12-05 03:31:16.015 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ScreenTime] Screen Time has updated to use the system shield for any blocked URL.
+2026-12-05 03:31:16.015 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::updateThrottleState: UIProcess is taking a foreground assertion because the view is visible
+2026-12-05 03:31:16.015 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d82a0 - [PID=0, throttler=0x1100b8150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'View is visible'
+2026-12-05 03:31:16.016 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:RemoteLayerTree] RemoteLayerTreeDrawingAreaProxy(10)::hideContentUntilAnyUpdate
+2026-12-05 03:31:16.017 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ViewState] 0x103827600 (pageProxyID=7) -[WKWebView _endLiveResize]
+2026-12-05 03:31:16.020 Df ZiWeiStone[6414:5fe4] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.WebContent instance ID: Optional([_EXExtensionInstanceIdentifier: 39DAD7A3-A345-4B69-BC3C-26F32B4FDD09]) pid: 6445.
+2026-12-05 03:31:16.021 Df ZiWeiStone[6414:5fe4] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:31:16.084 Df ZiWeiStone[6414:5fda] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [9D6A7A1E-D08C-459D-A686-8A4C3500FA00] (reporting strategy default)>
+2026-12-05 03:31:16.084 Df ZiWeiStone[6414:5fda] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [9AC0951C-33A8-4597-B41E-FCBF12FFD629] (reporting strategy default)>
+2026-12-05 03:31:16.084 Df ZiWeiStone[6414:5fda] [com.apple.network:activity] Set activity <nw_activity 50:1 [9D6A7A1E-D08C-459D-A686-8A4C3500FA00] (reporting strategy default)> as the global parent
+2026-12-05 03:31:16.085 Df ZiWeiStone[6414:5fdf] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-05 03:31:16.085 Df ZiWeiStone[6414:5fdf] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x6000017022c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 365 (elapsed = 1), _expireHandler: (null)
+2026-12-05 03:31:16.085 Df ZiWeiStone[6414:5fdf] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002106a80> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x6000017022c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 365 (elapsed = 1))
+2026-12-05 03:31:16.085 Df ZiWeiStone[6414:5fdf] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002106a80> for task identifier: 1
+2026-12-05 03:31:16.091 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:EventDeferring] [0x600002912530] Scene target of event deferring environments did update: scene: 0x103209810; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-05 03:31:16.091 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x103209810; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:31:16.092 Df ZiWeiStone[6414:5fda] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-05 03:31:16.094 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ResourceLoadStatistics] StorageAccessPromptQuirkController::didUpdateCachedListData: Loaded 1 storage access prompt(s) quirks from WebPrivacy.
+2026-12-05 03:31:16.117 Df ZiWeiStone[6414:5fda] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2026-12-05 03:31:16.133 Df ZiWeiStone[6414:5fda] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002600600; process scope; status: target> was:none
+2026-12-05 03:31:16.133 A  ZiWeiStone[6414:5fda] (GameController) [GCDeviceSession] Activate
+2026-12-05 03:31:16.136 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-05 03:31:16.137 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F  persistentID: 4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:31:16.137 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103209810> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:16.140 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103209810> (4D1DC7D9-E84C-4371-AABA-5C5F829E451F)
+2026-12-05 03:31:16.141 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.pickupstone.ziweistone-4D1DC7D9-E84C-4371-AABA-5C5F829E451F  persistentID: 4D1DC7D9-E84C-4371-AABA-5C5F829E451F
+2026-12-05 03:31:16.142 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-05 03:31:16.142 Df ZiWeiStone[6414:5fda] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-05 03:31:16.143 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-05 03:31:16.144 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Fullscreen] PlaybackSessionManagerProxy::applicationDidBecomeActive(2906663760)
+2026-12-05 03:31:16.144 A  ZiWeiStone[6414:5fda] (GameController) Notify ApplicationDidBecomeActive
+2026-12-05 03:31:16.178 A  ZiWeiStone[6414:5fe6] (RunningBoardServices) didChangeInheritances
+2026-12-05 03:31:16.180 A  ZiWeiStone[6414:5fe6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:16.182 A  ZiWeiStone[6414:5fe6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:16.186 A  ZiWeiStone[6414:5fe6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:16.188 Df ZiWeiStone[6414:5fda] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCController 0x600003d04870 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x600000267b60 'Generic Keyboard'>
+)}
+2026-12-05 03:31:16.191 Df ZiWeiStone[6414:5fda] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-05 03:31:16.192 Df ZiWeiStone[6414:5fda] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x600003d04870 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x600000267b60 'Generic Keyboard'>
+)}
+2026-12-05 03:31:16.194 A  ZiWeiStone[6414:5fe6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:16.196 Df ZiWeiStone[6414:5fda] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x600003d04870 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x600000267b60 'Generic Keyboard'>
+)}
+2026-12-05 03:31:16.196 A  ZiWeiStone[6414:5fda] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-05 03:31:16.199 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x10320a970] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:31:16.212 A  ZiWeiStone[6414:5fe6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:16.217 Df ZiWeiStone[6414:5fda] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-05 03:31:16.218 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103011590] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-05 03:31:16.221 A  ZiWeiStone[6414:5fe6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:16.225 Df ZiWeiStone[6414:5fda] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-05 03:31:16.227 Df ZiWeiStone[6414:5fda] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-05 03:31:16.236 A  ZiWeiStone[6414:5fe6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:16.246 A  ZiWeiStone[6414:5fe6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:16.247 A  ZiWeiStone[6414:5fe6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:16.248 Df ZiWeiStone[6414:5fe7] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.GPU([app<com.pickupstone.ziweistone((null))>:6414])>{vt hash: 223737757}[uuid:C6796C63-FA4E-407C-983A-85D3BBA40093]{definition:com.apple.WebKit.GPU[extension][client]}:6452]
+2026-12-05 03:31:16.250 A  ZiWeiStone[6414:5fe6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-05 03:31:16.266 Df ZiWeiStone[6414:5fda] [com.apple.network:activity] <nw_activity 50:1 [9D6A7A1E-D08C-459D-A686-8A4C3500FA00] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 1745ms
+2026-12-05 03:31:16.266 Df ZiWeiStone[6414:5fda] [com.apple.network:activity] <nw_activity 50:2 [9AC0951C-33A8-4597-B41E-FCBF12FFD629] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 1745ms
+2026-12-05 03:31:16.267 Df ZiWeiStone[6414:5fda] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [9D6A7A1E-D08C-459D-A686-8A4C3500FA00] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-05 03:31:16.267 Df ZiWeiStone[6414:5fda] [com.apple.network:activity] Unset the global parent activity
+2026-12-05 03:31:16.270 Df ZiWeiStone[6414:5fe7] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: C6796C63-FA4E-407C-983A-85D3BBA40093]) pid: 6452.
+2026-12-05 03:31:16.271 Df ZiWeiStone[6414:5fe7] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:31:16.273 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103013040] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:31:16.534 Df ZiWeiStone[6414:5fda] (WebKit) WebContent[6445] Installed launch log hook
+2026-12-05 03:31:16.559 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x1100b80c0 - [PID=6445] WebProcessProxy::didFinishLaunching:
+2026-12-05 03:31:16.576 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::maybeInitializeSandboxExtensionHandle: url(7936476) = file:///Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app/index.html, resourceDirectoryURL(2505800) = file:///Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app/, checkAssumedReadAccessToResourceURL = 0
+2026-12-05 03:31:16.576 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] 0x1100b80c0 - [PID=6445] WebProcessProxy::sandboxExtensionForFile: /Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app, has cached extension: 0
+2026-12-05 03:31:16.577 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app'
+2026-12-05 03:31:16.577 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] 0x1100b80c0 - [PID=6445] WebProcessProxy::addSandboxExtensionForFile: /Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app
+2026-12-05 03:31:16.577 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::maybeInitializeSandboxExtensionHandle: created sandbox extension to resource directory
+2026-12-05 03:31:16.577 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] 0x1100b80c0 - [PID=6445] WebProcessProxy::assumeReadAccessToBaseURL(2505800): path = /Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app
+2026-12-05 03:31:16.578 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x110150100 - NetworkProcessProxy::NetworkProcessProxy
+2026-12-05 03:31:16.579 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/ResourceLoadStatistics'
+2026-12-05 03:31:16.579 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.pickupstone.ziweistone/WebKit/NetworkCache'
+2026-12-05 03:31:16.579 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.pickupstone.ziweistone/WebKit/HSTS'
+2026-12-05 03:31:16.580 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/ResourceMonitorThrottler'
+2026-12-05 03:31:16.583 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/LocalStorage'
+2026-12-05 03:31:16.583 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/IndexedDB'
+2026-12-05 03:31:16.584 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/Default'
+2026-12-05 03:31:16.584 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.pickupstone.ziweistone/WebKit/CacheStorage'
+2026-12-05 03:31:16.584 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.pickupstone.ziweistone/WebKit/ServiceWorkers'
+2026-12-05 03:31:16.585 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.pickupstone.ziweistone/WebKit/AlternativeServices'
+2026-12-05 03:31:16.585 Df ZiWeiStone[6414:5fda] [com.apple.CFNetwork:Default] Initializing CFHTTPCookieStorage singleton
+2026-12-05 03:31:16.586 Df ZiWeiStone[6414:5fda] [com.apple.CFNetwork:Default] Creating default cookie storage with process/bundle identifier
+2026-12-05 03:31:16.586 Df ZiWeiStone[6414:5fda] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-12-05 03:31:16.587 Df ZiWeiStone[6414:5fda] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-12-05 03:31:16.588 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Cookies'
+2026-12-05 03:31:16.588 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/Caches/com.apple.WebKit.Networking'
+2026-12-05 03:31:16.589 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app'
+2026-12-05 03:31:16.593 Df ZiWeiStone[6414:5fe4] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 645C79AE-BF8A-43CC-A573-35CAD012CF29])
+2026-12-05 03:31:16.594 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d82d0 - [PID=0, throttler=0x110150190] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-05 03:31:16.596 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100b8150 - [PID=6445] ProcessThrottler::didConnectToProcess
+2026-12-05 03:31:16.596 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100b8150 - [PID=6445] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=3, backgroundActivities=5)
+2026-12-05 03:31:16.597 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:31:16.598 E  ZiWeiStone[6414:5fe4] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 645C79AE-BF8A-43CC-A573-35CAD012CF29])
+2026-12-05 03:31:16.601 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x60000172b400 - WKProcessAssertionBackgroundTaskManager: beginBackgroundTaskWithName
+2026-12-05 03:31:16.601 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] WKProcessAssertionBackgroundTaskManager: Took a FinishTaskInterruptable assertion for own process
+2026-12-05 03:31:16.601 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100b80c0 - [PID=6445] WebProcessProxy::didChangeThrottleState: type=2
+2026-12-05 03:31:16.602 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100b80c0 - [PID=6445] WebProcessProxy::didChangeThrottleState(Foreground) Taking foreground assertion for network process
+2026-12-05 03:31:16.602 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d8360 - [PID=0, throttler=0x110150190] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Networking for foreground view(s)'
+2026-12-05 03:31:16.602 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d8390 - [PID=0, throttler=0x110114270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'GPU for foreground view(s)'
+2026-12-05 03:31:16.603 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x110150100 - NetworkProcessProxy::sendXPCEndpointToProcess(0x1100b80c0) state = 1 has connection = 1 XPC endpoint message = 0x0
+2026-12-05 03:31:16.604 Df ZiWeiStone[6414:5fe6] [com.apple.WebKit:ProcessSuspension] 0x1101600c0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'WebProcess Foreground Assertion' for process with PID=6445
+2026-12-05 03:31:16.611 Df ZiWeiStone[6414:5fe6] [com.apple.WebKit:ProcessSuspension] 0x1101600c0 - ProcessAssertion() Successfully granted capability
+2026-12-05 03:31:16.633 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d80c0 - [PID=6445, throttler=0x1100b8150] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-05 03:31:16.635 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x110150100 - NetworkProcessProxy::getNetworkProcessConnection: Taking a background assertion because web process pid 6445 (core identifier 2) is requesting a connection
+2026-12-05 03:31:16.635 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] WebContent[6445] getNetworkProcessConnection: Request connection for core identifier 2
+2026-12-05 03:31:16.662 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x1101141e0 - GPUProcessProxy::didFinishLaunching:
+2026-12-05 03:31:16.662 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x1101141e0 - GPUProcessProxy::connectionWillOpen:
+2026-12-05 03:31:16.663 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x110114270 - [PID=6452] ProcessThrottler::didConnectToProcess
+2026-12-05 03:31:16.663 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x110114270 - [PID=6452] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=2, backgroundActivities=1)
+2026-12-05 03:31:16.663 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:31:16.663 Df ZiWeiStone[6414:5fe7] [com.apple.WebKit:ProcessSuspension] 0x110160180 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=6452
+2026-12-05 03:31:16.663 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x110150100 - NetworkProcessProxy::sendXPCEndpointToProcess(0x1101141e0) state = 1 has connection = 1 XPC endpoint message = 0x0
+2026-12-05 03:31:16.663 A  ZiWeiStone[6414:5fdf] (CoreServicesInternal) CFURLCreateBookmarkData
+2026-12-05 03:31:16.664 Df ZiWeiStone[6414:5fe7] [com.apple.WebKit:ProcessSuspension] 0x110160180 - ProcessAssertion() Successfully granted capability
+2026-12-05 03:31:16.686 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d8120 - [PID=6452, throttler=0x110114270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-05 03:31:16.833 Df ZiWeiStone[6414:5fe4] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.Networking([app<com.pickupstone.ziweistone((null))>:6414])>{vt hash: 114736818}[uuid:645C79AE-BF8A-43CC-A573-35CAD012CF29]{definition:com.apple.WebKit.Networking[extension][client]}:6453]
+2026-12-05 03:31:16.844 Df ZiWeiStone[6414:5fe4] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 645C79AE-BF8A-43CC-A573-35CAD012CF29]) pid: 6453.
+2026-12-05 03:31:16.845 Df ZiWeiStone[6414:5fe7] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:31:16.845 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103216a30] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:31:17.091 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x110150100 - NetworkProcessProxy::didFinishLaunching
+2026-12-05 03:31:17.091 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x110150190 - [PID=6453] ProcessThrottler::didConnectToProcess
+2026-12-05 03:31:17.091 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x110150190 - [PID=6453] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=2, backgroundActivities=3)
+2026-12-05 03:31:17.091 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-05 03:31:17.091 Df ZiWeiStone[6414:5fe5] [com.apple.WebKit:ProcessSuspension] 0x110160240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'NetworkProcess Foreground Assertion' for process with PID=6453
+2026-12-05 03:31:17.092 Df ZiWeiStone[6414:5fe5] [com.apple.WebKit:ProcessSuspension] 0x110160240 - ProcessAssertion() Successfully granted capability
+2026-12-05 03:31:17.096 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x110150100 - NetworkProcessProxy::sendXPCEndpointToProcess(0x1100b80c0) state = 1 has connection = 1 XPC endpoint message = 0x600003e0c500
+2026-12-05 03:31:17.096 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x110150100 - NetworkProcessProxy::sendXPCEndpointToProcess(0x1101141e0) state = 1 has connection = 1 XPC endpoint message = 0x600003e0c500
+2026-12-05 03:31:17.096 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] WebContent[6445] [0x105406980] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:31:17.127 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] WebContent[6445] Received Launch Services database
+2026-12-05 03:31:17.150 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d82d0 - [PID=6453, throttler=0x110150190] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-05 03:31:17.156 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] WebContent[6445] 0x110060150 - [sessionID=1] WebProcess::initializeLogForwarding: Debug logging enabled: 0
+2026-12-05 03:31:17.156 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] WebContent[6445] WebProcess::platformInitializeWebProcess
+2026-12-05 03:31:17.160 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] WebContent[6445] [0x105705240] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-05 03:31:17.160 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] WebContent[6445] [0x105705240] Connection returned listener port: 0x2e03
+2026-12-05 03:31:17.160 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] WebContent[6445] [0x105705380] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-05 03:31:17.160 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] WebContent[6445] [0x1057054c0] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x105705240.peer[6445].0x1057054c0
+2026-12-05 03:31:17.201 Df ZiWeiStone[6414:5fda] [com.apple.Accessibility:AXSupportCommon] WebContent[6445] Application accessibility enabled: 0, (
+	0   libAccessibility.dylib              0x000000019215585c _AXSApplicationAccessibilitySetEnabled + 76
+	1   WebKit                              0x000000018e01aa24 _ZN6WebKit10WebProcess28platformInitializeWebProcessERNS_28WebProcessCreationParametersE + 2096
+	2   WebKit                              0x000000018e1fcc94 _ZN6WebKit10WebProcess20initializeWebProcessEONS_28WebProcessCreationParametersEON3WTF17CompletionHandlerIFvN7WebCore15ProcessIdentityEEEE + 188
+	3   WebKit                              0x000000018db9b684 _ZN3IPC18handleMessageAsyncIN8Messages10WebProcess20InitializeWebProcessENS_10ConnectionEN6WebKit10WebProcessES6_FvONS5_28WebProcessCreationParametersEON3WTF17CompletionHandlerIFvN7WebCore15ProcessIdentityEEEEEEEvRT0_RNS_7DecoderEPT1_MT2_T3_ + 224
+	4   WebKit                              0x000000018e5c03cc _ZN3IPC10Connection15dispatchMessageEN3WTF9UniqueRefINS_7DecoderEEE + 556
+	5   WebKit                              0x000000018e5db49c _Z<…>
+2026-12-05 03:31:17.201 Df ZiWeiStone[6414:5fda] [com.apple.Accessibility:AXSupportCommon] WebContent[6445] Stored App AX setting: 0
+2026-12-05 03:31:17.203 Df ZiWeiStone[6414:5fda] [com.apple.Accessibility:AXSupportCommon] WebContent[6445] AXS AccessibilityEnabled: (app ax: 0), ax settings: 0, cached: 0
+2026-12-05 03:31:17.205 Df ZiWeiStone[6414:5fe4] [com.apple.xpc:connection] [0x10320a970] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-05 03:31:17.442 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::decidePolicyForNavigationAction: frameID=4294967297, isMainFrame=1, navigationID=13
+2026-12-05 03:31:17.445 Df ZiWeiStone[6414:607d] [com.apple.WebKit:RemoteLayerBuffers] WebContent[6445]: [renderingBackend=11] Created rendering backend for pageProxyID=7, webPageID=8
+2026-12-05 03:31:17.445 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Process] WebContent[6445] GPUProcessConnection::create - 0x1100e3480
+2026-12-05 03:31:17.446 A  ZiWeiStone[6414:5fe4] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-05 03:31:17.465 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:AppSSO] 0x1100e40b0 - SOAuthorizationCoordinator::tryAuthorize
+2026-12-05 03:31:17.473 A  ZiWeiStone[6414:5fda] (AppSSO) canPerformAuthorizationWithURL
+2026-12-05 03:31:17.473 A  ZiWeiStone[6414:5fda] (AppSSOCore) canPerformAuthorizationWithURL
+2026-12-05 03:31:17.477 Df ZiWeiStone[6414:5fda] [com.apple.authkit:nto] Fetching native takeover URLs
+2026-12-05 03:31:17.481 Df ZiWeiStone[6414:5fda] [com.apple.xpc:connection] [0x103214c50] activating connection: mach=true listener=false peer=false name=com.apple.ak.authorizationservices.xpc
+2026-12-05 03:31:17.482 A  ZiWeiStone[6414:5fda] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-05 03:31:17.482 Df ZiWeiStone[6414:5fda] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = com.apple.nsurlsessiond, group_identifier = systemgroup.com.apple.nsurlstoragedresources, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-05 03:31:17.482 A  ZiWeiStone[6414:5fda] (libsystem_containermanager.dylib) container_query_t
+2026-12-05 03:31:17.482 Df ZiWeiStone[6414:5fda] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [com.apple.nsurlsessiond](1), flags = 900000003
+2026-12-05 03:31:17.483 Df ZiWeiStone[6414:5fda] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-05 03:31:17.483 A  ZiWeiStone[6414:5fda] (libsystem_containermanager.dylib) container_copy_object
+2026-12-05 03:31:17.483 Df ZiWeiStone[6414:5fda] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-05 03:31:17.484 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/tmp/com.pickupstone.ziweistone/WebKit/MediaCache'
+2026-12-05 03:31:17.485 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Data/Application/492CDCA7-E5CB-4C88-880E-98A93004298D/Library/WebKit/com.pickupstone.ziweistone/WebsiteData/MediaKeys/v1'
+2026-12-05 03:31:17.485 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1101141e0 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-05 03:31:17.511 Df ZiWeiStone[6414:5fe4] [com.apple.authkit:nto] URL shouldn't be processed
+2026-12-05 03:31:17.511 Df ZiWeiStone[6414:5fe4] [com.apple.AppSSO:SOConfigurationClient] -[SOConfigurationClient init]  on <SOConfigurationClient: 0x60000026fee0>
+2026-12-05 03:31:17.512 Df ZiWeiStone[6414:5fe4] [com.apple.xpc:connection] [0x103018960] activating connection: mach=true listener=false peer=false name=com.apple.AppSSO.service-xpc
+2026-12-05 03:31:17.513 Df ZiWeiStone[6414:5fe4] [com.apple.AppSSO:SOServiceConnection] <SOServiceConnection: 0x600000274080>: new XPC connection
+2026-12-05 03:31:17.517 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:AppSSO] SOAuthorizationCoordinator::tryAuthorize: The requested URL is not registered for AppSSO handling. No further action needed.
+2026-12-05 03:31:17.517 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::decidePolicyForNavigationAction: listener called: frameID=4294967297, isMainFrame=1, navigationID=13, policyAction=Use, isAppBoundDomain=0, wasNavigationIntercepted=0
+2026-12-05 03:31:17.519 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::receivedNavigationActionPolicyDecision: frameID=4294967297, isMainFrame=1, navigationID=13, policyAction=Use
+2026-12-05 03:31:17.519 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSwapping] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::decidePolicyForNavigationAction: keep using process 6445 for navigation, reason=Process has not yet committed any provisional loads
+2026-12-05 03:31:17.519 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x1100b80c0 - [PID=6445] WebProcessProxy::canTerminateAuxiliaryProcess: returns false (pageCount=1, provisionalPageCount=0, suspendedPageCount=0, m_isInProcessCache=0, m_shutdownPreventingScopeCounter=0)
+2026-12-05 03:31:17.614 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] 0x1101141e0 - GPUProcessProxy::didCreateContextForVisibilityPropagation: webPageProxyID: 7, pagePID: 8, contextID: 3
+2026-12-05 03:31:17.615 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Process] Created visibility propagation interaction <_UIVisibilityPropagationInteraction: 0x600002609020> for process with PID=6452
+2026-12-05 03:31:17.617 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [webFrameID=4294967297, webPageID=8] WebFrameLoaderClient::dispatchDecidePolicyForNavigationAction: Got policyAction Use from async IPC
+2026-12-05 03:31:17.618 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Loading] WebContent[6445] 0x11007c8c0 - [pageID=8, frameID=4294967297] PolicyChecker::checkNavigationPolicy: continuing because this policyAction from dispatchDecidePolicyForNavigationAction is Use
+2026-12-05 03:31:17.619 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::stopAllLoaders: m_provisionalDocumentLoader=0, m_documentLoader=4581003264
+2026-12-05 03:31:17.619 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::stopLoading
+2026-12-05 03:31:17.619 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 4580995072 (was 0)
+2026-12-05 03:31:17.619 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::continueLoadAfterNavigationPolicy: Setting provisional document loader (m_provisionalDocumentLoader=4580995072)
+2026-12-05 03:31:17.619 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ProcessSuspension] WebContent[6445]: [webPageID=8] WebPage::freezeLayerTree: Adding a reason to freeze layer tree (reason=1, new=1, old=0)
+2026-12-05 03:31:17.619 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setPolicyDocumentLoader: Setting policy document loader to 0 (was 4580995072)
+2026-12-05 03:31:17.619 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::prepareForLoadStart: Starting frame load
+2026-12-05 03:31:17.619 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: ProgressTracker::progressStarted: frameID 4294967297, value 0.100000, tracked frames 1, originating frameID 4294967297, isMainLoad 1
+2026-12-05 03:31:17.619 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::startLoadingMainResource: Starting load
+2026-12-05 03:31:17.620 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::didStartProvisionalLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-05 03:31:17.620 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x1100b80c0 - [PID=6445] WebProcessProxy::didStartProvisionalLoadForMainFrame:
+2026-12-05 03:31:17.623 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [pageID=8, frameID=4294967297, resourceID=18] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-05 03:31:17.623 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8, frameID=4294967297, resourceID=18 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-05 03:31:17.623 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [webPageID=8, frameID=8, resourceID=8] WebLoaderStrategy::scheduleLoad: URL will be scheduled with the NetworkProcess
+2026-12-05 03:31:17.623 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Sandbox] WebContent[6445] Successfully created sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/7A2652BF-7906-405B-8874-BDCBE0DAEEE8/data/Containers/Bundle/Application/AE68495C-37D9-41DB-B010-D8C3B8D63528/ZiWeiStone.app/index.html'
+2026-12-05 03:31:17.624 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [webPageID=8, frameID=8, resourceID=8] WebLoaderStrategy::scheduleLoad: Resource is being scheduled with the NetworkProcess (priority=4, existingNetworkResourceLoadIdentifierToResume=0)
+2026-12-05 03:31:17.624 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [webPageID=8, frameID=4294967297, resourceID=18] WebResourceLoader::WebResourceLoader
+2026-12-05 03:31:17.625 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Process] WebContent[6445] 0x1100e3480 - GPUProcessConnection::didInitialize
+2026-12-05 03:31:17.640 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [webPageID=8, frameID=4294967297, resourceID=18] WebResourceLoader::didReceiveResponse: (httpStatusCode=0)
+2026-12-05 03:31:17.645 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [webPageID=8, frameID=4294967297, resourceID=18] WebResourceLoader::didReceiveData: Started receiving data
+2026-12-05 03:31:17.646 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setDocumentLoader: Setting document loader to 4580995072 (was 4581003264)
+2026-12-05 03:31:17.646 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::detachFromFrame
+2026-12-05 03:31:17.646 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::stopLoading
+2026-12-05 03:31:17.649 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::transitionToCommitted: Clearing provisional document loader (m_provisionalDocumentLoader=4580995072)
+2026-12-05 03:31:17.649 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 0 (was 4580995072)
+2026-12-05 03:31:17.650 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::didNavigateWithNavigationDataShared:
+2026-12-05 03:31:17.653 E  ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoadStatistics] WebContent[6445] Unable to hide query parameters from script (missing data)
+2026-12-05 03:31:17.654 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ProcessSuspension] WebContent[6445]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=128, new=1, old=1)
+2026-12-05 03:31:17.654 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ProcessSuspension] WebContent[6445]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=128, new=1, old=1)
+2026-12-05 03:31:17.660 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::didCommitLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-05 03:31:17.662 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ProcessSuspension] WebContent[6445]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=32, new=1, old=1)
+2026-12-05 03:31:17.702 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:RemoteLayerTree] RemoteLayerTreeDrawingAreaProxy(10) Unhiding layer tree
+2026-12-05 03:31:17.714 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ViewState] 0x103827600 (pageProxyID=7) -[WKWebView _updateVisibleContentRects:] - scroll view state is non-stable, bailing (shouldDeferGeometryUpdates 0, dynamicViewportUpdateMode 0, resetViewStateAfterTransactionID 2, sizeChangedSinceLastVisibleContentRectUpdate 0, [_scrollView isZoomBouncing] 0, currentlyAdjustingScrollViewInsetsForKeyboard 0)
+2026-12-05 03:31:18.917 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: [webPageID=8, frameID=4294967297, resourceID=18] WebResourceLoader::didFinishResourceLoad: (length=1150841)
+2026-12-05 03:31:18.918 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8, frameID=4294967297, resourceID=18 SubResourceLoader::didFinishLoading
+2026-12-05 03:31:19.063 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ProcessSuspension] WebContent[6445]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=1, new=0, old=1)
+2026-12-05 03:31:19.063 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Layout] WebContent[6445]: [pageID=8, frameID=4294967297, isMainFrame=1] LocalFrameView::fireLayoutRelatedMilestonesIfNeeded: Firing first visually non-empty layout milestone on the main frame
+2026-12-05 03:31:19.063 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Layout] WebContent[6445]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstVisuallyNonEmptyLayout)
+2026-12-05 03:31:19.063 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Layout] WebContent[6445]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidFirstVisuallyNonEmptyLayoutForFrame
+2026-12-05 03:31:19.063 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Layout] WebContent[6445]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::completePageTransitionIfNeeded: dispatching didCompletePageTransition
+2026-12-05 03:31:19.173 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Layout] WebContent[6445]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidFirstLayoutForFrame
+2026-12-05 03:31:19.173 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Layout] WebContent[6445]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstLayout)
+2026-12-05 03:31:19.178 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Layout] WebContent[6445]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstMeaningfulPaint)
+2026-12-05 03:31:19.638 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ViewState] 0x103827600 (pageProxyID=7) -[WKWebView _didCommitLayerTree:] - received a commit (2) while deferring visible content rect updates (dynamicViewportUpdateMode 0, resetViewStateAfterTransactionID 2, sizeChangedSinceLastVisibleContentRectUpdate 0, [_scrollView isZoomBouncing] 0, currentlyAdjustingScrollViewInsetsForKeyboard 0)
+2026-12-05 03:31:19.640 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ViewState] 0x103827600 (pageProxyID=7) -[WKWebView _updateVisibleContentRects:] - performing first visible content rect update after deferring updates
+2026-12-05 03:31:20.154 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::didFinishDocumentLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-05 03:31:20.155 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setState: main frame load completed
+2026-12-05 03:31:20.155 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]: Memory usage info dump at MainFrameLoadCompleted:
+2026-12-05 03:31:20.155 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]:   page_count: 1
+2026-12-05 03:31:20.155 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]:   backforward_cache_page_count: 0
+2026-12-05 03:31:20.155 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]:   document_count: 1
+2026-12-05 03:31:20.155 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]:   javascript_gc_heap_capacity_mb: 49
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]:   javascript_gc_heap_extra_memory_size_mb: 5
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]:   internal_mb: 75
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]:   compressed_mb: 1
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]:   phys_footprint_mb: 77
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]:   resident_size_mb: 261
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:Loading] 0x10404ac18 - [pageProxyID=7, webPageID=8, PID=6445] WebPageProxy::didFinishLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]:   virtual_size_mb: 419569
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x110128100 - NavigationState will release its process network assertion soon because the page load completed
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: ProgressTracker::progressCompleted: frameID 4294967297, value 0.500000, tracked frames 1, originating frameID 4294967297, isMainLoad 1
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d81b0 - [PID=6445, throttler=0x1100b8150] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Client navigation'
+2026-12-05 03:31:20.156 Df ZiWeiStone[6414:607d] [com.apple.WebKit:Network] WebContent[6445]: ProgressTracker::finalProgressComplete: value 0.500000, tracked frames 0, originating frameID 4294967297, isMainLoad 1, isMainLoadProgressing 0
+2026-12-05 03:31:20.157 Df ZiWeiStone[6414:607d] [com.apple.WebKit:ResourceLoading] WebContent[6445]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::checkLoadCompleteForThisFrame: Finished frame load
+2026-12-05 03:31:20.157 Df ZiWeiStone[6414:607d] [com.apple.Accessibility:AXCommon] WebContent[6445] Read Per-App on Init: Smart invert = (null)
+2026-12-05 03:31:23.159 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x110128100 NavigationState is releasing background process assertion because a page load completed
+2026-12-05 03:31:23.159 Df ZiWeiStone[6414:5fda] [com.apple.WebKit:ProcessSuspension] 0x1100d81e0 - [PID=6445, throttler=0x1100b8150] ProcessThrottler::Activity::invalidate: Ending background activity / 'Page Load'
+2026-12-05 03:31:30.161 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 86188416 bytes of memory after the page load.
+2026-12-05 03:31:35.161 Df ZiWeiStone[6414:607d] [com.apple.WebKit:PerformanceLogging] WebContent[6445]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 0.1% CPU after the page load.
