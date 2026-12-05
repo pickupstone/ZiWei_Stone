@@ -20,6 +20,17 @@ AppStore/
 └─ screenshots/                 6.9 吋 iPhone 截圖 5 張（1320×2868）
 ```
 
+## 雲端自動建置（不用自己的 Mac 也能確認）
+
+每次推送 `app/` 或 `index.html` 到 main，GitHub Actions 會在雲端 Mac（macOS 15、Xcode 16.4）自動：
+
+1. 用 `app/make_app_html.py` 從網站版產生 App 版網頁。
+2. 建置 iOS 模擬器版與實機 arm64 Release 版（不簽名）。
+3. 開 iPhone 模擬器安裝、啟動、截圖（淺色＋深色），收集 App 日誌。
+4. 把結果推到 `ci-ios` 分支。
+
+真正上架時仍需要用你的 Apple 開發者帳號簽名，這一步要在 Mac 的 Xcode 做，或之後把憑證放進 GitHub secrets 改成自動上傳到 TestFlight。
+
 ## 你需要準備
 
 1. 一台 Mac，裝好最新版 Xcode（App Store 免費下載）。
@@ -28,7 +39,7 @@ AppStore/
 
 ## 第一步：在 Xcode 跑起來
 
-1. 解壓縮後雙擊 `ZiWeiStone/ZiWeiStone.xcodeproj`。
+1. 打開 `app/ios/ZiWeiStone.xcodeproj`。
 2. 左側點最上面的 **ZiWeiStone**（藍色圖示）→ TARGETS 選 **ZiWeiStone** → **Signing & Capabilities**：
    - Team：選你的開發者帳號。
    - Bundle Identifier：預設是 `com.pickupstone.ziweistone`，可以改成你自己的（例如 `tw.你的名字.ziweistone`），**上架後就不能改**。
@@ -41,8 +52,8 @@ AppStore/
 
 1. 到 App Store Connect → 我的 App → ＋ → 新增 App。
 2. 平台 iOS、名稱 `紫微石`（或上架資料.md 的備選）、主要語言 繁體中文、Bundle ID 選剛剛那個、SKU 隨意（例如 `ziweistone001`）。
-3. 依 `AppStore/上架資料.md` 填：副標題、描述、關鍵字、支援網址、隱私權政策網址、類別、年齡分級、App 隱私（選「不收集資料」）。
-4. 截圖：上傳 `AppStore/screenshots/` 的 5 張到「6.9 吋 iPhone」。
+3. 依 `app/ios-appstore/上架資料.md` 填：副標題、描述、關鍵字、支援網址、隱私權政策網址、類別、年齡分級、App 隱私（選「不收集資料」）。
+4. 截圖：上傳 `app/ios-appstore/screenshots/` 的 5 張到「6.9 吋 iPhone」。
 
 ## 第三步：上傳版本
 
@@ -55,7 +66,7 @@ AppStore/
 
 ## 之後更新網頁內容
 
-網站有新功能時，把新的 `index.html` 依 App 版的規則處理後，覆蓋 `ZiWeiStone/ZiWeiStone/index.html`：
+網站有新功能時，在 repo 根目錄執行 `python3 app/make_app_html.py`，會同時更新 iOS 與 Android 的 App 版網頁，處理內容：
 
 1. 刪掉結尾 `// 計數：` 那段 GoatCounter 腳本。
 2. CSP 的 `img-src` 改成只有 `data:`。
