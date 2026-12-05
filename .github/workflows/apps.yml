@@ -121,10 +121,13 @@ jobs:
             adb shell am start -W -n com.pickupstone.ziweistone/.MainActivity
             sleep 25
             adb exec-out screencap -p > out/android-light.png
-            adb shell "cmd uimode night yes"
+            adb shell dumpsys activity activities | grep -E "ResumedActivity|topResumedActivity" > out/top-activity-light.txt || true
             adb shell am force-stop com.pickupstone.ziweistone
+            adb shell "cmd uimode night yes"
+            sleep 15
             adb shell am start -W -n com.pickupstone.ziweistone/.MainActivity
-            sleep 20
+            sleep 25
+            adb shell dumpsys activity activities | grep -E "ResumedActivity|topResumedActivity" > out/top-activity-dark.txt || true
             adb exec-out screencap -p > out/android-dark.png
             adb logcat -d > out/logcat.txt
             adb shell dumpsys package com.pickupstone.ziweistone | grep -i -E "versionName|targetSdk|permission" > out/package.txt || true

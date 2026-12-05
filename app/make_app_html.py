@@ -23,6 +23,9 @@ s = s.replace('看完各分頁後，依你自己的感受評分。沒看過的�
               '看完各分頁後，依你自己的感受評分。App 版不會把分數傳送到任何地方，只在這裡幫你算出平均；想讓我們知道，歡迎到商店留下評論，或到下方的 GitHub Issues 留言。')
 s = s.replace("'已記下（離線版不會傳送到任何地方）。'", "'已記下（App 版不會傳送到任何地方）。'")
 
+s = s.replace('生辰只在你自己的瀏覽器裡計算，不會上傳、不會儲存；關掉頁面就不會留下。', '生辰只在你的手機裡計算，不會上傳、不會儲存；關掉 App 就不會留下。')
+s = s.replace('你自己的瀏覽器裡', '你的手機裡').replace('你的瀏覽器裡', '你的手機裡')
+
 problems = [p for p in ['goatcounter.com', 'GoatCounter', '/api/ask', 'sk-ant'] if p in s]
 if problems:
     sys.exit('App 版仍含不該有的內容：' + ', '.join(problems))

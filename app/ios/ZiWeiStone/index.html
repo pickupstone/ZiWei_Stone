@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- 隱私：這條 CSP 禁止頁面連任何網路資源，所有計算都在你的瀏覽器裡完成 -->
+<!-- 隱私：這條 CSP 禁止頁面連任何網路資源，所有計算都在你的手機裡完成 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>紫微・八字・星座・占卜（離線）</title>
@@ -75,7 +75,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:20px}
 <body>
 <header>
   <h1>紫微・八字・星座・占卜</h1>
-  <div class="sub">生辰只在你自己的瀏覽器裡計算，不會上傳、不會儲存；關掉頁面就不會留下。</div>
+  <div class="sub">生辰只在你的手機裡計算，不會上傳、不會儲存；關掉 App 就不會留下。</div>
 </header>
 <main>
   <div class="card">
@@ -1672,7 +1672,7 @@ function renderHome(){const el=$('tab-home');if(!el)return;
     ['人格測驗','認識自己的另一種角度',[['hd','人類圖','用出生時間算出類型、權威與人生角色'],['mbti','16 型人格','32 題，四個向度＋紫微對照'],['enn','九型人格','36 題，核心動機與成長方向'],['disc','DISC','12 題，你的行為風格'],['fun','趣味測驗','守護神獸、前世職業、戀愛類型等 10 個']]],
     ['開運','挑日子、看房子',[['zeri','擇日','結婚、搬家、開市的好日子'],['taisui','安太歲','今年哪些生肖犯太歲'],['fs','風水','八宅吉凶方位與玄空飛星']]],
     ['其他','',[['trade','每日盤勢','結合紫微與易經的每日觀察'],['fb','回饋','看完覺得準不準，給我們打分']]]];
-  el.innerHTML=`<div class="card"><h2 style="margin-top:0">想看哪一種？</h2><p class="small mute">所有計算都在你的瀏覽器裡完成，不會上傳生辰或問題。要看命盤類的功能，先在上方輸入生辰按「排盤」。</p>
+  el.innerHTML=`<div class="card"><h2 style="margin-top:0">想看哪一種？</h2><p class="small mute">所有計算都在你的手機裡完成，不會上傳生辰或問題。要看命盤類的功能，先在上方輸入生辰按「排盤」。</p>
   ${G.map(([t,d,items])=>`<h3 style="margin:16px 0 4px">${t}</h3>${d?`<p class="small mute" style="margin:0 0 8px">${d}</p>`:''}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${items.map(([k,n,s])=>`<button type="button" class="home-go" data-go="${k}" style="text-align:left;padding:10px 12px;border-radius:10px;min-height:64px;line-height:1.35"><b>${n}</b><br><span class="small mute">${s}</span></button>`).join('')}</div>`).join('')}</div>`;
   el.querySelectorAll('.home-go').forEach(b=>b.onclick=()=>{showTab(b.dataset.go);window.scrollTo({top:0,behavior:'smooth'})})}
 </script>
@@ -3143,7 +3143,7 @@ function make(){const k=$('cardTopic').value;if(!BZ){$('cardOut').innerHTML='<p 
   $('cardImg').src=url;
   const sb=$('cardShare');if(sb)sb.onclick=()=>cv.toBlob(b=>{const file=new File([b],name,{type:'image/png'});if(navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(()=>{})})}
 function init(){const sec=$('tab-int');if(!sec||$('cardBox'))return;const d=document.createElement('div');d.className='card';d.id='cardBox';
-  d.innerHTML=`<h2>命理圖卡</h2><p class="small mute">選一個主題，把紫微＋八字的推算整理成一張圖，可以下載或分享。圖片在你的瀏覽器裡產生，不會上傳。</p>
+  d.innerHTML=`<h2>命理圖卡</h2><p class="small mute">選一個主題，把紫微＋八字的推算整理成一張圖，可以下載或分享。圖片在你的手機裡產生，不會上傳。</p>
   <div class="row"><select id="cardTopic"><option value="love">姻緣時機（對象何時出現、哪年結婚）</option><option value="money">財運時機</option><option value="career">事業時機</option><option value="decade">未來十年流年</option><option value="qa">自己問一個問題</option></select>
   <input id="cardQ" maxlength="60" placeholder="例如：明年適合換工作嗎？" style="flex:1;min-width:180px;display:none"><button class="primary" id="cardGo">產生圖卡</button></div>
   <label class="small" style="display:block;margin-top:6px"><input type="checkbox" id="cardBirth"> 圖上顯示生日與八字（分享給別人前請注意隱私）</label><div id="cardOut" style="margin-top:10px"></div>`;
@@ -3321,7 +3321,7 @@ function render(){const y=+$('fsYear').value||new Date().getFullYear();let deg=+
   <p class="small mute">風水只算方位與時間，看不到你家外面的環境（巒頭：路沖、反弓、高樓壓迫等），那部分需要實地看。化解方式是傳統做法，求的是心安與整理環境。</p>`;
   $('fsOut').innerHTML=h}
 function init(){const sec=$('tab-fs');if(!sec)return;
-  sec.innerHTML=`<div class="card"><h2>風水：八宅＋玄空飛星</h2><p class="small mute">站在大門（或主要採光的陽台、落地窗）往外看，用手機指南針量「面向」的度數。所有計算都在你的瀏覽器裡。</p>
+  sec.innerHTML=`<div class="card"><h2>風水：八宅＋玄空飛星</h2><p class="small mute">站在大門（或主要採光的陽台、落地窗）往外看，用手機指南針量「面向」的度數。所有計算都在你的手機裡。</p>
   <div class="row"><label>房子朝向</label><select id="fsSel"><option value="">選方向</option>${DIRS.map((d,i)=>`<option value="${i*45}">朝${d}（${i*45}°）</option>`).join('')}</select><label>或度數</label><input id="fsDeg" type="number" min="0" max="359" placeholder="例如 165" style="width:90px"></div>
   <div class="row" style="margin-top:6px"><label>建成／入住年</label><input id="fsBuilt" type="number" min="1900" max="2100" style="width:90px"><label>看哪一年</label><input id="fsYear" type="number" min="1900" max="2100" style="width:90px"></div>
   <div class="row small" style="margin-top:6px"><label>沒排盤時：出生年</label><input id="fsBY" type="number" min="1901" max="2099" style="width:90px" placeholder="選填"><select id="fsG"><option>男</option><option>女</option></select><span class="mute">（立春前出生請填前一年）</span></div>
@@ -3471,7 +3471,7 @@ function showBaby(){const sur=$('nmSur').value.trim();if(!sur||[...sur].some(ch=
   $('nmOut').innerHTML=listHTML(res,c,'baby',head)+'<p class="small mute">名單只從附字義的候選字（約 700 字）或你自選的字裡挑；唸起來順、字義喜歡、家人認同才是最重要的。</p>'}
 function setMode(m){['eval','rename','baby'].forEach(k=>{$('nmBox-'+k).style.display=k===m?'':'none'});$('nmOut').innerHTML=''}
 function init(){const sec=$('tab-name');if(!sec)return;
-  sec.innerHTML=`<div class="card"><h2>姓名學：評名、改名、寶寶取名</h2><p class="small mute">用康熙筆畫算三才五格與八十一數，並和上方排盤的八字、紫微對照。輸入的名字只在你的瀏覽器裡計算，不會保存或上傳。</p>
+  sec.innerHTML=`<div class="card"><h2>姓名學：評名、改名、寶寶取名</h2><p class="small mute">用康熙筆畫算三才五格與八十一數，並和上方排盤的八字、紫微對照。輸入的名字只在你的手機裡計算，不會保存或上傳。</p>
   <div class="row" role="radiogroup"><label><input type="radio" name="nmMode" value="eval" checked> 評名字</label><label><input type="radio" name="nmMode" value="rename"> 改名建議</label><label><input type="radio" name="nmMode" value="baby"> 寶寶取名</label></div>
   <div id="nmBox-eval"><div class="row" style="margin-top:8px"><input id="nmFull" maxlength="5" placeholder="例如：王小明" style="width:160px"><button class="primary" id="nmGo">詳細分析</button></div></div>
   <div id="nmBox-rename" style="display:none"><p class="small mute">先在上方排<b>本人</b>的盤，再在「評名字」欄輸入現在的名字。</p><div class="row"><label>保留原名的字</label><select id="nmKeep"><option value="">都可以換</option><option value="a">保留第一個字</option><option value="b">保留第二個字</option></select><button class="primary" id="nmRn">產生改名建議</button></div></div>
@@ -3833,7 +3833,7 @@ function mount(id,title,intro,qs,res,label){const sec=$('tab-'+id);if(!sec)retur
   const start=()=>{$(id+'Out').innerHTML='';run($(id+'Box'),qs,ans=>{$(id+'Box').innerHTML=`<button class="primary" id="${id}Go">再測一次</button>`;$(id+'Go').onclick=start;$(id+'Out').innerHTML=res(ans);$(id+'Out').scrollIntoView({behavior:'smooth',block:'start'})},{title,onQuit:()=>{$(id+'Box').innerHTML=`<button class="primary" id="${id}Go">${label||'開始測驗'}</button>`;$(id+'Go').onclick=start}})};
   $(id+'Go').onclick=start}
 function funPage(){const sec=$('tab-fun');if(!sec)return;
-  const list=()=>{sec.innerHTML=`<div class="card"><h2>趣味測驗</h2><p class="small mute">十個輕鬆小測驗，每個 1 分鐘。結果只在你的瀏覽器裡，不會上傳。</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${FUN.map(F=>`<button type="button" class="fun-go" data-id="${F.id}" style="text-align:left;padding:10px 12px;border-radius:10px;min-height:64px;line-height:1.35"><b>${esc(F.n)}</b><br><span class="small mute">${esc(F.d)}</span></button>`).join('')}</div></div><div id="funBox" class="card" style="display:none"></div>`;
+  const list=()=>{sec.innerHTML=`<div class="card"><h2>趣味測驗</h2><p class="small mute">十個輕鬆小測驗，每個 1 分鐘。結果只在你的手機裡，不會上傳。</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${FUN.map(F=>`<button type="button" class="fun-go" data-id="${F.id}" style="text-align:left;padding:10px 12px;border-radius:10px;min-height:64px;line-height:1.35"><b>${esc(F.n)}</b><br><span class="small mute">${esc(F.d)}</span></button>`).join('')}</div></div><div id="funBox" class="card" style="display:none"></div>`;
     sec.querySelectorAll('.fun-go').forEach(b=>b.onclick=()=>go(FUN.find(F=>F.id===b.dataset.id)))};
   const go=F=>{const box=$('funBox');box.style.display='';const qs=F.q.map(([q,o])=>({q,o}));
     run(box,qs,ans=>{box.innerHTML=funResult(F,ans)+`<div class="row" style="margin-top:10px"><button class="primary" id="funAgain">再測一次</button><button id="funList">其他測驗</button></div>`;$('funAgain').onclick=()=>go(F);$('funList').onclick=()=>{box.style.display='none';box.innerHTML='';sec.scrollIntoView({behavior:'smooth'})};box.scrollIntoView({behavior:'smooth',block:'start'})},{title:F.n,onQuit:()=>{box.style.display='none'}})};
