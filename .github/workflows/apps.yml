@@ -1,0 +1,141 @@
+# iOS／Android App 自動建置與模擬器開機測試。
+# 結果（建置紀錄、模擬器截圖、Android 安裝檔）會推到 ci-ios、ci-android 兩個分支，不影響 main 與網站。
+name: Apps CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'index.html'
+      - '.github/workflows/apps.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apps-ci
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 產生 App 版網頁
+        run: python3 app/make_app_html.py
+
+      - name: 環境資訊
+        run: |
+          mkdir -p out
+          { sw_vers; xcodebuild -version; xcrun simctl list runtimes; } | tee out/environment.txt
+
+      - name: 建置（iOS 模擬器）
+        run: |
+          set -o pipefail
+          xcodebuild -project app/ios/ZiWeiStone.xcodeproj -target ZiWeiStone \
+            -sdk iphonesimulator -configuration Debug SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee out/build-simulator.log | tail -40
+
+      - name: 建置（實機 arm64，Release，不簽名）
+        run: |
+          set -o pipefail
+          xcodebuild -project app/ios/ZiWeiStone.xcodeproj -target ZiWeiStone \
+            -sdk iphoneos -configuration Release SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee out/build-device.log | tail -40
+
+      - name: 模擬器安裝並啟動
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in sorted(d.items(),reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          NAME=$(xcrun simctl list devices | grep "$UDID" | head -1)
+          echo "simulator: $NAME" | tee -a out/environment.txt
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/Debug-iphonesimulator/ZiWeiStone.app
+          xcrun simctl launch "$UDID" com.pickupstone.ziweistone | tee out/launch.txt
+          sleep 25
+          xcrun simctl io "$UDID" screenshot out/ios-light.png
+          xcrun simctl ui "$UDID" appearance dark
+          xcrun simctl terminate "$UDID" com.pickupstone.ziweistone || true
+          xcrun simctl launch "$UDID" com.pickupstone.ziweistone
+          sleep 20
+          xcrun simctl io "$UDID" screenshot out/ios-dark.png
+          xcrun simctl spawn "$UDID" log show --last 3m --predicate 'process == "ZiWeiStone"' --style compact > out/app-log.txt 2>&1 || true
+          echo "OK" > out/RESULT.txt
+
+      - name: 推送結果到 ci-ios 分支
+        if: always()
+        run: |
+          [ -f out/RESULT.txt ] || echo "FAILED" > out/RESULT.txt
+          echo "${GITHUB_SHA}" > out/commit.txt
+          cd "$RUNNER_TEMP" && rm -rf res && mkdir res && cp -r "$GITHUB_WORKSPACE/out/." res/ && cd res
+          git init -q && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iOS CI ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" HEAD:ci-ios
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 產生 App 版網頁
+        run: python3 app/make_app_html.py
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: 建置 APK 與 AAB
+        run: |
+          set -o pipefail
+          mkdir -p out
+          gradle -p app/android assembleDebug bundleRelease --stacktrace --no-daemon 2>&1 | tee out/build.log | tail -60
+          cp app/android/app/build/outputs/apk/debug/app-debug.apk out/ZiWeiStone-debug.apk
+          cp app/android/app/build/outputs/bundle/release/app-release.aab out/ZiWeiStone-release-unsigned.aab
+
+      - name: 開啟 KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: 模擬器安裝並啟動
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r out/ZiWeiStone-debug.apk
+            adb logcat -c
+            adb shell am start -W -n com.pickupstone.ziweistone/.MainActivity
+            sleep 25
+            adb exec-out screencap -p > out/android-light.png
+            adb shell "cmd uimode night yes"
+            adb shell am force-stop com.pickupstone.ziweistone
+            adb shell am start -W -n com.pickupstone.ziweistone/.MainActivity
+            sleep 20
+            adb exec-out screencap -p > out/android-dark.png
+            adb logcat -d > out/logcat.txt
+            adb shell dumpsys package com.pickupstone.ziweistone | grep -i -E "versionName|targetSdk|permission" > out/package.txt || true
+            echo OK > out/RESULT.txt
+
+      - name: 推送結果到 ci-android 分支
+        if: always()
+        run: |
+          [ -f out/RESULT.txt ] || echo "FAILED" > out/RESULT.txt
+          echo "${GITHUB_SHA}" > out/commit.txt
+          cd "$RUNNER_TEMP" && rm -rf res && mkdir res && cp -r "$GITHUB_WORKSPACE/out/." res/ && cd res
+          git init -q && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Android CI ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" HEAD:ci-android
