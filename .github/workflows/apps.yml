@@ -121,6 +121,10 @@ jobs:
             adb shell am start -W -n com.pickupstone.ziweistone/.MainActivity
             for i in $(seq 1 45); do adb logcat -d -s ZiWeiStone:I | grep -q "home buttons=" && break; sleep 2; done; sleep 5
             adb logcat -d -s ZiWeiStone:I > out/page-ready-light.txt
+            adb exec-out screencap -p > out/android-light-first.png
+            sleep 10
+            adb shell input swipe 160 500 160 300 300
+            sleep 5
             adb exec-out screencap -p > out/android-light.png
             adb shell dumpsys activity activities | grep -E "topResumedActivity" > out/top-activity-light.txt || true
             adb shell am force-stop com.pickupstone.ziweistone
