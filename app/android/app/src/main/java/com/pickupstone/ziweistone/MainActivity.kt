@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Base64
+import android.util.Log
 import android.view.WindowInsets
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
@@ -78,6 +79,10 @@ class MainActivity : Activity() {
             }
 
             override fun onPageFinished(view: WebView, url: String) {
+                // 給自動測試用：確認網頁腳本已執行、首頁功能按鈕已畫出
+                view.evaluateJavascript("document.querySelectorAll('.home-go').length") {
+                    Log.i("ZiWeiStone", "page ready, home buttons=$it")
+                }
                 // 網頁的「下載圖片」連結（data URL）改交給原生端存進相簿
                 view.evaluateJavascript(
                     """

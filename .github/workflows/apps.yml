@@ -119,16 +119,23 @@ jobs:
             adb install -r out/ZiWeiStone-debug.apk
             adb logcat -c
             adb shell am start -W -n com.pickupstone.ziweistone/.MainActivity
-            sleep 25
+            for i in $(seq 1 45); do adb logcat -d -s ZiWeiStone:I | grep -q "home buttons=" && break; sleep 2; done; sleep 5
+            adb logcat -d -s ZiWeiStone:I > out/page-ready-light.txt
             adb exec-out screencap -p > out/android-light.png
-            adb shell dumpsys activity activities | grep -E "ResumedActivity|topResumedActivity" > out/top-activity-light.txt || true
+            adb shell dumpsys activity activities | grep -E "topResumedActivity" > out/top-activity-light.txt || true
             adb shell am force-stop com.pickupstone.ziweistone
             adb shell "cmd uimode night yes"
-            sleep 15
+            sleep 20
+            adb shell input keyevent KEYCODE_HOME
+            sleep 5
+            adb logcat -c
             adb shell am start -W -n com.pickupstone.ziweistone/.MainActivity
-            sleep 25
-            adb shell dumpsys activity activities | grep -E "ResumedActivity|topResumedActivity" > out/top-activity-dark.txt || true
+            for i in $(seq 1 45); do adb logcat -d -s ZiWeiStone:I | grep -q "home buttons=" && break; sleep 2; done; sleep 5
+            adb shell dumpsys activity activities | grep -q "topResumedActivity.*ziweistone" || adb shell am start -n com.pickupstone.ziweistone/.MainActivity
+            sleep 5
+            adb logcat -d -s ZiWeiStone:I > out/page-ready-dark.txt
             adb exec-out screencap -p > out/android-dark.png
+            adb shell dumpsys activity activities | grep -E "topResumedActivity" > out/top-activity-dark.txt || true
             adb logcat -d > out/logcat.txt
             adb shell dumpsys package com.pickupstone.ziweistone | grep -i -E "versionName|targetSdk|permission" > out/package.txt || true
             echo OK > out/RESULT.txt
