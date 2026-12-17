@@ -2,7 +2,7 @@
 
 這個資料夾是一個可以直接用 Xcode 打開的原生 iOS 專案（SwiftUI＋WKWebView），把網站版整包放進 App 裡，**完全離線**運作：
 
-- 不連網、沒有帳號、沒有廣告與分析工具（網站版的 GoatCounter 計數已拿掉）。
+- 命理計算不連網、沒有帳號與分析工具（網站版的 GoatCounter 計數已拿掉）。深入解析看廣告解鎖或買去廣告方案，設定見 `app/廣告與付費設定.md`。
 - 網頁裡的「下載圖片」在 App 內改成 iOS 分享面板，可以存到照片、傳 LINE。
 - GitHub 等外部連結會用 Safari 開啟。
 
@@ -52,7 +52,7 @@ AppStore/
 
 1. 到 App Store Connect → 我的 App → ＋ → 新增 App。
 2. 平台 iOS、名稱 `紫微石`（或上架資料.md 的備選）、主要語言 繁體中文、Bundle ID 選剛剛那個、SKU 隨意（例如 `ziweistone001`）。
-3. 依 `app/ios-appstore/上架資料.md` 填：副標題、描述、關鍵字、支援網址、隱私權政策網址、類別、年齡分級、App 隱私（選「不收集資料」）。
+3. 依 `app/ios-appstore/上架資料.md` 填：副標題、描述、關鍵字、支援網址、隱私權政策網址、類別、年齡分級、App 隱私（依 `app/廣告與付費設定.md` 勾選）。
 4. 截圖：上傳 `app/ios-appstore/screenshots/` 的 5 張到「6.9 吋 iPhone」。
 
 ## 第三步：上傳版本

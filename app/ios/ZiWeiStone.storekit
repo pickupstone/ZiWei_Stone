@@ -1,0 +1,31 @@
+{
+  "identifier" : "5C1B7E3A",
+  "nonRenewingSubscriptions" : [
+    {
+      "displayPrice" : "99",
+      "familyShareable" : false,
+      "internalID" : "6740000001",
+      "localizations" : [
+        { "description" : "6 個月內深入內容免看廣告，到期不自動扣款", "displayName" : "去廣告半年", "locale" : "zh_TW" }
+      ],
+      "productID" : "zw.noads.6m",
+      "referenceName" : "去廣告半年",
+      "type" : "NonRenewingSubscription"
+    },
+    {
+      "displayPrice" : "150",
+      "familyShareable" : false,
+      "internalID" : "6740000002",
+      "localizations" : [
+        { "description" : "12 個月內深入內容免看廣告，到期不自動扣款", "displayName" : "去廣告一年", "locale" : "zh_TW" }
+      ],
+      "productID" : "zw.noads.12m",
+      "referenceName" : "去廣告一年",
+      "type" : "NonRenewingSubscription"
+    }
+  ],
+  "products" : [ ],
+  "settings" : { "_locale" : "zh_TW", "_storefront" : "TWN" },
+  "subscriptionGroups" : [ ],
+  "version" : { "major" : 4, "minor" : 0 }
+}

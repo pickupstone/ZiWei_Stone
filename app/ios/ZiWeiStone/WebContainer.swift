@@ -1,7 +1,8 @@
 import SwiftUI
 import WebKit
 
-/// 以 WKWebView 載入 App 內附的 index.html（完全離線，不連網、不收集資料）。
+/// 以 WKWebView 載入 App 內附的 index.html。命理計算完全離線；
+/// 只有「看廣告解鎖」與「去廣告方案」會經由原生端連到 AdMob／App Store。
 struct WebContainer: UIViewRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -9,6 +10,7 @@ struct WebContainer: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let contentController = WKUserContentController()
         contentController.add(context.coordinator, name: "saveFile")
+        contentController.add(context.coordinator, name: "zw")
 
         // 網頁裡的「下載圖片」連結（<a download href="data:...">）在 App 內無法直接下載，
         // 改交給原生分享面板：可「儲存影像」到照片、傳 LINE、存到檔案。
@@ -41,6 +43,7 @@ struct WebContainer: UIViewRepresentable {
         webView.scrollView.backgroundColor = .appBackground
         webView.scrollView.contentInsetAdjustmentBehavior = .automatic
         context.coordinator.webView = webView
+        context.coordinator.startStore()
 
         if let url = Bundle.main.url(forResource: "index", withExtension: "html") {
             webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
@@ -68,6 +71,19 @@ struct WebContainer: UIViewRepresentable {
                 decisionHandler(.cancel)
             }
         }
+
+        #if DEBUG
+        // 自動測試用（只在 Debug 版）：以 -zwTestAd 啟動時，載入後直接播一支測試廣告
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            guard ProcessInfo.processInfo.arguments.contains("-zwTestAd") else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 8) {
+                Task { @MainActor in
+                    guard let top = self.topViewController() else { NSLog("ZWAD result no-vc"); return }
+                    Ads.shared.show(from: top) { r in NSLog("ZWAD result %@", r); self.js("onAdResult", r) }
+                }
+            }
+        }
+        #endif
 
         // target="_blank" 的連結
         func webView(_ webView: WKWebView,
@@ -100,9 +116,63 @@ struct WebContainer: UIViewRepresentable {
             present(alert, orElse: { completionHandler(false) })
         }
 
+        // ---- 去廣告方案／看廣告解鎖（網頁 gate.js ↔ 原生）----
+        func startStore() {
+            Task { @MainActor in
+                Store.shared.onChange = { [weak self] ms, fromPurchase in
+                    self?.js("onState", ["premiumUntil": ms, "fromPurchase": fromPurchase])
+                }
+                Store.shared.start()
+            }
+        }
+
+        private func js(_ fn: String, _ arg: Any) {
+            guard let data = try? JSONSerialization.data(withJSONObject: arg, options: [.fragmentsAllowed]),
+                  let json = String(data: data, encoding: .utf8) else { return }
+            DispatchQueue.main.async {
+                self.webView?.evaluateJavaScript("window.ZW_PAY&&ZW_PAY.\(fn)(\(json))", completionHandler: nil)
+            }
+        }
+
+        private func handleZW(_ body: [String: Any]) {
+            let type = body["t"] as? String ?? ""
+            Task { @MainActor in
+                let store = Store.shared
+                switch type {
+                case "state":
+                    await store.publish(fromPurchase: false)
+                case "products":
+                    let list = await store.loadProducts().map { ["id": $0.id, "price": $0.displayPrice] }
+                    self.js("onProducts", list)
+                case "buy":
+                    let msg = await store.buy(body["id"] as? String ?? "")
+                    self.js("onMsg", msg ?? "")
+                case "restore":
+                    self.js("onMsg", await store.restore())
+                case "redeem":
+                    store.presentRedeem(from: self.webView)
+                case "ad":
+                    guard let top = self.topViewController() else { self.js("onAdResult", "unavailable"); return }
+                    Ads.shared.show(from: top) { result in self.js("onAdResult", result) }
+                default:
+                    break
+                }
+            }
+        }
+
+        private func topViewController() -> UIViewController? {
+            guard var top = webView?.window?.rootViewController else { return nil }
+            while let next = top.presentedViewController { top = next }
+            return top
+        }
+
         // 收到網頁送來的圖片（data URL）→ 開分享面板
         func userContentController(_ userContentController: WKUserContentController,
                                    didReceive message: WKScriptMessage) {
+            if message.name == "zw" {
+                if let body = message.body as? [String: Any] { handleZW(body) }
+                return
+            }
             guard message.name == "saveFile",
                   let body = message.body as? [String: Any],
                   let dataURL = body["data"] as? String,

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 只備份去廣告到期日（重裝或換手機時可從 Google 備份還原），網頁資料一律不備份 -->
+<full-backup-content>
+    <include domain="sharedpref" path="zw_store.xml" />
+</full-backup-content>

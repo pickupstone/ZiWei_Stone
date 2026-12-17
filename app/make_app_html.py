@@ -18,13 +18,18 @@ s = s.replace('img-src data: https://ziweistone.goatcounter.com;', 'img-src data
 s = s.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
               '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
 s = s.replace('本站是純前端網頁，沒有伺服器、沒有資料庫；你輸入的生辰與問題只在你自己的瀏覽器裡運算，不會傳送到任何地方。頁面以安全政策（CSP）禁止對外連線，唯一例外是 GoatCounter 計數圖片：只統計瀏覽與功能使用次數，不使用 Cookie，不送出任何你輸入的內容。',
-              '本 App 完全離線運作，沒有伺服器、沒有帳號、沒有廣告與追蹤；你輸入的生辰、姓名與問題只在你的手機裡運算，不會傳送到任何地方，關掉 App 就不會留下。頁面以安全政策（CSP）禁止一切對外連線。')
+              '本 App 的命理計算完全離線，沒有伺服器、沒有帳號；你輸入的生辰、姓名與問題只在你的手機裡運算，不會傳送到任何地方，關掉 App 就不會留下。頁面以安全政策（CSP）禁止一切對外連線。只有你按「看廣告解鎖」時，才會由 Google AdMob 播放一支非個人化廣告；廣告商會取得裝置與廣告互動等一般資訊，但拿不到你的命盤與生辰。購買去廣告方案由 App Store／Google Play 處理。')
 s = s.replace('看完各分頁後，依你自己的感受評分。沒看過的項目留空即可。送出的只有「項目＋分數」（例如「八字：4 分」），不含生日、時辰、問題或任何你輸入的內容，也無法追溯到你。',
               '看完各分頁後，依你自己的感受評分。App 版不會把分數傳送到任何地方，只在這裡幫你算出平均；想讓我們知道，歡迎到商店留下評論，或到下方的 GitHub Issues 留言。')
 s = s.replace("'已記下（離線版不會傳送到任何地方）。'", "'已記下（App 版不會傳送到任何地方）。'")
 
 s = s.replace('生辰只在你自己的瀏覽器裡計算，不會上傳、不會儲存；關掉頁面就不會留下。', '生辰只在你的手機裡計算，不會上傳、不會儲存；關掉 App 就不會留下。')
 s = s.replace('你自己的瀏覽器裡', '你的手機裡').replace('你的瀏覽器裡', '你的手機裡')
+
+# 深入內容看廣告解鎖／去廣告方案（只在 App 版）
+gate = open(os.path.join(ROOT, 'app', 'gate.js'), encoding='utf-8').read()
+i = s.rfind('</body>')
+s = s[:i] + '<script>\n' + gate + '</script>\n' + s[i:]
 
 problems = [p for p in ['goatcounter.com', 'GoatCounter', '/api/ask', 'sk-ant'] if p in s]
 if problems:

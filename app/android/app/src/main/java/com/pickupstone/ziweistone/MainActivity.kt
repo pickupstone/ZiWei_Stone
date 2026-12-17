@@ -21,10 +21,12 @@ import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.Toast
 
-/** 以 WebView 載入 APK 內附的 index.html；App 沒有網路權限，完全離線。 */
+/** 以 WebView 載入 APK 內附的 index.html；命理計算完全離線，網路只給廣告與 Google Play 結帳用。 */
 class MainActivity : Activity() {
 
     private lateinit var web: WebView
+    private lateinit var billing: Billing
+    private lateinit var ads: AdsManager
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -80,8 +82,15 @@ class MainActivity : Activity() {
 
             override fun onPageFinished(view: WebView, url: String) {
                 // 給自動測試用：確認網頁腳本已執行、首頁功能按鈕已畫出
-                view.evaluateJavascript("document.querySelectorAll('.home-go').length") {
+                view.evaluateJavascript("document.querySelectorAll('.home-go').length+','+document.querySelectorAll('.zw-open-plans').length") {
                     Log.i("ZiWeiStone", "page ready, home buttons=$it")
+                }
+                // 自動測試用（只在 debug 版）：啟動後直接播一支測試廣告
+                val debuggable = (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+                if (debuggable && intent.getStringExtra("zwtest") == "ad") {
+                    view.postDelayed({
+                        ads.show { r -> Log.i("ZiWeiStone", "ad result=$r"); js("onAdResult", org.json.JSONObject.quote(r)) }
+                    }, 3000)
                 }
                 // 網頁的「下載圖片」連結（data URL）改交給原生端存進相簿
                 view.evaluateJavascript(
@@ -101,8 +110,27 @@ class MainActivity : Activity() {
             }
         }
 
+        billing = Billing(this) { until, fromPurchase ->
+            js("onState", org.json.JSONObject().put("premiumUntil", until).put("fromPurchase", fromPurchase).toString())
+        }
+        billing.onMessage = { msg -> js("onMsg", org.json.JSONObject.quote(msg)) }
+        billing.start()
+        ads = AdsManager(this)
+        ads.start()
+
         if (savedInstanceState != null) web.restoreState(savedInstanceState)
         else web.loadUrl("file:///android_asset/index.html")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 在 Play 商店兌換優惠碼後回到 App，這裡會收到
+        if (::billing.isInitialized) billing.checkPurchases()
+    }
+
+    /** 呼叫網頁 gate.js 的 ZW_PAY.<fn>(<json>) */
+    private fun js(fn: String, json: String) = runOnUiThread {
+        web.evaluateJavascript("window.ZW_PAY&&ZW_PAY.$fn($json)", null)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -111,6 +139,26 @@ class MainActivity : Activity() {
     }
 
     inner class Bridge {
+        /** 網頁送來的只有 {t, id}：不含生辰或任何輸入內容 */
+        @JavascriptInterface
+        fun zw(json: String) {
+            val o = try { org.json.JSONObject(json) } catch (_: Exception) { return }
+            when (o.optString("t")) {
+                "state" -> js("onState", org.json.JSONObject().put("premiumUntil", billing.premiumUntil).put("fromPurchase", false).toString())
+                "products" -> billing.loadProducts { list ->
+                    val arr = org.json.JSONArray()
+                    list.forEach { (id, price) -> arr.put(org.json.JSONObject().put("id", id).put("price", price)) }
+                    js("onProducts", arr.toString())
+                }
+                "buy" -> runOnUiThread { billing.buy(this@MainActivity, o.optString("id")) }
+                "restore" -> billing.restore()
+                "redeem" -> runOnUiThread {
+                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/redeem"))) } catch (_: Exception) {}
+                }
+                "ad" -> ads.show { r -> js("onAdResult", org.json.JSONObject.quote(r)) }
+            }
+        }
+
         @JavascriptInterface
         fun saveFile(name: String, dataUrl: String) {
             try {

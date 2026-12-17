@@ -2,6 +2,10 @@ import SwiftUI
 
 @main
 struct ZiWeiStoneApp: App {
+    init() {
+        Ads.shared.start()
+    }
+
     var body: some Scene {
         WindowGroup {
             ZStack {
