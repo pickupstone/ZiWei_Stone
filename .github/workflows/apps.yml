@@ -121,7 +121,8 @@ jobs:
           target: google_apis
           disable-animations: true
           script: |
-            adb install -r out/ZiWeiStone-debug.apk
+            adb devices > out/devices.txt 2>&1; getprop_boot=$(adb shell getprop sys.boot_completed); echo "boot=$getprop_boot" >> out/devices.txt
+            adb install -r out/ZiWeiStone-debug.apk > out/install.txt 2>&1 || { sleep 20; adb install -r out/ZiWeiStone-debug.apk >> out/install.txt 2>&1; }
             adb logcat -c
             adb shell am start -W -n com.pickupstone.ziweistone/.MainActivity
             for i in $(seq 1 45); do adb logcat -d -s ZiWeiStone:I | grep -q "home buttons=" && break; sleep 2; done; sleep 5
