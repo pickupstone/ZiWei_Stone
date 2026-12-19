@@ -3850,6 +3850,29 @@ PSY.init();
 <script>try{ZHAN.init()}catch(e){console.error(e)}try{HEPAN.init()}catch(e){console.error(e)}</script>
 
 <script>
+// 排盤完成：從首頁排盤會自動切到「整合」，並提示可以切換分頁查看
+(function(){
+  const btn=document.getElementById('go');if(!btn)return;
+  const orig=btn.onclick;
+  const curA=()=>{let a=null,n=null;try{a=A}catch(e){}try{n=NOHOUR}catch(e){}return a||n};  // 一般排盤看 A，時辰不詳看 NOHOUR
+  btn.onclick=function(e){
+    const before=curA();
+    const r=orig&&orig.call(this,e);
+    setTimeout(()=>{
+      const now=curA();if(!now||now===before)return;
+      const vis=[...document.querySelectorAll('section[id^="tab-"]')].find(x=>!x.classList.contains('hide'));
+      const fromHome=!vis||vis.id==='tab-home';
+      if(fromHome&&window.showTab)showTab('int');
+      const bar=document.querySelector('button[data-main]');
+      const target=bar?bar.parentElement:document.getElementById('tab-int');
+      if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+      toast(fromHome?'排盤完成！已切到「整合」，也可以點上方分頁看紫微、八字、星座等':'排盤完成，結果已更新；可以點上方分頁切換查看');
+    },60);
+    return r;
+  };
+})();
+</script>
+<script>
 // ===== App 版：深入內容看廣告解鎖／去廣告方案 =====
 // 只注入 App 版（make_app_html.py），網站版不受影響。
 // 原則：排盤、每日盤勢、占卜結果、測驗作答免費；深入解析先顯示前段，
