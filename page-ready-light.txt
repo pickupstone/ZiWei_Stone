@@ -1,0 +1,2 @@
+--------- beginning of main
+12-19 16:29:08.222  3094  3094 I ZiWeiStone: page ready, home buttons="24,1"
